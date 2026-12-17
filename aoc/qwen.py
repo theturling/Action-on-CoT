@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import time
 from pathlib import Path
 
 import numpy as np
@@ -9,6 +10,7 @@ import torch
 from torch import nn
 from transformers import AutoTokenizer, Qwen4MoeConfig, Qwen4MoeForConditionalGeneration
 
+from .codec import decode, metrics
 from .model import Events, action_loss, event_loss
 from .proprio import Prior
 from .train import get_batch, load
@@ -180,9 +182,16 @@ def main():
     p.add_argument("--weights", choices=["micro", "pretrained"], default="micro")
     p.add_argument("--device", default="cpu")
     p.add_argument("--steps", type=int, default=6)
+    p.add_argument(
+        "--validate",
+        action="store_true",
+        help="Score recorded validation windows with batch size one",
+    )
     p.add_argument("--kind", choices=["continuous", "pq"], default="continuous")
     p.add_argument("--out", type=Path, default=Path("runs/qwen"))
     args = p.parse_args()
+    if args.steps < 1:
+        p.error("need at least one training step")
     torch.manual_seed(123)
     torch.set_num_threads(3)
     tok = (
@@ -192,7 +201,7 @@ def main():
             NAME, revision=REV, subfolder="tokenizer-compat"
         )
     )
-    f, _, split, source = load(args.data)
+    f, truth, split, source = load(args.data)
     tables = torch.from_numpy(np.load(args.data / "codec.npz")["tables"]).to(
         args.device
     )
@@ -216,6 +225,7 @@ def main():
     rng = np.random.default_rng(42)
     losses = []
     grads = {}
+    start = time.perf_counter()
     for i in range(args.steps):
         k = rng.choice(train)
         b, prior = get_batch(f, [k], args.device, "full")
@@ -258,6 +268,7 @@ def main():
         torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0, error_if_nonfinite=True)
         opt.step()
         losses.append([act.item(), lm.item()])
+    train_seconds = time.perf_counter() - start
     net.eval()
     with torch.no_grad():
         _g1, p1, _ = net(prompt, prior)
@@ -268,6 +279,37 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     save = {n: t.detach().cpu() for n, t in net.named_parameters() if t.requires_grad}
     torch.save(save, args.out / (args.weights + "_" + args.kind + ".pt"))
+    validation = None
+    if args.validate:
+        valid = np.where(split == 1)[0]
+        predicted = []
+        latencies = []
+        accepted = []
+        with torch.inference_mode():
+            for k in valid:
+                b, prior = get_batch(f, [k], args.device, "full")
+                started = time.perf_counter()
+                prompt = prepare(tok, str(task[k]), b["rgb"][0])
+                gate, payload, _ = net(prompt, prior)
+                z = (
+                    payload
+                    if args.kind == "continuous"
+                    else tables[
+                        torch.arange(16, device=args.device), payload.argmax(-1)
+                    ].reshape(1, -1)
+                )
+                predicted.append(z.cpu().numpy())
+                accepted.append(gate.item() > 0)
+                latencies.append((time.perf_counter() - started) * 1000.0)
+        refs = decode(np.concatenate(predicted), dict(np.load(args.data / "codec.npz")))
+        validation = {
+            "windows": len(valid),
+            "gate_rate": float(np.mean(accepted)),
+            "prompt_and_forward_ms_p50_p95": np.percentile(
+                latencies, [50, 95]
+            ).tolist(),
+            "metrics": metrics(refs, truth[valid]),
+        }
     print(
         json.dumps(
             {
@@ -275,6 +317,8 @@ def main():
                 "revision": REV,
                 "kind": args.kind,
                 "steps": args.steps,
+                "train_seconds": train_seconds,
+                "validation": validation,
                 "params": sum(t.numel() for t in base.parameters()),
                 "device": args.device,
                 "losses": losses,

@@ -1,5 +1,4 @@
-"""Minimal V3 proprioception input adapter. Run with CPU PyTorch for smoke tests.
-No Qwen, MM policy, robot, learned weights, or future-state training is required.
+"""G1 input adapter. History includes 64 body channels and 12 hand channels.
 Timestamps in ms are on a shared clock. 'ready' includes upstream processing.
 """
 
@@ -19,9 +18,7 @@ class Reading:
     ready: int
     x: torch.Tensor  # already ordered in canonical slots, with units converted
     valid: torch.Tensor
-    estimated: (
-        torch.Tensor
-    )  # e.g. backward derivative rather than measured angular rate
+    estimated: torch.Tensor  # Includes causal derivative estimates
 
 
 def sample_window(readings, episode, t, deadline, length=10, dt=20):

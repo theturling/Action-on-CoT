@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -23,11 +24,34 @@ def query(kind, fields):
 
 
 def sample():
+    if shutil.which("gpu-stat"):
+        cache = json.loads(subprocess.check_output(["gpu-stat", "--json"], timeout=3))
+        if (
+            time.time() - cache["timestamp_ms"] / 1000 > 5
+            or cache["daemon_status"]["state"] != "ok"
+        ):
+            raise RuntimeError("stale host GPU cache")
+        return {
+            str(g["index"]): {
+                "used_mib": g["memory_used_mib"],
+                "util": g["utilization_gpu"],
+                "has_process": bool(g["processes"]),
+                "accessible": os.access(
+                    "/dev/nvidia" + str(g["index"]), os.R_OK | os.W_OK
+                ),
+            }
+            for g in cache["gpus"]
+        }
     gpus = query("gpu", "index,uuid,memory.used,utilization.gpu")
     jobs = query("compute-apps", "gpu_uuid,pid")
     active = {uuid for uuid, _ in jobs}
     return {
-        idx: {"used_mib": int(used), "util": int(util), "has_process": uuid in active}
+        idx: {
+            "used_mib": int(used),
+            "util": int(util),
+            "has_process": uuid in active,
+            "accessible": os.access("/dev/nvidia" + idx, os.R_OK | os.W_OK),
+        }
         for idx, uuid, used, util in gpus
     }
 
@@ -38,6 +62,7 @@ def idle(samples):
         for k in samples[0]
         if all(
             k in s
+            and s[k].get("accessible", True)
             and not s[k]["has_process"]
             and s[k]["used_mib"] < 512
             and s[k]["util"] <= 3
@@ -72,6 +97,7 @@ def main():
     if not free and not opts.cpu_fallback:
         sys.exit(75)
     gpu = free[0] if free else ""
+    os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
     os.environ["CUDA_VISIBLE_DEVICES"] = gpu
     os.environ["OMP_NUM_THREADS"] = "2"
     os.environ["OPENBLAS_NUM_THREADS"] = "1"

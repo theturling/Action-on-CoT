@@ -1,0 +1,128 @@
+{
+  "blocks": 50,
+  "decision_hz": 5,
+  "delay_ms": 0,
+  "checkpoint": "continuous_full_42.pt",
+  "results": [
+    {
+      "source": "wbt",
+      "ep": 9,
+      "mode": "recorded",
+      "ticks": 500,
+      "aborted": false,
+      "completed": true,
+      "mean_joint_rmse_rad": 0.07290432530897595,
+      "mean_xy_m": 0.1550261180988601
+    },
+    {
+      "source": "wbt",
+      "ep": 9,
+      "mode": "pca",
+      "ticks": 500,
+      "aborted": false,
+      "completed": true,
+      "mean_joint_rmse_rad": 0.07348733078100923,
+      "mean_xy_m": 0.15812985424134654
+    },
+    {
+      "source": "wbt",
+      "ep": 9,
+      "mode": "hold",
+      "ticks": 500,
+      "aborted": false,
+      "completed": true,
+      "mean_joint_rmse_rad": 0.11027580583104206,
+      "mean_xy_m": 0.5407365872780279
+    },
+    {
+      "source": "wbt",
+      "ep": 9,
+      "mode": "predicted",
+      "ticks": 500,
+      "aborted": false,
+      "completed": true,
+      "mean_joint_rmse_rad": 0.09532919495535754,
+      "mean_xy_m": 0.19271718898085366
+    },
+    {
+      "source": "wbt",
+      "ep": 19,
+      "mode": "recorded",
+      "ticks": 500,
+      "aborted": false,
+      "completed": true,
+      "mean_joint_rmse_rad": 0.0625582309726014,
+      "mean_xy_m": 0.08802004241633307
+    },
+    {
+      "source": "wbt",
+      "ep": 19,
+      "mode": "pca",
+      "ticks": 500,
+      "aborted": false,
+      "completed": true,
+      "mean_joint_rmse_rad": 0.06350744512615517,
+      "mean_xy_m": 0.10474030531199549
+    },
+    {
+      "source": "wbt",
+      "ep": 19,
+      "mode": "hold",
+      "ticks": 500,
+      "aborted": false,
+      "completed": true,
+      "mean_joint_rmse_rad": 0.09299685139002155,
+      "mean_xy_m": 0.567797203577865
+    },
+    {
+      "source": "wbt",
+      "ep": 19,
+      "mode": "predicted",
+      "ticks": 500,
+      "aborted": false,
+      "completed": true,
+      "mean_joint_rmse_rad": 0.07242413761272959,
+      "mean_xy_m": 0.2396202443241668
+    },
+    {
+      "source": "box",
+      "ep": 1000009,
+      "mode": "recorded",
+      "ticks": 500,
+      "aborted": false,
+      "completed": true,
+      "mean_joint_rmse_rad": 0.051717993878575466,
+      "mean_xy_m": 0.1770611858817833
+    },
+    {
+      "source": "box",
+      "ep": 1000009,
+      "mode": "pca",
+      "ticks": 500,
+      "aborted": false,
+      "completed": true,
+      "mean_joint_rmse_rad": 0.052965063070232736,
+      "mean_xy_m": 0.17411781279648406
+    },
+    {
+      "source": "box",
+      "ep": 1000009,
+      "mode": "hold",
+      "ticks": 500,
+      "aborted": false,
+      "completed": true,
+      "mean_joint_rmse_rad": 0.09594768550462723,
+      "mean_xy_m": 0.861919198560355
+    },
+    {
+      "source": "box",
+      "ep": 1000009,
+      "mode": "predicted",
+      "ticks": 500,
+      "aborted": false,
+      "completed": true,
+      "mean_joint_rmse_rad": 0.07579576184751309,
+      "mean_xy_m": 0.3444956554736352
+    }
+  ]
+}

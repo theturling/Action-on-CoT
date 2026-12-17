@@ -1,0 +1,173 @@
+{
+  "wujie-4090": {
+    "attempts": 12,
+    "samples": 36,
+    "start": 1797496975.223298,
+    "end": 1797497206.518957,
+    "idle_allowed": [],
+    "last": {
+      "0": {
+        "used_mib": 12470,
+        "util": 98,
+        "has_process": true,
+        "accessible": true
+      },
+      "1": {
+        "used_mib": 16858,
+        "util": 100,
+        "has_process": true,
+        "accessible": true
+      },
+      "2": {
+        "used_mib": 8957,
+        "util": 0,
+        "has_process": true,
+        "accessible": true
+      },
+      "3": {
+        "used_mib": 12465,
+        "util": 100,
+        "has_process": true,
+        "accessible": true
+      },
+      "4": {
+        "used_mib": 17959,
+        "util": 100,
+        "has_process": true,
+        "accessible": true
+      },
+      "5": {
+        "used_mib": 18097,
+        "util": 99,
+        "has_process": true,
+        "accessible": true
+      },
+      "6": {
+        "used_mib": 19904,
+        "util": 100,
+        "has_process": true,
+        "accessible": true
+      },
+      "7": {
+        "used_mib": 14854,
+        "util": 0,
+        "has_process": true,
+        "accessible": false
+      }
+    }
+  },
+  "zf-109-a6000": {
+    "attempts": 12,
+    "samples": 36,
+    "start": 1797496975.2177637,
+    "end": 1797497213.1129339,
+    "idle_allowed": [],
+    "last": {
+      "0": {
+        "used_mib": 31240,
+        "util": 100,
+        "has_process": true,
+        "accessible": true
+      },
+      "1": {
+        "used_mib": 34412,
+        "util": 100,
+        "has_process": true,
+        "accessible": true
+      },
+      "2": {
+        "used_mib": 34528,
+        "util": 100,
+        "has_process": true,
+        "accessible": true
+      },
+      "3": {
+        "used_mib": 36096,
+        "util": 47,
+        "has_process": true,
+        "accessible": true
+      },
+      "4": {
+        "used_mib": 35648,
+        "util": 48,
+        "has_process": true,
+        "accessible": true
+      },
+      "5": {
+        "used_mib": 33487,
+        "util": 68,
+        "has_process": true,
+        "accessible": true
+      },
+      "6": {
+        "used_mib": 31141,
+        "util": 100,
+        "has_process": true,
+        "accessible": true
+      },
+      "7": {
+        "used_mib": 28068,
+        "util": 100,
+        "has_process": true,
+        "accessible": true
+      }
+    }
+  },
+  "wujie-a100": {
+    "attempts": 12,
+    "samples": 36,
+    "start": 1797496975.7122073,
+    "end": 1797497213.066814,
+    "idle_allowed": [],
+    "last": {
+      "0": {
+        "used_mib": 61232,
+        "util": 99,
+        "has_process": true,
+        "accessible": true
+      },
+      "1": {
+        "used_mib": 69931,
+        "util": 100,
+        "has_process": true,
+        "accessible": true
+      },
+      "2": {
+        "used_mib": 56361,
+        "util": 100,
+        "has_process": true,
+        "accessible": true
+      },
+      "3": {
+        "used_mib": 60284,
+        "util": 100,
+        "has_process": true,
+        "accessible": true
+      },
+      "4": {
+        "used_mib": 41050,
+        "util": 100,
+        "has_process": true,
+        "accessible": true
+      },
+      "5": {
+        "used_mib": 38974,
+        "util": 100,
+        "has_process": true,
+        "accessible": true
+      },
+      "6": {
+        "used_mib": 58002,
+        "util": 100,
+        "has_process": true,
+        "accessible": true
+      },
+      "7": {
+        "used_mib": 42970,
+        "util": 100,
+        "has_process": true,
+        "accessible": true
+      }
+    }
+  }
+}

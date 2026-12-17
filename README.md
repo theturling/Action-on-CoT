@@ -1,17 +1,104 @@
 # Action-on-CoT
 
-面向 Unitree G1 的语言与动作联合建模实验。当前为离线研究原型，不向机器人发送命令。
+**Unitree G1 的语言与全身动作联合建模原型。** 以指令、第一视角图像和 200 ms 本体历史为输入，用同一因果序列生成普通文字和 400 ms 动作。动作事件可选 64 维连续向量或 16 组离散码，解码为 20 拍参考。冻结 MorphMimic 在 MuJoCo 中做身体跟踪。
 
-## 构建数据
+[数据与开源模型选型](docs/data-plan.md) · [训练和奖惩设计](docs/training.md) · [实验、对照与限制](docs/experiments.md) · [汇总指标](results/summary.json)
+
+![模型结构](docs/figures/model.png)
+
+| 可编辑 Excalidraw | 矢量预览 | PNG |
+|---|---|---|
+| [模型架构](docs/figures/model.excalidraw) | [SVG](docs/figures/model.svg) | [PNG](docs/figures/model.png) |
+| [训练流程](docs/figures/training.excalidraw) | [SVG](docs/figures/training.svg) | [PNG](docs/figures/training.png) |
+| [项目全景](docs/figures/project.excalidraw) | [SVG](docs/figures/project.svg) | [PNG](docs/figures/project.png) |
+
+## 当前进度
+
+- 两个 Unitree WBT 任务，173 条状态轨迹、36,144 个动作窗口。其中 40 条有配对头部视频，形成 7,736 个监督窗口。数据包与训练权重不随 Git 分发。
+- 轻量 Transformer 完成 6 组条件 × 3 个随机种子的训练。连续动作测试集关节 MAE 为 0.02567 rad，保持当前姿态为 0.03190 rad。移除 RGB 后验证指标没有下降。当前数据还不足以证明模型依据画面和语言改变动作。
+- 使用官方 Qwen4 MoE 模型类与兼容分词器，训练了随机初始化的 32.25M 缩小主干。1,200 步后测试集关节 MAE 为 0.03118 rad。未加载或训练完整 Qwen4-35B-A3B 权重。
+- 通过录制观测到动作、异步队列和 MuJoCo 跟踪回放。3 段测试中缩小 Qwen4 的平均水平漂移约 0.465 m。上层仍用录制输入，手指、物体接触、自主任务成功率、实机和完整模型的在线延迟均未验证。
+- Kimodo 与 TouchWAM 作为后续离线数据教师。已核验配置与 G1 数据索引。尚未用教师权重造样本，也没有运行在线强化学习。
+
+## 在新环境复现
+
+Python 3.12、uv、curl。缩小 Qwen 路径需要 Python 3.11 以上。基础训练脚本兼容 Python 3.10。Mac 本次环境见 [pip 版本记录](configs/macos-py312.txt)。Linux CUDA 机器须先按驱动安装匹配的 PyTorch。
 
 ```bash
 uv venv --python 3.12
-uv pip install -e '.[build-data,dev]'
 source .venv/bin/activate
-python scripts/fetch_g1.py --video-shards 2
-python -m aoc.windows
-python -m aoc.codec
-python -m aoc.video --shards 2
+uv pip install -e '.[build-data,dev,qwen]'
+python -m pytest -q
 ```
 
-数据来自 [Unitree WBT Inspire](https://huggingface.co/datasets/unitreerobotics/G1_WBT_SMPL_Inspire_Walk_To_Table_Put_Cups_And_Rack_Plates_In_Dishwasher)。原始视频、构建出的样本和模型权重都保留在本地。
+### 构建训练包
+
+```bash
+python scripts/fetch_g1.py --source wbt --video-shards 2
+python scripts/fetch_g1.py --source box --video-shards 2
+python -m aoc.windows --root data/wbt data/box --out data/mix
+python -m aoc.codec --data data/mix
+python -m aoc.video --root data/wbt data/box --data data/mix --shards 2
+python scripts/audit_touchwam.py
+```
+
+最后一步只审计 G1 教师数据索引，不混入训练集。大文件下载中断后可重跑，脚本校验源文件摘要。重新拟合编码器或数据切分时应使用新的输出目录，模型与其训练码本必须匹配。
+
+| 路径 | 内容 |
+|---|---|
+| `data/mix/windows.npz` | 全部动作窗口、分割、锚点与本体历史 |
+| `data/mix/codec.npz` · `codes.npz` | 训练集拟合参数及所有样本的两套动作码 |
+| `data/mix/rgb.npz` | 原始视频分片的 PTS、配对行号与缩小图像 |
+| `data/mix/sft.npz` | 两个动作头共享的可训练数据 |
+| `runs/` | 训练权重与本地导出，按试验分目录 |
+
+### 训练与测试
+
+```bash
+# 已构建数据后的单次 CPU 基线。也可选择 --device mps 或 --device cuda
+python -m aoc.train --kind continuous --steps 600
+python -m aoc.train --kind pq --steps 600
+python -m aoc.evaluate --seeds 42
+
+# 在独立目录复现全部输入消融、三种子与保留测试
+DEVICE=mps bash scripts/reproduce.sh
+
+# 官方 Qwen4 MoE 缩小配置，自动获取固定版本的 tokenizer-compat
+python -m aoc.qwen --steps 1200 --device mps --out runs/qwen_1200 --validate
+python -m aoc.export_qwen --device mps
+python -m aoc.qwen --steps 12 --kind pq
+```
+
+若分词器已在本地，以上 Qwen 命令可追加 `--tokenizer data/qwen/tokenizer-compat`。只加载官方兼容词表和模板，无需执行 Hub 自定义 Python 代码。已有的 `--weights pretrained` 路径是单设备冻结主干适配，未做显存分片，默认不会下载大权重。模型卡的 A3B 描述每次激活量，不代表常驻权重只有 3B。
+
+`scripts/idle_gpu.py --log runs/check.json --attempts 2 -- --steps 600` 由 Python 启动。在无调度器且获得使用许可的主机上，连续三次检查设备可访问、没有计算进程、显存占用低于 512 MiB 且 GPU 利用率不超过 3%。找不到则返回 75，显式加 `--cpu-fallback` 可回退 CPU。共享主机优先读 gpu-stat 缓存。检查无法原子预订设备。
+
+### MorphMimic 仿真
+
+使用 [上游固定提交](https://github.com/lzyang2000/morphmimic/tree/770394b4a0cad9effbf807a6c03435d1699733d0)。需要仓库中的 Python 模块、按上游说明准备的 g1_amber XML、网格、测试片段、配置和 ONNX，模型摘要见 [mm_replay.py](scripts/mm_replay.py)。从本项目目录设置 PROJECT，在已经准备好上游资产的环境中执行。MM 指向上游检出目录。
+
+```bash
+export PROJECT="$PWD"
+cd "$MM"
+export PYTHONPATH="$PROJECT:$PWD"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python "$PROJECT/scripts/mm_replay.py" --codec "$PROJECT/data/mix/codec.npz"
+python "$PROJECT/scripts/mm_policy.py" --data "$PROJECT/data/mix" --checkpoint "$PROJECT/runs/continuous_full_42.pt"
+python "$PROJECT/scripts/mm_policy.py" --data "$PROJECT/data/mix" --predictions "$PROJECT/runs/micro_test.npz"
+```
+
+三个脚本入口只运行离线或仿真流程。完整物理回放不属于默认单元测试。当前仓库不含实机通信、平衡接管和手部硬件驱动。
+
+## 开发
+
+```bash
+python -m pytest -q
+ruff check
+python scripts/summarize.py
+cd scripts/figures
+npm install
+npx playwright install chromium
+npm run draw
+```
+
+图由 Excalidraw 官方库生成并重新载入，文本、箭头与色块可单独编辑。在绘图目录设置 CHROME_BIN 可复用已有 Chromium。重新绘制会覆盖三套导出文件。

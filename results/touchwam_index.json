@@ -1,0 +1,56 @@
+{
+  "humanoid_everyday_g1": {
+    "revision": "18459b4cdfbac7fb5f459df2403a214ac91695ce",
+    "snapshot_sha256": "b8f1668b5b46945f25b2b0f3ae53a741a8831443a3eac58b4051749f27ed6758",
+    "episodes": 4036,
+    "hours": 16.3442,
+    "windows": 1761139,
+    "columns": [
+      "episode_index",
+      "length",
+      "data/chunk_index",
+      "data/file_index",
+      "_data_row_offset",
+      "_valid_start",
+      "_valid_end",
+      "videos/observation.images.egocentric/chunk_index",
+      "videos/observation.images.egocentric/file_index",
+      "_video_frame_offset/observation.images.egocentric",
+      "bucket"
+    ],
+    "modality": "video_action",
+    "action_representation": "eef_base_delta",
+    "anchor": "chunk_start",
+    "rotation": "base_left_mul"
+  },
+  "dex3": {
+    "revision": "24c86acb43a19fa9dd3579eab5e9bfb8317cf991",
+    "snapshot_sha256": "d46c9c0d09d9aa3bd4cae534de986fc1a7b659818eab1762d84c8db15ff977fc",
+    "episodes": 300,
+    "hours": 2.5364,
+    "windows": 273628,
+    "columns": [
+      "episode_index",
+      "length",
+      "data/chunk_index",
+      "data/file_index",
+      "_data_row_offset",
+      "_valid_start",
+      "_valid_end",
+      "videos/observation.images.cam_left_high/chunk_index",
+      "videos/observation.images.cam_left_high/file_index",
+      "_video_frame_offset/observation.images.cam_left_high",
+      "videos/observation.images.cam_left_wrist/chunk_index",
+      "videos/observation.images.cam_left_wrist/file_index",
+      "_video_frame_offset/observation.images.cam_left_wrist",
+      "videos/observation.images.cam_right_wrist/chunk_index",
+      "videos/observation.images.cam_right_wrist/file_index",
+      "_video_frame_offset/observation.images.cam_right_wrist",
+      "bucket"
+    ],
+    "modality": "video_action",
+    "action_representation": "eef_base_delta",
+    "anchor": "chunk_start",
+    "rotation": "base_left_mul"
+  }
+}

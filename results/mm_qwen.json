@@ -1,0 +1,38 @@
+{
+  "blocks": 50,
+  "decision_hz": 5,
+  "delay_ms": 0,
+  "checkpoint": "micro_test.npz",
+  "results": [
+    {
+      "source": "wbt",
+      "ep": 9,
+      "mode": "predicted",
+      "ticks": 500,
+      "aborted": false,
+      "completed": true,
+      "mean_joint_rmse_rad": 0.10682621201715788,
+      "mean_xy_m": 0.41761731716146844
+    },
+    {
+      "source": "wbt",
+      "ep": 19,
+      "mode": "predicted",
+      "ticks": 500,
+      "aborted": false,
+      "completed": true,
+      "mean_joint_rmse_rad": 0.09397683159419068,
+      "mean_xy_m": 0.4041905230757934
+    },
+    {
+      "source": "box",
+      "ep": 1000009,
+      "mode": "predicted",
+      "ticks": 500,
+      "aborted": false,
+      "completed": true,
+      "mean_joint_rmse_rad": 0.09038676284746937,
+      "mean_xy_m": 0.5718896499760896
+    }
+  ]
+}

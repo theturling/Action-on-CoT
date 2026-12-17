@@ -1,0 +1,266 @@
+[
+  {
+    "unix": 1797496625.3772871,
+    "free": [],
+    "samples": [
+      {
+        "0": {
+          "used_mib": 15081,
+          "util": 100,
+          "has_process": true
+        },
+        "1": {
+          "used_mib": 16858,
+          "util": 100,
+          "has_process": true
+        },
+        "2": {
+          "used_mib": 17688,
+          "util": 100,
+          "has_process": true
+        },
+        "3": {
+          "used_mib": 15078,
+          "util": 100,
+          "has_process": true
+        },
+        "4": {
+          "used_mib": 15335,
+          "util": 100,
+          "has_process": true
+        },
+        "5": {
+          "used_mib": 18097,
+          "util": 98,
+          "has_process": true
+        },
+        "6": {
+          "used_mib": 17281,
+          "util": 99,
+          "has_process": true
+        },
+        "7": {
+          "used_mib": 14854,
+          "util": 0,
+          "has_process": true
+        }
+      },
+      {
+        "0": {
+          "used_mib": 15081,
+          "util": 100,
+          "has_process": true
+        },
+        "1": {
+          "used_mib": 16858,
+          "util": 100,
+          "has_process": true
+        },
+        "2": {
+          "used_mib": 17688,
+          "util": 100,
+          "has_process": true
+        },
+        "3": {
+          "used_mib": 15078,
+          "util": 100,
+          "has_process": true
+        },
+        "4": {
+          "used_mib": 15335,
+          "util": 100,
+          "has_process": true
+        },
+        "5": {
+          "used_mib": 18097,
+          "util": 98,
+          "has_process": true
+        },
+        "6": {
+          "used_mib": 17281,
+          "util": 100,
+          "has_process": true
+        },
+        "7": {
+          "used_mib": 14854,
+          "util": 0,
+          "has_process": true
+        }
+      },
+      {
+        "0": {
+          "used_mib": 15081,
+          "util": 100,
+          "has_process": true
+        },
+        "1": {
+          "used_mib": 16858,
+          "util": 98,
+          "has_process": true
+        },
+        "2": {
+          "used_mib": 17688,
+          "util": 100,
+          "has_process": true
+        },
+        "3": {
+          "used_mib": 15078,
+          "util": 99,
+          "has_process": true
+        },
+        "4": {
+          "used_mib": 15335,
+          "util": 100,
+          "has_process": true
+        },
+        "5": {
+          "used_mib": 18097,
+          "util": 98,
+          "has_process": true
+        },
+        "6": {
+          "used_mib": 17281,
+          "util": 99,
+          "has_process": true
+        },
+        "7": {
+          "used_mib": 14854,
+          "util": 0,
+          "has_process": true
+        }
+      }
+    ]
+  },
+  {
+    "unix": 1797496646.4090645,
+    "free": [],
+    "samples": [
+      {
+        "0": {
+          "used_mib": 15081,
+          "util": 100,
+          "has_process": true
+        },
+        "1": {
+          "used_mib": 16858,
+          "util": 100,
+          "has_process": true
+        },
+        "2": {
+          "used_mib": 17688,
+          "util": 100,
+          "has_process": true
+        },
+        "3": {
+          "used_mib": 15098,
+          "util": 100,
+          "has_process": true
+        },
+        "4": {
+          "used_mib": 15335,
+          "util": 100,
+          "has_process": true
+        },
+        "5": {
+          "used_mib": 18097,
+          "util": 100,
+          "has_process": true
+        },
+        "6": {
+          "used_mib": 17281,
+          "util": 100,
+          "has_process": true
+        },
+        "7": {
+          "used_mib": 14854,
+          "util": 0,
+          "has_process": true
+        }
+      },
+      {
+        "0": {
+          "used_mib": 15081,
+          "util": 99,
+          "has_process": true
+        },
+        "1": {
+          "used_mib": 16858,
+          "util": 100,
+          "has_process": true
+        },
+        "2": {
+          "used_mib": 17688,
+          "util": 100,
+          "has_process": true
+        },
+        "3": {
+          "used_mib": 15098,
+          "util": 100,
+          "has_process": true
+        },
+        "4": {
+          "used_mib": 15335,
+          "util": 100,
+          "has_process": true
+        },
+        "5": {
+          "used_mib": 18097,
+          "util": 100,
+          "has_process": true
+        },
+        "6": {
+          "used_mib": 17281,
+          "util": 100,
+          "has_process": true
+        },
+        "7": {
+          "used_mib": 14854,
+          "util": 0,
+          "has_process": true
+        }
+      },
+      {
+        "0": {
+          "used_mib": 15081,
+          "util": 100,
+          "has_process": true
+        },
+        "1": {
+          "used_mib": 16858,
+          "util": 100,
+          "has_process": true
+        },
+        "2": {
+          "used_mib": 17688,
+          "util": 100,
+          "has_process": true
+        },
+        "3": {
+          "used_mib": 15098,
+          "util": 99,
+          "has_process": true
+        },
+        "4": {
+          "used_mib": 15335,
+          "util": 100,
+          "has_process": true
+        },
+        "5": {
+          "used_mib": 18097,
+          "util": 100,
+          "has_process": true
+        },
+        "6": {
+          "used_mib": 17281,
+          "util": 98,
+          "has_process": true
+        },
+        "7": {
+          "used_mib": 14854,
+          "util": 0,
+          "has_process": true
+        }
+      }
+    ]
+  }
+]

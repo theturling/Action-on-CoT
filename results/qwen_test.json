@@ -1,0 +1,13 @@
+{
+  "model": "micro_continuous",
+  "checkpoint": "micro_continuous.pt",
+  "windows": 661,
+  "gate_rate": 0.9969742813918305,
+  "metrics": {
+    "root_cm": 2.2197184562683105,
+    "body_mae_rad": 0.031182145699858665,
+    "end_body_mae_rad": 0.053550977259874344,
+    "yaw_mae_rad": 0.037118926644325256,
+    "hand_mae": 0.13152417540550232
+  }
+}
