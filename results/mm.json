@@ -1,0 +1,88 @@
+{
+  "clip": "walking_random_direction_R_001__A432.npz",
+  "clip_sha256": "499859ee4bac0ef35180383210f8ca40aaf20e66081369ac2166ba4147e52589",
+  "mujoco": "3.11.0",
+  "ort": "1.31.0",
+  "results": [
+    {
+      "kind": "official",
+      "stride_ms": 100,
+      "delay_ms": 100,
+      "ticks": 1262,
+      "completed": true,
+      "padded": 0,
+      "mean_xy_m": 0.10979848256184048,
+      "joint_codec_mae_rad": 0.0
+    },
+    {
+      "kind": "official",
+      "stride_ms": 200,
+      "delay_ms": 100,
+      "ticks": 1262,
+      "completed": true,
+      "padded": 501,
+      "mean_xy_m": 0.18121048796770747,
+      "joint_codec_mae_rad": 0.0
+    },
+    {
+      "kind": "raw",
+      "stride_ms": 100,
+      "delay_ms": 100,
+      "ticks": 1262,
+      "completed": true,
+      "padded": 0,
+      "mean_xy_m": 0.11993787991930512,
+      "joint_codec_mae_rad": 0.0
+    },
+    {
+      "kind": "raw",
+      "stride_ms": 200,
+      "delay_ms": 100,
+      "ticks": 1262,
+      "completed": true,
+      "padded": 501,
+      "mean_xy_m": 0.19106107601166775,
+      "joint_codec_mae_rad": 0.0
+    },
+    {
+      "kind": "continuous",
+      "stride_ms": 100,
+      "delay_ms": 100,
+      "ticks": 1262,
+      "completed": true,
+      "padded": 0,
+      "mean_xy_m": 0.07814377962418614,
+      "joint_codec_mae_rad": 0.012981939850093032
+    },
+    {
+      "kind": "continuous",
+      "stride_ms": 200,
+      "delay_ms": 100,
+      "ticks": 1262,
+      "completed": true,
+      "padded": 501,
+      "mean_xy_m": 0.22204521800566196,
+      "joint_codec_mae_rad": 0.013026478055597973
+    },
+    {
+      "kind": "pq",
+      "stride_ms": 100,
+      "delay_ms": 100,
+      "ticks": 1262,
+      "completed": true,
+      "padded": 0,
+      "mean_xy_m": 0.36455352153121845,
+      "joint_codec_mae_rad": 0.032747575487102665
+    },
+    {
+      "kind": "pq",
+      "stride_ms": 200,
+      "delay_ms": 100,
+      "ticks": 1262,
+      "completed": true,
+      "padded": 501,
+      "mean_xy_m": 0.4198151451446985,
+      "joint_codec_mae_rad": 0.03257580331169673
+    }
+  ]
+}

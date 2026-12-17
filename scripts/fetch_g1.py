@@ -11,16 +11,28 @@ DS = "unitreerobotics/G1_WBT_SMPL_Inspire_Walk_To_Table_Put_Cups_And_Rack_Plates
 REV = "e93531d21480a5fc9f58e380e4a5bb22610ddd64"
 
 
-def fetch(root, relative, info, hub):
+SOURCES = {
+    "wbt": (DS, REV),
+    "box": (
+        "unitreerobotics/G1_WBT_SMPL_Inspire_Box_From_Drawer_To_Coffee_Table",
+        "a4ac904ab006a185fa57a3bd318a8ec3ea46ebf1",
+    ),
+}
+
+
+def fetch(root, relative, info, hub, ds, rev):
     dest = root / relative
     dest.parent.mkdir(parents=True, exist_ok=True)
     temp = dest.with_suffix(dest.suffix + ".part")
-    if not dest.exists():
-        link = f"{hub}/datasets/{DS}/resolve/{REV}/{relative}"
+    if not dest.exists() and (not temp.exists() or temp.stat().st_size != info["size"]):
+        link = f"{hub}/datasets/{ds}/resolve/{rev}/{relative}"
         subprocess.run(
             [
                 "curl",
                 "-fsSL",
+                "--http1.1",
+                "-C",
+                "-",
                 "--connect-timeout",
                 "15",
                 "--retry",
@@ -60,15 +72,17 @@ def fetch(root, relative, info, hub):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", type=Path, default=Path("data/wbt"))
+    ap.add_argument("--root", type=Path, default=None)
     ap.add_argument("--video-shards", type=int, default=1)
     ap.add_argument("--hub", default="https://huggingface.co")
+    ap.add_argument("--source", choices=list(SOURCES), default="wbt")
     args = ap.parse_args()
-    root = args.root
+    ds, rev = SOURCES[args.source]
+    root = args.root or Path("data") / args.source
     root.mkdir(parents=True, exist_ok=True)
     listing = root / "index.json"
     if not listing.exists():
-        url = f"{args.hub}/api/datasets/{DS}/tree/{REV}?recursive=true&limit=1000"
+        url = f"{args.hub}/api/datasets/{ds}/tree/{rev}?recursive=true&limit=1000"
         subprocess.run(
             [
                 "curl",
@@ -97,10 +111,12 @@ def main():
     ]
     with ThreadPoolExecutor(max_workers=3) as pool:
         files = dict(
-            pool.map(lambda name: fetch(root, name, meta[name], args.hub), names)
+            pool.map(
+                lambda name: fetch(root, name, meta[name], args.hub, ds, rev), names
+            )
         )
     (root / "source.json").write_text(
-        json.dumps(dict(dataset=DS, revision=REV, hashes=files), indent=2) + "\n"
+        json.dumps({"dataset": ds, "revision": rev, "hashes": files}, indent=2) + "\n"
     )
 
 

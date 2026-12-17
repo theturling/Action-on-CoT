@@ -11,7 +11,7 @@ dependencies = ["numpy>=1.26", "torch>=2.5"]
 
 [project.optional-dependencies]
 build-data = ["pyarrow>=17", "av>=14", "pillow>=10"]
-qwen = ["transformers>=5.0", "accelerate>=1.5", "peft>=0.15", "pillow>=10", "torchvision"]
+qwen = ["transformers==5.27.1", "accelerate>=1.5", "pillow>=10", "torchvision"]
 dev = ["pytest>=8", "ruff>=0.12"]
 [tool.setuptools]
 packages = ["aoc"]

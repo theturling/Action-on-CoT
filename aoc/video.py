@@ -42,26 +42,29 @@ def sample(path, requested):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--root", type=Path, default=Path("data/wbt"))
+    p.add_argument("--root", type=Path, nargs="+", default=[Path("data/wbt")])
     p.add_argument("--data", type=Path, default=Path("data/g1"))
     p.add_argument("--shards", type=int, default=1)
     args = p.parse_args()
-    manifest = json.loads((args.root / "source.json").read_text())
+    manifests = [json.loads((root / "source.json").read_text()) for root in args.root]
     a = np.load(args.data / "windows.npz")
     rows = np.where(a["shard"] < args.shards)[0]
     if args.shards < 1:
         raise ValueError("need video shards")
     rgbs, pts = [], []
-    for shard in range(args.shards):
-        f = CAM + f"chunk-000/file-{shard:03}.mp4"
-        if f not in manifest["hashes"]:
-            raise ValueError("run fetch_g1 with all requested video shards first")
-        indices = np.where(a["shard"] == shard)[0]
-        if not len(indices):
-            raise ValueError("shard outside pose subset")
-        rgb, ts = sample(args.root / f, a["video_frame"][indices])
-        rgbs.append(rgb)
-        pts.append(ts)
+    if list(dict.fromkeys(a["source"])) != [r.name for r in args.root]:
+        raise ValueError("root order differs from windows")
+    for root, manifest in zip(args.root, manifests):
+        for shard in range(args.shards):
+            f = CAM + f"chunk-000/file-{shard:03}.mp4"
+            if f not in manifest["hashes"]:
+                raise ValueError("run fetch_g1 with all requested video shards first")
+            indices = np.where((a["shard"] == shard) & (a["source"] == root.name))[0]
+            if not len(indices):
+                raise ValueError("shard outside pose subset")
+            rgb, ts = sample(root / f, a["video_frame"][indices])
+            rgbs.append(rgb)
+            pts.append(ts)
     rgb = np.concatenate(rgbs)
     ts = np.concatenate(pts)
     err = np.max(abs(ts - a["video_frame"][rows] / F))
@@ -78,6 +81,7 @@ def main():
         **{
             k: a[k][rows]
             for k in [
+                "source",
                 "ep",
                 "frame",
                 "task",
@@ -93,17 +97,23 @@ def main():
     )
     print(
         json.dumps(
-            dict(
-                episodes=len(np.unique(a["ep"][rows])),
-                windows=len(rows),
-                shape=list(rgb.shape),
-                max_pts_error_s=float(err),
-                split={
+            {
+                "episodes": len(np.unique(a["ep"][rows])),
+                "windows": len(rows),
+                "shape": list(rgb.shape),
+                "max_pts_error_s": float(err),
+                "split": {
                     s: int((a["split"][rows] == i).sum()) for i, s in enumerate(SPLITS)
                 },
-                dataset=manifest["dataset"],
-                revision=manifest["revision"],
-            ),
+                "sources": [
+                    {
+                        "dataset": m["dataset"],
+                        "revision": m["revision"],
+                        "windows": int((a["source"][rows] == r.name).sum()),
+                    }
+                    for m, r in zip(manifests, args.root)
+                ],
+            },
             indent=2,
         )
     )

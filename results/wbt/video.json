@@ -1,0 +1,23 @@
+{
+  "episodes": 22,
+  "windows": 4530,
+  "shape": [
+    4530,
+    96,
+    128,
+    3
+  ],
+  "max_pts_error_s": 0.0,
+  "split": {
+    "train": 3653,
+    "val": 457,
+    "test": 420
+  },
+  "sources": [
+    {
+      "dataset": "unitreerobotics/G1_WBT_SMPL_Inspire_Walk_To_Table_Put_Cups_And_Rack_Plates_In_Dishwasher",
+      "revision": "e93531d21480a5fc9f58e380e4a5bb22610ddd64",
+      "windows": 4530
+    }
+  ]
+}

@@ -62,7 +62,13 @@ def windows(q, hand, cmd):
     delta[:, :, 0], delta[:, :, 1] = x * c + y * s, -x * s + y * c
     # Hands are discrete-time commands. Hold the last issued command at each target time.
     target = np.concatenate((delta, cmd[idx]), axis=-1)
-    return dict(frame=t, prior=hist, lag=lag, anchor=body[t], target=target.astype("f"))
+    return {
+        "frame": t,
+        "prior": hist,
+        "lag": lag,
+        "anchor": body[t],
+        "target": target.astype("f"),
+    }
 
 
 def prior_masks(lag):
@@ -146,12 +152,20 @@ def read_source(root):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--root", type=Path, default=Path("data/wbt"))
+    p.add_argument("--root", type=Path, nargs="+", default=[Path("data/wbt")])
     p.add_argument("--out", type=Path, default=Path("data/g1"))
     args = p.parse_args()
     out = args.out
     out.mkdir(exist_ok=True, parents=True)
-    a = read_source(args.root)
+    batches = []
+    if len({r.resolve() for r in args.root}) != len(args.root):
+        raise ValueError("duplicate source")
+    for i, r in enumerate(args.root):
+        d = read_source(r)
+        d["source"] = np.full(len(d["ep"]), r.name)
+        d["ep"] = d["ep"] + i * 1_000_000
+        batches.append(d)
+    a = {k: np.concatenate([b[k] for b in batches]) for k in batches[0]}
     train = a["split"] == 0
     mask, _ = prior_masks(a["lag"][train])
     x = a["prior"][train]
@@ -161,10 +175,10 @@ def main():
     np.savez(out / "prior_stats.npz", mean=mean.astype("f"), std=std.astype("f"))
     np.savez_compressed(out / "windows.npz", **a)
     report = {
-        s: dict(
-            episodes=len(np.unique(a["ep"][a["split"] == i])),
-            windows=int((a["split"] == i).sum()),
-        )
+        s: {
+            "episodes": len(np.unique(a["ep"][a["split"] == i])),
+            "windows": int((a["split"] == i).sum()),
+        }
         for i, s in enumerate(SPLITS)
     }
     report.update(

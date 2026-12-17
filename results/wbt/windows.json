@@ -1,0 +1,23 @@
+{
+  "train": {
+    "episodes": 86,
+    "windows": 19204
+  },
+  "val": {
+    "episodes": 10,
+    "windows": 2148
+  },
+  "test": {
+    "episodes": 10,
+    "windows": 2378
+  },
+  "tasks": 1,
+  "history_shape": [
+    10,
+    76
+  ],
+  "target_shape": [
+    20,
+    47
+  ]
+}

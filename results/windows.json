@@ -1,17 +1,17 @@
 {
   "train": {
-    "episodes": 86,
-    "windows": 19204
+    "episodes": 141,
+    "windows": 29402
   },
   "val": {
-    "episodes": 10,
-    "windows": 2148
+    "episodes": 16,
+    "windows": 3169
   },
   "test": {
-    "episodes": 10,
-    "windows": 2378
+    "episodes": 16,
+    "windows": 3573
   },
-  "tasks": 1,
+  "tasks": 2,
   "history_shape": [
     10,
     76

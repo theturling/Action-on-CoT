@@ -22,7 +22,12 @@ def fit(target, rank):
     spread = np.sqrt(vals[::-1][:rank].clip(1e-6))
     return {
         k: v.astype("f")
-        for k, v in dict(center=center, scale=scale, basis=basis, spread=spread).items()
+        for k, v in {
+            "center": center,
+            "scale": scale,
+            "basis": basis,
+            "spread": spread,
+        }.items()
     }
 
 
@@ -68,13 +73,13 @@ def dequantize(ids, tables):
 
 def metrics(pred, y):
     err = abs(pred - y)
-    return dict(
-        root_cm=float(np.linalg.norm(err[:, :, :3], axis=-1).mean() * 100),
-        body_mae_rad=float(err[:, :, 6:35].mean()),
-        end_body_mae_rad=float(err[:, -1, 6:35].mean()),
-        yaw_mae_rad=float(err[:, :, 5].mean()),
-        hand_mae=float(err[:, :, 35:].mean()),
-    )
+    return {
+        "root_cm": float(np.linalg.norm(err[:, :, :3], axis=-1).mean() * 100),
+        "body_mae_rad": float(err[:, :, 6:35].mean()),
+        "end_body_mae_rad": float(err[:, -1, 6:35].mean()),
+        "yaw_mae_rad": float(err[:, :, 5].mean()),
+        "hand_mae": float(err[:, :, 35:].mean()),
+    }
 
 
 def main():
@@ -96,9 +101,10 @@ def main():
     np.savez_compressed(
         args.data / "codes.npz", continuous=z[:, :64], ids=pq.astype("int32")
     )
-    summary = dict(
-        validation_windows=int(val.sum()), zero_motion_and_measured_hands=None
-    )
+    summary = {
+        "validation_windows": int(val.sum()),
+        "zero_motion_and_measured_hands": None,
+    }
     base = np.zeros_like(y[val])
     base[:, :, 35:] = src["prior"][val, -1:, 64:]
     summary["zero_motion_and_measured_hands"] = metrics(base, y[val])

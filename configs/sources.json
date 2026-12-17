@@ -1,0 +1,28 @@
+{
+  "wbt": {
+    "dataset": "unitreerobotics/G1_WBT_SMPL_Inspire_Walk_To_Table_Put_Cups_And_Rack_Plates_In_Dishwasher",
+    "revision": "e93531d21480a5fc9f58e380e4a5bb22610ddd64",
+    "hashes": {
+      "meta/episodes/chunk-000/file-000.parquet": "e25076edbf8897fe2dc75af403d7ef04b69a8d6fffd54c9a5100db11e0a8dbd5",
+      "data/chunk-000/file-000.parquet": "d93290ced73ed6b65613048a3a4f04cd463f47de25ccf3ef6c711a279e872583",
+      "meta/tasks.parquet": "bdc941dc06f28809e5a8470d68bd70a26c40839eca66fce9b61bc1fc7f82d2ae",
+      "meta/info.json": "3989cda77750741597eec54141292c46829777c8b3a3ed48d94bd824a77f398c",
+      "README.md": "0248bd6d1ccab7ed2e4e90639bce7f989366af8e096ba804d69060fadf6c1f75",
+      "videos/observation.images.head_stereo_left/chunk-000/file-000.mp4": "56a8acfaf98cf19f49da8e81cbfb998080b505e29c05058c755e725959e52480",
+      "videos/observation.images.head_stereo_left/chunk-000/file-001.mp4": "ddfedc5f4e42a7726df3885a23595117d92724fc122ec01fba93cdebf2691112"
+    }
+  },
+  "box": {
+    "dataset": "unitreerobotics/G1_WBT_SMPL_Inspire_Box_From_Drawer_To_Coffee_Table",
+    "revision": "a4ac904ab006a185fa57a3bd318a8ec3ea46ebf1",
+    "hashes": {
+      "meta/episodes/chunk-000/file-000.parquet": "6e8d5b388230fb4c16cd63c669c213703da2e709e07bb8e2f28f314280747935",
+      "data/chunk-000/file-000.parquet": "fbe8b03b90c211e70bcf262650fad17d8d1a4f3a46b9bcb0ce3016253e0e2718",
+      "meta/tasks.parquet": "586d1e0f449d30ac5b6bf00dc9c68f2f9f3c405829a2fa0ba36e70101f9076b6",
+      "meta/info.json": "e4ff7c675c8a2749110b643ad0273f78377da9ce017d17e0cf7097a76a05616c",
+      "README.md": "0248bd6d1ccab7ed2e4e90639bce7f989366af8e096ba804d69060fadf6c1f75",
+      "videos/observation.images.head_stereo_left/chunk-000/file-000.mp4": "42c045026613cb9ed89fd9fec72aefd96653c2b2cfe56115a2d0ca62e7f18d58",
+      "videos/observation.images.head_stereo_left/chunk-000/file-001.mp4": "a7d121042e87409760c7435558bd3d8e5ce1e3859cc9ef6df9feccd5bff9a4c3"
+    }
+  }
+}

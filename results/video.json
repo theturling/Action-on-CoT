@@ -1,0 +1,28 @@
+{
+  "episodes": 40,
+  "windows": 7736,
+  "shape": [
+    7736,
+    96,
+    128,
+    3
+  ],
+  "max_pts_error_s": 0.0,
+  "split": {
+    "train": 6423,
+    "val": 652,
+    "test": 661
+  },
+  "sources": [
+    {
+      "dataset": "unitreerobotics/G1_WBT_SMPL_Inspire_Walk_To_Table_Put_Cups_And_Rack_Plates_In_Dishwasher",
+      "revision": "e93531d21480a5fc9f58e380e4a5bb22610ddd64",
+      "windows": 4530
+    },
+    {
+      "dataset": "unitreerobotics/G1_WBT_SMPL_Inspire_Box_From_Drawer_To_Coffee_Table",
+      "revision": "a4ac904ab006a185fa57a3bd318a8ec3ea46ebf1",
+      "windows": 3206
+    }
+  ]
+}
