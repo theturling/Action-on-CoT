@@ -1,0 +1,18 @@
+{
+  "kind": "ae_full",
+  "seed": 43,
+  "torch": "2.11.0+cu128",
+  "device": "cpu",
+  "width": 64,
+  "params": 362106,
+  "n_train": 6389,
+  "n_val": 649,
+  "n_test": 658,
+  "steps": 600,
+  "batch": 32,
+  "train_s": 21.160011746920645,
+  "first20": 0.41628140211105347,
+  "last20": 0.15662792325019836,
+  "val_gate": 1.0,
+  "test_gate": 1.0
+}

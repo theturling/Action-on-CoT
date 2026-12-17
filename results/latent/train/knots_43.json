@@ -1,0 +1,18 @@
+{
+  "kind": "knots",
+  "seed": 43,
+  "torch": "2.11.0+cu128",
+  "device": "cpu",
+  "width": 350,
+  "params": 444760,
+  "n_train": 6389,
+  "n_val": 649,
+  "n_test": 658,
+  "steps": 600,
+  "batch": 32,
+  "train_s": 20.94691275502555,
+  "first20": 0.3446910083293915,
+  "last20": 0.18847696483135223,
+  "val_gate": 1.0,
+  "test_gate": 1.0
+}

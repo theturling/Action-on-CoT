@@ -1,0 +1,18 @@
+{
+  "kind": "native",
+  "seed": 42,
+  "torch": "2.11.0+cu128",
+  "device": "cpu",
+  "width": 640,
+  "params": 528570,
+  "n_train": 6389,
+  "n_val": 649,
+  "n_test": 658,
+  "steps": 600,
+  "batch": 32,
+  "train_s": 19.339560037013143,
+  "first20": 0.40593042969703674,
+  "last20": 0.08465373516082764,
+  "val_gate": 1.0,
+  "test_gate": 1.0
+}

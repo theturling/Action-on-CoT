@@ -1,0 +1,18 @@
+{
+  "kind": "pca",
+  "seed": 44,
+  "torch": "2.11.0+cu128",
+  "device": "cpu",
+  "width": 64,
+  "params": 362106,
+  "n_train": 6389,
+  "n_val": 649,
+  "n_test": 658,
+  "steps": 600,
+  "batch": 32,
+  "train_s": 20.485666449880227,
+  "first20": 0.34864816069602966,
+  "last20": 0.2681255340576172,
+  "val_gate": 1.0,
+  "test_gate": 1.0
+}

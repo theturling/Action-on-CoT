@@ -8,7 +8,7 @@ from .proprio import Prior
 
 
 class Events(nn.Module):
-    def __init__(self, d, kind="continuous", bins=128):
+    def __init__(self, d, kind="continuous", bins=128, payload=64):
         super().__init__()
         self.kind = kind
         self.bins = bins
@@ -16,9 +16,9 @@ class Events(nn.Module):
         self.predict = nn.Sequential(
             nn.Linear(d, 2 * d),
             nn.SiLU(),
-            nn.Linear(2 * d, 64 if kind == "continuous" else 16 * bins),
+            nn.Linear(2 * d, payload if kind == "continuous" else 16 * bins),
         )
-        self.write = nn.Linear(64, d)
+        self.write = nn.Linear(payload if kind == "continuous" else 64, d)
 
     def forward(self, h):
         act = self.predict(h)
@@ -46,7 +46,7 @@ def event_loss(gate, logits, labels):
 class Tiny(nn.Module):
     """Cheap reference for representation and input ablations, byte-level with an EOS."""
 
-    def __init__(self, mean, std, kind="continuous", bins=128, d=96):
+    def __init__(self, mean, std, kind="continuous", bins=128, d=96, payload=64):
         super().__init__()
         self.prior = Prior(mean, std, width=64, d_model=d)
         self.vision = nn.Sequential(
@@ -71,7 +71,7 @@ class Tiny(nn.Module):
         self.blocks = nn.TransformerEncoder(
             layer, 2, norm=nn.LayerNorm(d), enable_nested_tensor=False
         )
-        self.events = Events(d, kind, bins)
+        self.events = Events(d, kind, bins, payload)
         self.lm = nn.Linear(d, 257)
 
     def prefix(self, task, rgb, p, exo=None):
