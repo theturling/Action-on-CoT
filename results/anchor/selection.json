@@ -1,0 +1,40 @@
+{
+  "gain": 0.25,
+  "candidates": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "control": 0.0,
+  "order": [
+    "max complete",
+    "max coverage",
+    "min time-averaged joint error"
+  ],
+  "scores": {
+    "0.0": {
+      "completed": 9,
+      "n": 18,
+      "coverage": 0.8730531832679659,
+      "joint_rad": 0.4859554586237146
+    },
+    "0.25": {
+      "completed": 15,
+      "n": 18,
+      "coverage": 0.9633704232015197,
+      "joint_rad": 0.538747047425995
+    },
+    "0.5": {
+      "completed": 13,
+      "n": 18,
+      "coverage": 0.9063815436692584,
+      "joint_rad": 0.5321676828662222
+    },
+    "0.75": {
+      "completed": 5,
+      "n": 18,
+      "coverage": 0.7505628196162236,
+      "joint_rad": 0.5276693646194954
+    }
+  }
+}

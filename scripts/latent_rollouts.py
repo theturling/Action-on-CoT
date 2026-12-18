@@ -29,6 +29,7 @@ def rollout(
     pitch=0.0,
     refresh=1,
     sense=None,
+    observe=None,
 ):
     sim, r = b.sim, b.r
     rotation = Rotation.from_euler("z", yaw, degrees=True) * Rotation.from_euler(
@@ -80,7 +81,10 @@ def rollout(
         pos = sim.bodies_pose()[0] - gt[t + 1, 58:100].reshape(14, 3)
         wrist.append(np.linalg.norm(pos[[10, 13]], axis=1).mean())
         foot.append(np.linalg.norm(pos[[3, 6]], axis=1).mean())
-        if not tracker.record(t + 1):
+        ok = tracker.record(t + 1)
+        if observe is not None:
+            observe(t, k, j, sim, tracker.rows[-1], wrist[-1], foot[-1])
+        if not ok:
             break
     rows = tracker.rows[1:]
     if not rows:

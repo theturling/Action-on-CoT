@@ -2,7 +2,7 @@
 
 **Unitree G1 的语言与全身动作联合建模原型。** 以指令、第一视角图像和 200 ms 本体历史为输入，用同一因果序列生成普通文字和 400 ms 动作。动作事件可选 64 维连续向量或 16 组离散码，解码为 20 拍参考。冻结 MorphMimic 在 MuJoCo 中做身体跟踪。
 
-[数据与开源模型选型](docs/data-plan.md) · [训练和奖惩设计](docs/training.md) · [实验、对照与限制](docs/experiments.md) · [汇总指标](results/summary.json) · [G1 动作 latent 对照](docs/latent-comparison.md)
+[数据与开源模型选型](docs/data-plan.md) · [训练和奖惩设计](docs/training.md) · [实验、对照与限制](docs/experiments.md) · [汇总指标](results/summary.json) · [G1 动作 latent 对照](docs/latent-comparison.md) · [动作锚点与长时漂移](docs/anchor-comparison.md)
 
 ![模型结构](docs/figures/model.png)
 
@@ -14,6 +14,7 @@
 
 ## 当前进度
 
+- [第三轮动作锚点实验](docs/anchor-comparison.md)使用现有 G1 数据，保留仿真本体反馈。切换到绝对关节目标和局部根运动后，10 帧 PCA 和时序 AE 均跑满 9/9，配对关节误差分别下降 41.7% 和 44.0%。终点水平偏差仍达 2.07 和 2.77 m。当前优先采用 PCA 做下一轮仿真基线，部署默认值未变。
 - [第二轮动作表示实验](docs/latent-comparison.md)比较了 9 种输出。10 帧身体 PCA 在仿真本体长段中跑满 6/9，时序参考 AE 的单步关节目标误差更低。直接回放 20 个 MM 原生向量对姿态偏差敏感。所有方法都有显著长程误差。
 - 两个 Unitree WBT 任务，173 条状态轨迹、36,144 个动作窗口。其中 40 条有配对头部视频，形成 7,736 个监督窗口。数据包与训练权重不随 Git 分发。
 - 轻量 Transformer 完成 6 组条件 × 3 个随机种子的训练。连续动作测试集关节 MAE 为 0.02567 rad，保持当前姿态为 0.03190 rad。移除 RGB 后验证指标没有下降。当前数据还不足以证明模型依据画面和语言改变动作。

@@ -1,0 +1,118 @@
+{
+  "baseline_commit": "24ddf5a71e5bad459de310d6a5064794c46f587a",
+  "mm_commit": "770394b4a0cad9effbf807a6c03435d1699733d0",
+  "mm_sha256": {
+    "policy.onnx": "cf95194793e4732447f66432fc2381d82dd7c3d82c94da15ad074f2cfe295512",
+    "g1_amber.json": "226eddf1ee7b2d1decce495f9c92da30c35bcd7c6e8dca12726cff0a24eaa055",
+    "g1_amber.xml": "6df866e6a3f5a7dbe2050e5063443a075e5f96465673c4bc715d8c2a4a4074e8"
+  },
+  "sft_split": [
+    6389,
+    649,
+    658
+  ],
+  "pose_split": [
+    29261,
+    3153,
+    3557
+  ],
+  "key_ticks": [
+    1,
+    4,
+    7,
+    10,
+    13,
+    17,
+    20,
+    23,
+    26,
+    29
+  ],
+  "reference_to_current_check": {
+    "n": 35798,
+    "max_joint_rad": 1.1920928955078125e-07,
+    "rms_joint_rad": 1.5988449453274711e-09,
+    "max_root_xyz_m": 2.9802322387695312e-08,
+    "max_root_angles_rad": 2.9802322387695312e-08
+  },
+  "test": {
+    "9": {
+      "windows": 208,
+      "duration_s": 41.6,
+      "demo_net_yaw_deg": 70.35798645019531
+    },
+    "19": {
+      "windows": 210,
+      "duration_s": 42.0,
+      "demo_net_yaw_deg": 71.58271026611328
+    },
+    "1000009": {
+      "windows": 240,
+      "duration_s": 48.0,
+      "demo_net_yaw_deg": 97.16624450683594
+    }
+  },
+  "ae_environment": {
+    "device": "mps",
+    "python": "3.12.14",
+    "torch": "2.15.0"
+  },
+  "policy_and_sim_environment": {
+    "device": "cpu",
+    "python": "3.11.16",
+    "torch": "2.11.0+cu128",
+    "mujoco": "3.11.0",
+    "numpy": "2.4.6",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.31.0",
+    "scipy": "1.17.1",
+    "pyzmq": "27.2.0"
+  },
+  "sha256": {
+    "runs/latent/ae_ref.pt": "757be011184fea8f91ca8762e6177249a2d9eab93575a74566206bfa195167f3",
+    "runs/latent/ae_ref_codes.npz": "90d9331d04bcf9c8339256b0a95a3b7328570ea84ec8130c871faca63a1beb04",
+    "runs/latent/pca_ref_codes.npz": "244b0f10a75a70e02608e7d40f3ad44e254f894e1c7e7750c599605f7018f7c6",
+    "runs/latent/ae_ref_42.pt": "818a41d837278024b9379f909e9d7b70f19434a2e39b156285e5d8de504db41e",
+    "runs/latent/ae_ref_43.pt": "4a88f3e6e98b67a6885a34cd2fb10341ba0d69b668df3cf995633586083fbc67",
+    "runs/latent/ae_ref_44.pt": "df19b9231108f1f1ece04bb044becf490207d7e4c3f9a0dba50abf56ceec59ea",
+    "runs/latent/pca_ref_42.pt": "e5969334c6e4a7b0b264e7e5948834864b2e620f74d0b042e2a1207e0d69c1d9",
+    "runs/latent/pca_ref_43.pt": "562b9ca37153e42e5e53e085d6f321b73a750969122705a605e4f2875af6d6c9",
+    "runs/latent/pca_ref_44.pt": "4b86bfa527cabeccbfdf4bede2f9b6e3c2277d5ad77feca862353284409c14a3",
+    "runs/anchor/absolute/ae_ref.pt": "2e2f32fbbeaee24bdc98160b57dcc512324de48a4ced1830223c2396f05576a2",
+    "runs/anchor/absolute/ae_ref_codes.npz": "0e1af04bee3e1e83ce95a24aad7c3bf03c043a972eaa4b096cd2f8cb3a5db8c2",
+    "runs/anchor/absolute/pca_ref_codes.npz": "72bf706d2a581f95ec6567f22b56fc22457862e243d95732063929a37753a3f5",
+    "runs/anchor/absolute/ae_ref_42.pt": "ebdc87505f6d47fd81dd8b63bc54b00bbfd72b57f07769ea2f680b6c3e65740f",
+    "runs/anchor/absolute/ae_ref_43.pt": "3ea830da68ecb9bfef1ea1601e032fc23edcab6781c3faff826e76497ed03ee0",
+    "runs/anchor/absolute/ae_ref_44.pt": "c826baafa8ef51066a1da210bb74d3c821e6473a6ce6d1df13522611795941f3",
+    "runs/anchor/absolute/pca_ref_42.pt": "e207d093aed5fb38e2f0566815d4a11c59369025a4ab5aa4d8c85ef7bca18da0",
+    "runs/anchor/absolute/pca_ref_43.pt": "e7825feba41efdc6fa9b6c6006eb91645d09a94fda11688581e98130806a643d",
+    "runs/anchor/absolute/pca_ref_44.pt": "f1f89c717efdfcf3cc757feea90050b3f0235c086c5d9cc40a5741725abcbffd",
+    "runs/latent/poses.npz": "b24ad7dfabf17cdc10aefcc24e057d212b10193a2ea38a600d4cf83790a171b0",
+    "data/mix/sft.npz": "c22900be3cbf6e6aa76fb0f2024c26574c0e71b93a78d8a395ae3bf9b3eb5599"
+  },
+  "ae_fit": {
+    "relative": {
+      "steps": 3000,
+      "seed": 17,
+      "batch": 128,
+      "first50": 0.784003496170044,
+      "last50": 0.06414934992790222,
+      "params": 323171
+    },
+    "absolute": {
+      "steps": 3000,
+      "seed": 17,
+      "batch": 128,
+      "first50": 0.7711254954338074,
+      "last50": 0.041299354285001755,
+      "params": 323171
+    }
+  },
+  "replication": {
+    "seed": 42,
+    "methods": 6,
+    "episodes_per_method": 3,
+    "identical_raw_json_and_trace_files": true,
+    "included_as_additional_trials": false
+  }
+}

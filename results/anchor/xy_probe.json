@@ -1,0 +1,18 @@
+{
+  "source": "uncompressed ten knots, no rollout",
+  "n": 658,
+  "ticks": [
+    6,
+    15
+  ],
+  "constant_x_plus_1m": {
+    "max_abs_goal_delta": 0.0,
+    "max_abs_z_delta": 0.0,
+    "changed_z_over_1e-6": 0
+  },
+  "linear_x_0_to_0.1m": {
+    "max_abs_goal_delta": 0.09999999403953552,
+    "max_abs_z_delta": 0.5250070691108704,
+    "changed_z_over_1e-6": 658
+  }
+}
