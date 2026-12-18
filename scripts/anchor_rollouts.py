@@ -86,7 +86,7 @@ def rms(x):
     return np.sqrt(np.mean(x * x))
 
 
-def simulate(body, p, truth, policy, mode, gain, delay):
+def simulate(body, p, truth, policy, mode, gain, delay, capture=None):
     from scripts.latent_rollouts import rollout
 
     plan = np.zeros((len(p), 29, 240))
@@ -95,6 +95,8 @@ def simulate(body, p, truth, policy, mode, gain, delay):
 
     def observe(t, k, j, sim, row, wrist, foot):
         last, ref, switch = fb.applied(k, j)
+        if capture is not None:
+            capture(t, sim, ref)
         if last is None:
             last = p[0]
         trace.append(
