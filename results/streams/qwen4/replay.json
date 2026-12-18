@@ -1,0 +1,268 @@
+{
+  "expected_parts": 102,
+  "parts": 56,
+  "episodes": 34,
+  "sim_events": 10226,
+  "files": {
+    "0": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "events": 645,
+      "sha256": "90f4c1290901e088363181bfb3c8a71955cf6a2d93a5b0eb63e4232c665a87db"
+    },
+    "1": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "events": 639,
+      "sha256": "b63e29da04f86574c68778ca5abdded7f5a680c2959ef45b3908871a09b6472d"
+    },
+    "2": {
+      "seeds": [
+        43
+      ],
+      "events": 237,
+      "sha256": "e7c44a443a4a8b1232335471e13d905bd81bf752348e67ac382c06a26721f5e3"
+    },
+    "3": {
+      "seeds": [
+        43
+      ],
+      "events": 207,
+      "sha256": "cc9d90156ada864c35e57f6e333d93d57a44de783d0ba856e30a33df48b0cc8b"
+    },
+    "4": {
+      "seeds": [
+        43
+      ],
+      "events": 181,
+      "sha256": "5f461df18e5b3440b22098659d0555a7fad3420910596c19a657126b449b0bb1"
+    },
+    "5": {
+      "seeds": [
+        43
+      ],
+      "events": 190,
+      "sha256": "0fff07c3435cb5a6f4dd98ffb196722f0855db31b6a9996f3d1bd64ab5e78b92"
+    },
+    "6": {
+      "seeds": [
+        43
+      ],
+      "events": 212,
+      "sha256": "165665d01f3bb95d38d24e90c15dde2ac1cd197c256ded4c097f83586d97b7f1"
+    },
+    "7": {
+      "seeds": [
+        43
+      ],
+      "events": 188,
+      "sha256": "9ef328efea0b1adc9b7785350435332fa27a20226d3c7a13aaebf281c09cab2e"
+    },
+    "10": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "events": 576,
+      "sha256": "48274c4dfcfe6726d7a25e35e4022a193d05bef67125d6ddb77228b339fe3f23"
+    },
+    "11": {
+      "seeds": [
+        43
+      ],
+      "events": 215,
+      "sha256": "3772fbb67ac07373242aa2a0424e691d98c50192e9267e78ba36c7344ca7bf80"
+    },
+    "12": {
+      "seeds": [
+        43
+      ],
+      "events": 190,
+      "sha256": "fa9a110f8d8b3fea76aa864e45db4d0a49ea093d6071f7ca50ae3207aef7eb24"
+    },
+    "13": {
+      "seeds": [
+        43
+      ],
+      "events": 167,
+      "sha256": "9dfa0004c1e5108796fb5a8a383a1057176121f1912a9312bba761256f64f4a8"
+    },
+    "14": {
+      "seeds": [
+        43
+      ],
+      "events": 198,
+      "sha256": "0570aa0e96360826a3d38f1429d8260be5d5a0beeb3396b95a82af078c20d002"
+    },
+    "15": {
+      "seeds": [
+        43
+      ],
+      "events": 209,
+      "sha256": "05540813a57d019c3fe19ee6b6f6716be00367c2fb9c2435d886751f1476ef5d"
+    },
+    "16": {
+      "seeds": [
+        43
+      ],
+      "events": 232,
+      "sha256": "b8302dfa6eb1835c2cedb8a25860f49237d85b2d09949d84f0053a1561012b04"
+    },
+    "17": {
+      "seeds": [
+        43
+      ],
+      "events": 188,
+      "sha256": "ea251e81347e8d5c7d4fa26d446825a327ef68ad1f7eb71ac13a1c9cb8aeec6b"
+    },
+    "20": {
+      "seeds": [
+        43
+      ],
+      "events": 199,
+      "sha256": "0257dd585983f60bf3e75df200df0b86c772d801e3074ae78283a2e86da6c987"
+    },
+    "21": {
+      "seeds": [
+        43
+      ],
+      "events": 202,
+      "sha256": "c7df6636d84a3b22f4925c01e1fa1b3c2766000262d4583caf39ff6b69374c48"
+    },
+    "1000000": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "events": 420,
+      "sha256": "4b5404b91c5c831206601a3cc5a4991501f5118d6b67baaf52f146c9295c7c99"
+    },
+    "1000001": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "events": 423,
+      "sha256": "8dbfc45b9f8c03abe67a0d1cf02b4fd9daf39555a858dad856829eaa6a68acf3"
+    },
+    "1000002": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "events": 606,
+      "sha256": "90e8167198d3fc8180ef3a557f6be86508dc480b3f6db9c2e969e2a611e92393"
+    },
+    "1000003": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "events": 447,
+      "sha256": "c1c17c2970c7379da55966a35c0a17a8c3d4a9dc14839299ba13d69c23ec0983"
+    },
+    "1000004": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "events": 480,
+      "sha256": "2712480a642de36aae5ed0bf9642577f4200891fb2448df579f3b281095386fb"
+    },
+    "1000005": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "events": 438,
+      "sha256": "c0a927420c001ca2379c1a10ef39cfbcc87c608299084561077d5714a915b78f"
+    },
+    "1000006": {
+      "seeds": [
+        43,
+        44
+      ],
+      "events": 492,
+      "sha256": "c65955a36fa9cc215075e5e0703488326cd16c1b4c8a91861fd741b9ab6fe8dc"
+    },
+    "1000007": {
+      "seeds": [
+        43,
+        44
+      ],
+      "events": 366,
+      "sha256": "8a109a84abee42b77094c5ba749bd3aa814575593b53f5af9fdbb5305f233bb0"
+    },
+    "1000010": {
+      "seeds": [
+        43,
+        44
+      ],
+      "events": 280,
+      "sha256": "4fa96dfb4ec7e91d452e741fea2946fc8989ccd520b8ccfa078a9fffcd193b03"
+    },
+    "1000011": {
+      "seeds": [
+        43,
+        44
+      ],
+      "events": 304,
+      "sha256": "fb0142c1a66a1f6b77da95feaeefafe11ccafe3601614f2de2b66cb57ba1c025"
+    },
+    "1000012": {
+      "seeds": [
+        43
+      ],
+      "events": 193,
+      "sha256": "139ebacc7adfd25e664ff188de7b34a63b1b8f3ce0ad6046ebe33e97530a45ea"
+    },
+    "1000013": {
+      "seeds": [
+        43
+      ],
+      "events": 170,
+      "sha256": "23c658b8e9930871879da2b5b737da95e1aa945323fdb6c61a7437de6dd9be70"
+    },
+    "1000014": {
+      "seeds": [
+        43
+      ],
+      "events": 206,
+      "sha256": "0060492e8c7929cb950734e689257138c532dc2ab4789fe080975f0bc2d25861"
+    },
+    "1000015": {
+      "seeds": [
+        43
+      ],
+      "events": 155,
+      "sha256": "0a83eddc7013b543e11bd57f54fe18677b6378dba337abe567d3d53d3ee4c959"
+    },
+    "1000016": {
+      "seeds": [
+        43
+      ],
+      "events": 180,
+      "sha256": "93dda95226f2ba803bac3a7ae32b2a83b52d6d19b61968fbeb8fc897d7ba49aa"
+    },
+    "1000017": {
+      "seeds": [
+        43
+      ],
+      "events": 191,
+      "sha256": "19f60e3749343583b2866c56048bbf00b842dda6971d2e1aacdbca5829f78fe8"
+    }
+  }
+}

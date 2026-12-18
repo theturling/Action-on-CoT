@@ -1,0 +1,54 @@
+{
+  "backbone": "micro_random",
+  "revision": null,
+  "base_params": 32250776,
+  "trainable": 162625,
+  "qwen_lora": 2304,
+  "layers": [
+    1
+  ],
+  "rank": 8,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "bank_bytes": {
+    "cpu": 73728,
+    "cuda": 128929376
+  },
+  "device_id": "GPU-ecc73e95-1310-34c7-d9fc-93144e9b085d",
+  "train_windows": {
+    "wbt": 7156,
+    "box": 5403
+  },
+  "replay_windows": 0,
+  "load_s": 0.4196818694472313,
+  "index_hash": "51d2e7c7bb62629164957b520ac7a70cf4cbf7a92352cf0032d5e53ca4719452",
+  "codec_hash": "5a57cd4528042db6c44d9c180fdd08fdfa46e3a1321606811a8f98349d609db1",
+  "stats_hash": "4e4f59bbcc0749d0787504e004e9f5ba4166848aecb1e5eb28a47181dc849685",
+  "input_embedding_rms": 0.020007170736789703,
+  "torch_version": "2.12.1+cu130",
+  "args": {
+    "data": "data/pilot",
+    "out": "runs/boot/micro",
+    "weights": null,
+    "tokenizer": "data/qwen/tokenizer-compat",
+    "micro": true,
+    "device": "cuda",
+    "limit_gib": 3.0,
+    "spare_gib": 8.0,
+    "resident": 4,
+    "seed": 42,
+    "steps": 120,
+    "save_every": 10,
+    "val_every": 60,
+    "val_per_task": 3,
+    "length": 4,
+    "lr": 0.0001,
+    "adapter_lr": 3e-05,
+    "lm": 0.05,
+    "replay": 0.0,
+    "resume": false,
+    "audit": true,
+    "rank": 8,
+    "blocks": 3,
+    "check_interval": 1
+  }
+}

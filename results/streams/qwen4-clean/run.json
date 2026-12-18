@@ -1,0 +1,60 @@
+{
+  "backbone": "Qwen/Qwen4-35B-A3B",
+  "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "base_params": 55964637040,
+  "trainable": 1677761,
+  "qwen_lora": 307200,
+  "layers": [
+    31,
+    35,
+    39
+  ],
+  "rank": 8,
+  "device": "NVIDIA A100-SXM4-80GB",
+  "bank_bytes": {
+    "cpu": 105385426944,
+    "cuda": 6543847136
+  },
+  "device_id": "GPU-8774785c-e52f-99a1-fe9e-f1b78f4d69ea",
+  "train_windows": {
+    "wbt": 131354,
+    "box": 46833
+  },
+  "replay_windows": 6287,
+  "load_s": 10.913024811074138,
+  "index_hash": "387e5f0024a4e3ddf5b9748a87a73f9318e0b276f543545cc03aef6172882c73",
+  "codec_hash": "5a57cd4528042db6c44d9c180fdd08fdfa46e3a1321606811a8f98349d609db1",
+  "stats_hash": "4e4f59bbcc0749d0787504e004e9f5ba4166848aecb1e5eb28a47181dc849685",
+  "input_embedding_rms": 0.009499353356659412,
+  "torch_version": "2.8.0+cu128",
+  "args": {
+    "data": "/data1/lizhe/Action-on-CoT/streams",
+    "out": "runs/pilot/sft01-clean",
+    "weights": "/data1/lizhe/Action-on-CoT/models/qwen4",
+    "tokenizer": "data/qwen/tokenizer-compat",
+    "micro": false,
+    "device": "cuda",
+    "limit_gib": 16.0,
+    "spare_gib": 12.0,
+    "resident": 0,
+    "seed": 42,
+    "steps": 160,
+    "save_every": 5,
+    "val_every": 40,
+    "val_per_task": 2,
+    "length": 4,
+    "lr": 0.0001,
+    "adapter_lr": 3e-05,
+    "lm": 0.05,
+    "no_speech": false,
+    "pose_weight": 0.5,
+    "replay": 0.2,
+    "matched_clean": true,
+    "resume": false,
+    "audit": true,
+    "rank": 8,
+    "blocks": 3,
+    "check_interval": 1
+  },
+  "replay_hash": "bec1eb0b15f94654611a06577c53895dd8c100d8c5b35ffbbb62171046232117"
+}

@@ -1,0 +1,44 @@
+{
+  "index_sha256": "387e5f0024a4e3ddf5b9748a87a73f9318e0b276f543545cc03aef6172882c73",
+  "episodes": 560,
+  "distinct_tasks": {
+    "wbt": 1,
+    "box": 1
+  },
+  "counts": {
+    "train_arm_labels": {
+      "Little arm movement.": 80075,
+      "Right arm moving more.": 57239,
+      "Left arm moving more.": 27505,
+      "Similar arm movement.": 16056
+    },
+    "train": {
+      "episodes": 448,
+      "events_10hz": 180875,
+      "aligned_5hz": 90537,
+      "overlapping_4_event_segments": 178187,
+      "frames": 552912
+    },
+    "val": {
+      "episodes": 56,
+      "events_10hz": 22042,
+      "aligned_5hz": 11034,
+      "overlapping_4_event_segments": 21706,
+      "frames": 67411
+    },
+    "test": {
+      "episodes": 56,
+      "events_10hz": 23065,
+      "aligned_5hz": 11546,
+      "overlapping_4_event_segments": 22729,
+      "frames": 70475
+    }
+  },
+  "max_lag_s": 0.1666666716337204,
+  "max_abs_z": 11.398430824279785,
+  "train_400ms_codec_joint_mae": 0.010468634504973554,
+  "train_400ms_codec_per_event_mae_p50_p95": [
+    0.009080622345209122,
+    0.02197115886956453
+  ]
+}

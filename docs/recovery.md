@@ -35,3 +35,5 @@
 PCA 的整段平均 XY 误差由 1.037 降到 0.891 m，终点由 1.664 变为 1.713 m，平均航向误差从 56.6° 变为 57.5°。AE 的平均 XY 由 0.898 变为 0.896 m，航向从 69.8° 变为 74.1°。臂峰速和交接跳变量增大。误差恢复和轨迹平滑需要同时报告。三个测试演示重复种子和扰动分支高度相关，不能把 54 当成独立场景数。结果仅适用于此小型策略和冻结的仿真环境。
 
 [逐条结果与 100 ms 曲线](../results/recovery/) · [指标定义](../scripts/recovery_scores.py) · [训练](../scripts/train_recovery.py)。如有原始数据、锚点权重和 MorphMimic 依赖，设置 MM 和 PY 后运行 `bash scripts/reproduce_recovery.sh`。仅复核汇总用 `python -m scripts.summarize_recovery` 即可。
+
+运行 `python -m scripts.render_recovery --xml PATH/TO/g1_amber.xml` 可重绘测试片段。示例为测试轨迹 1000009、起点 112、正向扰动、种子 42。左右两侧是同一初始状态的 clean 与 replay 仿真记录，交接后 2 秒全身关节误差分别为 0.23075 和 0.16647 rad。需要 MuJoCo、Pillow 和 FFmpeg。片段只说明该次扰动，完整统计见上表。

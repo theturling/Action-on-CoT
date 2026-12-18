@@ -1,0 +1,53 @@
+{
+  "replay": {
+    "observed_steps": 50,
+    "checkpoint_step": 50,
+    "checkpoint_sha256": "0b9e018f9a9831623c09ca72aafbacd7f6759123b2f4c946d0593b2e15079841",
+    "trainable": 1677761,
+    "trainable_tensors": 32,
+    "optimizer_tensors_with_state": 32,
+    "finite": true,
+    "first_gradient_norms": {
+      "lora": 0.035829236044738796,
+      "prior": 5.298972869234552,
+      "head": 1.6976780799401043,
+      "gate": 0.38637590997715215
+    },
+    "lora_first_update_norm": 0.013337166711727123,
+    "peak_mib": 10837.07373046875,
+    "mean_step_s": 17.508731862045824,
+    "replay_draws": 13
+  },
+  "clean": {
+    "observed_steps": 40,
+    "checkpoint_step": 40,
+    "checkpoint_sha256": "86a02d3c937bdb876e9103549e90a0e8c0604d6fa91990bdc66456d0cb1d0190",
+    "trainable": 1677761,
+    "trainable_tensors": 32,
+    "optimizer_tensors_with_state": 32,
+    "finite": true,
+    "first_gradient_norms": {
+      "lora": 0.035829236044738796,
+      "prior": 5.280924123150118,
+      "head": 1.6976780799401043,
+      "gate": 0.38637590997715215
+    },
+    "lora_first_update_norm": 0.01333609560326167,
+    "peak_mib": 10833.52783203125,
+    "mean_step_s": 17.844328116858378,
+    "replay_draws": 0
+  },
+  "paired_steps": 40,
+  "initial_validation_equal": true,
+  "paired_sim_draws": 11,
+  "validation_before_sft": {
+    "latent": 0.5320130959153175,
+    "normalized_pose": 0.3397490158677101,
+    "event_loss": 0.6145920306444168,
+    "language": 0.0,
+    "joint_rmse": 0.18598466366529465,
+    "loss": 0.7326171919703484,
+    "action_gate_rate": 0.625,
+    "hold_rmse": 0.10846622660756111
+  }
+}

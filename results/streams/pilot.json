@@ -1,0 +1,46 @@
+{
+  "matched_labels": 7696,
+  "sim_events": 19167,
+  "episodes": 40,
+  "frames": 47043,
+  "train": 12763,
+  "val": 1297,
+  "test": 1315,
+  "paired_train": 12763,
+  "paired_episodes": 40,
+  "paired_val": 1297,
+  "paired_test": 1315,
+  "max_abs_old_z": 3.337860107421875e-06,
+  "tasks": 2,
+  "by_source": {
+    "wbt": {
+      "train": 7264,
+      "val": 910,
+      "test": 835
+    },
+    "box": {
+      "train": 5499,
+      "val": 387,
+      "test": 480
+    }
+  },
+  "mean_episode_joint_mae": {
+    "train": 0.012890917906428085,
+    "val": 0.012387159590919813,
+    "test": 0.012223079179724058
+  },
+  "sources": {
+    "wbt": {
+      "dataset": "unitreerobotics/G1_WBT_SMPL_Inspire_Walk_To_Table_Put_Cups_And_Rack_Plates_In_Dishwasher",
+      "revision": "e93531d21480a5fc9f58e380e4a5bb22610ddd64",
+      "available": 400
+    },
+    "box": {
+      "dataset": "unitreerobotics/G1_WBT_SMPL_Inspire_Box_From_Drawer_To_Coffee_Table",
+      "revision": "a4ac904ab006a185fa57a3bd318a8ec3ea46ebf1",
+      "available": 160
+    }
+  },
+  "pca_sha256": "72bf706d2a581f95ec6567f22b56fc22457862e243d95732063929a37753a3f5",
+  "index_sha256": "e784ad6a9a40da560051d61df20fdb32bde1fe25668329443d1da4370617d2bc"
+}
