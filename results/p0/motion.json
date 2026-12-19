@@ -1,0 +1,25 @@
+{
+  "index_hash": "387e5f0024a4e3ddf5b9748a87a73f9318e0b276f543545cc03aef6172882c73",
+  "episodes": 504,
+  "wbt_train": {
+    "windows": 131354,
+    "fast": 16932,
+    "rate": 0.12890357354933996
+  },
+  "wbt_val": {
+    "windows": 16022,
+    "fast": 2140,
+    "rate": 0.13356634627387343
+  },
+  "box_train": {
+    "windows": 46833,
+    "fast": 8678,
+    "rate": 0.18529669250314948
+  },
+  "box_val": {
+    "windows": 5684,
+    "fast": 1054,
+    "rate": 0.18543279380717803
+  },
+  "motion_hash": "8bda3b60746e7b97f81dbb3d90a7d9bf09419849e9bca5a9ee73ede8f1b486f5"
+}

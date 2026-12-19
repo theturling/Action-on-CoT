@@ -53,6 +53,8 @@ def main():
                 v.copy_(ck["params"][k])
         co = dict(np.load(a.data / "codec.npz"))
         codec = {k: torch.as_tensor(v, device=a.device) for k, v in co.items()}
+        net.action_mode = meta.get("action_mode", "warm")
+        net.action_codec = codec
         _, stats, prompt, (z, gate, _) = batch(net, tok, x, codec, a, None)
         ref = interpolate(unproject(z.cpu().numpy(), co))
         sample = stream.load(x["ep"])

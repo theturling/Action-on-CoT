@@ -85,6 +85,8 @@ class Duplex(nn.Module):
     def __init__(self, base, stats, device):
         super().__init__()
         self.base = base
+        self.action_mode = "warm"
+        self.action_codec = None
         d = base.config.text_config.hidden_size
         self.prior = Prior(
             torch.as_tensor(stats["mean"]),
@@ -131,7 +133,22 @@ class Duplex(nn.Module):
             h.remove()
         states = feat[p["query"] + p["speech"]].float()
         states = F.rms_norm(states, (states.shape[-1],))
-        payload = self.head(states[: len(p["query"])])
+        if self.action_mode in ("residual", "residual_xy"):
+            from .grouped import action_output
+
+            if self.action_codec is None:
+                raise ValueError("residual inference needs the matching codec")
+            payload = action_output(
+                self.head,
+                states[: len(p["query"])],
+                p["prior"][0][:, -1, :29],
+                self.action_codec,
+                self.action_mode,
+            )
+        elif self.action_mode in ("warm", "zero"):
+            payload = self.head(states[: len(p["query"])])
+        else:
+            raise ValueError("unrecognized action mode")
         gate = self.gate(states).flatten()
         logits = self.base.lm_head(feat[p["speech"]]).float() if p["speech"] else None
         return payload, gate, logits

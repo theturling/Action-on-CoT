@@ -1,0 +1,74 @@
+{
+  "timer": {
+    "start": 1797660710.679267,
+    "until": 1797696710.679267,
+    "start_utc": "2026-12-19T06:11:50.679267+00:00",
+    "until_utc": "2026-12-19T16:11:50.679267+00:00"
+  },
+  "checkpoint": {
+    "step": 10,
+    "identical_on_both": true,
+    "hash": "fa47f5bfd1371fb9cc5b554889b5a6997e32e41aa138374a16bbbdd3fcbb16b5",
+    "sha256": "4bd12de0144fff9fe04cd02ff81c700f9ab8013dbfe24bcddbbcfa18539f97c2",
+    "utc": "2026-12-19T06:13:11.232203+00:00"
+  },
+  "optimizer_states": 32,
+  "models": "GPU-8d5618d8-8c91-c963-70d3-f194184303c6,GPU-854338cf-87a3-5348-8f68-4b97ec8f6971",
+  "spec": {
+    "mode": "residual",
+    "fast": 0.25,
+    "batch_per_rank": 2,
+    "world": 2,
+    "seed": 161,
+    "duration": 36000,
+    "initial_hash": "2d3b7551091d3a482ec74dd6f0238e4c985ff6ddbe81a8df85d9a4cc6568250e",
+    "motion_hash": "8bda3b60746e7b97f81dbb3d90a7d9bf09419849e9bca5a9ee73ede8f1b486f5",
+    "val_batches": 6,
+    "val_every": 100
+  },
+  "policy": "clean",
+  "tasks": [
+    "box",
+    "wbt"
+  ],
+  "local_grad_norm": [
+    4.3578386306762695,
+    2.1912918090820312
+  ],
+  "averaged_grad_norm": [
+    2.5355064868927,
+    2.5355064868927
+  ],
+  "last_step": 13,
+  "last_loss": 0.4128994345664978,
+  "last_utc": "2026-12-19T06:13:29.388935+00:00",
+  "average_seconds": 6.071263313293457,
+  "peak_mib": [
+    13633.642578125,
+    13618.642578125
+  ],
+  "validations": [
+    {
+      "event": "validation",
+      "step": 0,
+      "utc": "2026-12-19T06:12:09.747035+00:00",
+      "rank_metrics": [
+        [
+          0.10090987384319305,
+          0.0959765762090683,
+          0.10252369940280914,
+          0.2221924066543579
+        ],
+        [
+          0.10851554572582245,
+          0.0968688577413559,
+          0.10984332859516144,
+          0.19422496855258942
+        ]
+      ],
+      "joint": 0.10471270978450775,
+      "xy": 0.0964227169752121
+    }
+  ],
+  "finished": null
+}
