@@ -1,0 +1,146 @@
+{
+  "repo": "turling/Action-on-CoT-G1-v3",
+  "revision": "4c6c3b5e7bfa489a3d19b9ba89f80395ec7d80c8",
+  "files": {
+    "LICENSE": [
+      11544,
+      "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+    ],
+    "NOTICE": [
+      1670,
+      "8fb4a4bf92d1fdb063f22c48c3d88eea8a3f76f69202a4efdf99f1613564bc44"
+    ],
+    "preview/codec.npz": [
+      93632,
+      "5a57cd4528042db6c44d9c180fdd08fdfa46e3a1321606811a8f98349d609db1"
+    ],
+    "preview/hand_z/0.bin": [
+      2044,
+      "6c4e15521ae382e3e4b5f5988e3e7b05945ee9df410e7e21bce05bcf1d2991a1"
+    ],
+    "preview/hand_z/1.bin": [
+      1839,
+      "4a7ee111db4c960f173204af9dfcbf802ce0332553bc797e992b9eeec6724945"
+    ],
+    "preview/hand_z/2.bin": [
+      2052,
+      "aec6a9cda64f68b597b5dbf93800c0a5b7ccd4621c2b8d9f878a4b5926099f2c"
+    ],
+    "preview/hand_z/3.bin": [
+      2717,
+      "317cddaf70ac141ec5fa7ce73ab138eb93631b6aa00804cb52eaaa6e6ca69344"
+    ],
+    "preview/hand_z/4.bin": [
+      1501,
+      "92829415b12b4c339660508996f6329ac5278d28bfec2d3fcbfb19c4f143b3a7"
+    ],
+    "preview/hands/0.bin": [
+      1903,
+      "6b837306f46a817c2ab374f7f206ba11ac6d2f84960a3dcdeda857510781d3b2"
+    ],
+    "preview/hands/1.bin": [
+      1782,
+      "3323d1709d1e05ef85939581b96d0c40f42262e3c0581bb9ec34fda2be6b6699"
+    ],
+    "preview/hands/2.bin": [
+      1692,
+      "e8c72876fb29b1095862770832b14f5897628adaa88547131a193f6ca2780ca9"
+    ],
+    "preview/hands/3.bin": [
+      2557,
+      "5c4dd14a6c8355313ef0a76e415ed55ad11a404f975ce9f3259673bf21d49369"
+    ],
+    "preview/hands/4.bin": [
+      1394,
+      "597d26a51fe6c851edcdd08e981b96ff2542088ca2fc34273d6d58293da404df"
+    ],
+    "preview/index.jsonl": [
+      4316,
+      "d77b6b1c3e34dc831fbe08fe7cb669c887474bc3f1e570ca009437d5d5a0153f"
+    ],
+    "preview/phases/labels.npy": [
+      3727,
+      "981b6a2f89d4bd73c7544ee89caf2e939f5d44e3811fe0b76185218ebb0a42f6"
+    ],
+    "preview/phases/manifest.json": [
+      71,
+      "84f3675326508164814b79322f4a43c42f1d8ed55393855086ecc794573acfcf"
+    ],
+    "preview/phases/offsets.npy": [
+      654,
+      "9adbb203e45516e26b24b91a4e60e741a4e8744ec54bec3a46af85763028f664"
+    ],
+    "preview/phases/phrases.json": [
+      24199,
+      "99c813f4a4c5e55964dcb0065c6de8894ffbb28b2e0791675ddccba463e229d8"
+    ],
+    "preview/poses/0.bin": [
+      31209,
+      "971ec5e9d7adaf7d2a41f95a1847f7e22fb786fa3eeded02c90fd2391b47cb12"
+    ],
+    "preview/poses/1.bin": [
+      26102,
+      "e1e7ea7d5210a5ca1fb6ce2951f7adee2071fbffef20eca13a88b07fd17b51e5"
+    ],
+    "preview/poses/2.bin": [
+      22293,
+      "1795dcd3d36a67aa600b49494c3cffd14e8a8952b5fb0ad2e9e13093873490af"
+    ],
+    "preview/poses/3.bin": [
+      29351,
+      "0f6ef8bbfadb07e43fcd31086054a330ac9bc92e1373ba1cbd3a6ba906adc684"
+    ],
+    "preview/poses/4.bin": [
+      18554,
+      "6d83a03d7bc3d0e7f6e3f1e1b0fa807e90ec65ae670ef289f6f11b0ea25326ac"
+    ],
+    "preview/poses/5.bin": [
+      36889,
+      "804d85289838ba88d9ef64515f03f47ce33943521987a6e82250dd765d9fc345"
+    ],
+    "preview/reuse.json": [
+      3,
+      "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    ],
+    "preview/rgb/0.bin": [
+      2118604,
+      "7de5790e0d4d492b1d4f36a57ab8f45000e4e11329649f3dc47e029f2243b711"
+    ],
+    "preview/rgb/1.bin": [
+      2169020,
+      "70d4fc3ee365badd4c429595a1cbc85d780d9c63fe8bbc4aa5ba7e27a039fd56"
+    ],
+    "preview/rgb/2.bin": [
+      1541941,
+      "b0b73c348acc9d514c57c2cd410cf4c98ca741b4a1c39dad3fd95a71e51d618a"
+    ],
+    "preview/rgb/3.bin": [
+      2017183,
+      "17259709eaa744bcc897caf9587e67aeea725fe266596f7bd1a07671b8c644b8"
+    ],
+    "preview/rgb/4.bin": [
+      1030733,
+      "e608b601ae2cbaff96972fe74ac5c66162dade1c0e85243494532c9be8931fbf"
+    ],
+    "preview/sources.lock.json": [
+      3,
+      "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    ],
+    "preview/stats.npz": [
+      1108,
+      "4e4f59bbcc0749d0787504e004e9f5ba4166848aecb1e5eb28a47181dc849685"
+    ],
+    "preview/v3.json": [
+      2620,
+      "87cd3226839e5f3f91eba3c489bbb83e4440787b63d605e41305dc8a9f28b1c5"
+    ],
+    "preview/views.lock.json": [
+      3,
+      "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    ],
+    "training-linux-x86_64.zip": [
+      41384500,
+      "6ebea63aa42a4239a9bf07afed48e50a9a2e043eb6b0843a467c69d2582ea055"
+    ]
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "version": "g1-v3.0",
+  "index_sha256": "e35b814cdac117d891a2ff6d8e6421e532485e13f762de9b0b38049f69280c5b",
+  "views_lock_sha256": "68353b918be160ca34c29f8a1129666e7e74d256a50c3d78a42f79e1545c625c",
+  "prior_release": "1c00a2e82b00794ca0e9fb497cec50e46ae25642",
+  "duration_by_split": {
+    "train": {
+      "recorded_h": 395.9468703703704,
+      "synthetic_h": 159.06527222222223
+    },
+    "val": {
+      "recorded_h": 5.69512037037037,
+      "synthetic_h": 0.0
+    },
+    "test": {
+      "recorded_h": 5.548425925925926,
+      "synthetic_h": 0.0
+    },
+    "retention": {
+      "recorded_h": 1.2756203703703703,
+      "synthetic_h": 0.0
+    }
+  },
+  "exact_joint_blocks": {
+    "blocks": 1967367,
+    "distinct": 1809615,
+    "distinct_hours": 502.67083333333335
+  },
+  "full_track_recomputation": {
+    "spans": 56617,
+    "frames": 72802698,
+    "ticks": 20351166,
+    "changes": 8052657,
+    "state_active": 519462640,
+    "cmd_active": 519462640,
+    "Brainco": 21496,
+    "real": 36183,
+    "real_frames": 44150515,
+    "real_ticks": 14656584,
+    "rgb_5hz": 7337371,
+    "Dex1": 1553,
+    "Inspire": 13134,
+    "sim": 20434
+  },
+  "original_hand_parquets": {
+    "bytes": 152112446,
+    "cmd_constant_sides": 10974,
+    "cmd_constant_spans": 876,
+    "cmd_zero_frames": 79852,
+    "frames": 44150515,
+    "parquets": 699,
+    "spans": 36183,
+    "state_constant_sides": 1201,
+    "state_constant_spans": 17,
+    "state_zero_frames": 27193
+  },
+  "max_inverse_error": 4.76837158203125e-07,
+  "hand_event_baseline": {
+    "train": {
+      "all": {
+        "rgb_spans": 34751,
+        "eligible_starts": 6904121,
+        "spans": 34751,
+        "windows": 6904121,
+        "valid_hands_400ms": 13808242,
+        "valid_active_hands_400ms": 13808242,
+        "hold_mae_400ms": 0.023474231928481606,
+        "active_hold_mae_400ms": 0.023474231928481606,
+        "active_hold_mae_1_to_12": 0.012778098951927762,
+        "active_peak_400ms": 0.023646676460899477
+      },
+      "events": {
+        "rgb_spans": 34751,
+        "eligible_starts": 6904121,
+        "spans": 33839,
+        "windows": 402557,
+        "valid_hands_400ms": 805114,
+        "valid_active_hands_400ms": 429245,
+        "hold_mae_400ms": 0.19906759052575648,
+        "active_hold_mae_400ms": 0.3721692829885931,
+        "active_hold_mae_1_to_12": 0.1610815230825364,
+        "active_peak_400ms": 0.37286456511544863
+      }
+    },
+    "val": {
+      "all": {
+        "rgb_spans": 518,
+        "eligible_starts": 99197,
+        "spans": 518,
+        "windows": 99197,
+        "valid_hands_400ms": 198394,
+        "valid_active_hands_400ms": 198394,
+        "hold_mae_400ms": 0.019456677352253822,
+        "active_hold_mae_400ms": 0.019456677352253822,
+        "active_hold_mae_1_to_12": 0.010569734782615005,
+        "active_peak_400ms": 0.019623383942919858
+      },
+      "events": {
+        "rgb_spans": 518,
+        "eligible_starts": 99197,
+        "spans": 511,
+        "windows": 4719,
+        "valid_hands_400ms": 9438,
+        "valid_active_hands_400ms": 4854,
+        "hold_mae_400ms": 0.19673797547926936,
+        "active_hold_mae_400ms": 0.3818107255718003,
+        "active_hold_mae_1_to_12": 0.1625758882193496,
+        "active_peak_400ms": 0.3823310696663044
+      }
+    },
+    "test": {
+      "all": {
+        "rgb_spans": 795,
+        "eligible_starts": 94756,
+        "spans": 795,
+        "windows": 94756,
+        "valid_hands_400ms": 189512,
+        "valid_active_hands_400ms": 189512,
+        "hold_mae_400ms": 0.026566742192326562,
+        "active_hold_mae_400ms": 0.026566742192326562,
+        "active_hold_mae_1_to_12": 0.01439538553298874,
+        "active_peak_400ms": 0.026778184968560135
+      },
+      "events": {
+        "rgb_spans": 795,
+        "eligible_starts": 94756,
+        "spans": 788,
+        "windows": 5629,
+        "valid_hands_400ms": 11258,
+        "valid_active_hands_400ms": 6153,
+        "hold_mae_400ms": 0.21018399372825927,
+        "active_hold_mae_400ms": 0.38380766475678224,
+        "active_hold_mae_1_to_12": 0.1629315909903817,
+        "active_peak_400ms": 0.3844603326140759
+      }
+    }
+  },
+  "phase_prefix_checks": 443,
+  "phase_hand_prefix_checks": 283,
+  "phrase_variants": 5696,
+  "weak_intent_v0": {
+    "active_prompts": 147,
+    "matched_prompts": 147,
+    "real_prompts": 240,
+    "split": {
+      "retention": {
+        "active_spans": 116,
+        "active_ticks": 6811,
+        "matched_spans": 119,
+        "matched_ticks": 45770,
+        "real_spans": 119,
+        "real_ticks": 45770
+      },
+      "test": {
+        "active_spans": 521,
+        "active_ticks": 18552,
+        "matched_spans": 523,
+        "matched_ticks": 115708,
+        "real_spans": 795,
+        "real_ticks": 198669
+      },
+      "train": {
+        "active_spans": 24087,
+        "active_ticks": 1405555,
+        "matched_spans": 24225,
+        "matched_ticks": 9247834,
+        "real_spans": 34751,
+        "real_ticks": 14207810
+      },
+      "val": {
+        "active_spans": 260,
+        "active_ticks": 15867,
+        "matched_spans": 260,
+        "matched_ticks": 74113,
+        "real_spans": 518,
+        "real_ticks": 204335
+      }
+    }
+  },
+  "v3_probes": {
+    "index_sha256": "e35b814cdac117d891a2ff6d8e6421e532485e13f762de9b0b38049f69280c5b",
+    "splits": {
+      "val": {
+        "jobs": 3354,
+        "coverage": {
+          "rgb_spans": 518,
+          "rgb_without_idle": 12,
+          "rgb_no_distinct_window": 0,
+          "rgb_grid": 518,
+          "rgb_hand_both": 70,
+          "rgb_hand_close": 510,
+          "rgb_hand_open": 500,
+          "rgb_pair": 271,
+          "rgb_reach": 498,
+          "rgb_start": 481,
+          "rgb_swap": 506
+        },
+        "hands_by_group": {
+          "rgb_grid": {
+            "Brainco": 392,
+            "Inspire": 126
+          },
+          "rgb_hand_both": {
+            "Brainco": 70
+          },
+          "rgb_hand_close": {
+            "Inspire": 124,
+            "Brainco": 386
+          },
+          "rgb_hand_open": {
+            "Brainco": 380,
+            "Inspire": 120
+          },
+          "rgb_pair": {
+            "Inspire": 68,
+            "Brainco": 203
+          },
+          "rgb_reach": {
+            "Inspire": 121,
+            "Brainco": 377
+          },
+          "rgb_start": {
+            "Brainco": 362,
+            "Inspire": 119
+          },
+          "rgb_swap": {
+            "Brainco": 380,
+            "Inspire": 126
+          }
+        }
+      },
+      "test": {
+        "jobs": 5009,
+        "coverage": {
+          "rgb_spans": 795,
+          "rgb_without_idle": 42,
+          "rgb_no_distinct_window": 0,
+          "rgb_grid": 795,
+          "rgb_hand_both": 154,
+          "rgb_hand_close": 738,
+          "rgb_hand_open": 737,
+          "rgb_pair": 350,
+          "rgb_reach": 689,
+          "rgb_start": 704,
+          "rgb_swap": 753,
+          "mm_pair": 89
+        },
+        "hands_by_group": {
+          "rgb_grid": {
+            "Inspire": 280,
+            "Brainco": 415,
+            "Dex1": 100
+          },
+          "rgb_hand_both": {
+            "Brainco": 153,
+            "Dex1": 1
+          },
+          "rgb_hand_close": {
+            "Brainco": 358,
+            "Dex1": 100,
+            "Inspire": 280
+          },
+          "rgb_hand_open": {
+            "Inspire": 261,
+            "Brainco": 376,
+            "Dex1": 100
+          },
+          "rgb_pair": {
+            "Inspire": 100,
+            "Brainco": 246,
+            "Dex1": 4
+          },
+          "rgb_reach": {
+            "Inspire": 256,
+            "Brainco": 345,
+            "Dex1": 88
+          },
+          "rgb_start": {
+            "Brainco": 411,
+            "Inspire": 254,
+            "Dex1": 39
+          },
+          "rgb_swap": {
+            "Inspire": 272,
+            "Brainco": 381,
+            "Dex1": 100
+          },
+          "mm_pair": {
+            "none": 89
+          }
+        }
+      }
+    },
+    "rows": 9073,
+    "sha256": "4563d959c16e78853db2cf370e2272d8ea10400b9c56e0111a5e30ba63ab0be6"
+  },
+  "v2_reference_comparison": {
+    "v2_matched_rows": 1420,
+    "max_abs_difference": {
+      "raw": 1.1920928955078125e-06,
+      "z": 1.0311603546142578e-05
+    }
+  },
+  "cameras": {
+    "head_stereo_left": {
+      "files": 4104,
+      "bytes": 789366123988
+    },
+    "head_stereo_right": {
+      "files": 4090,
+      "bytes": 789129927384
+    },
+    "wrist_left": {
+      "files": 3204,
+      "bytes": 620890804663
+    },
+    "wrist_right": {
+      "files": 2894,
+      "bytes": 565029560190
+    }
+  },
+  "physical_hf_video_directories": [
+    "ego",
+    "ego_right"
+  ],
+  "video_metadata": {
+    "left": {
+      "codecs": {
+        "av01": 4104
+      },
+      "files": 4104,
+      "files_total": 4104,
+      "samples": 50410254,
+      "source_total": 257,
+      "sources": 257,
+      "span_frames": 44150515,
+      "span_frames_total": 44150515,
+      "spans": 36183,
+      "spans_total": 36183,
+      "statuses": {
+        "ok": 4104
+      }
+    },
+    "right": {
+      "codecs": {
+        "av01": 4090
+      },
+      "files": 4090,
+      "files_total": 4090,
+      "samples": 50349800,
+      "source_total": 257,
+      "sources": 257,
+      "span_frames": 44150515,
+      "span_frames_total": 44150515,
+      "spans": 36183,
+      "spans_total": 36183,
+      "statuses": {
+        "ok": 4090
+      }
+    }
+  },
+  "camera_provenance": "Upstream byte-range checks of MP4 movie indices and retained spans. HF public head shards matched upstream SHA-256 and size. Wrist streams are references only.",
+  "decoded_left_sample": {
+    "files": 371,
+    "sources": 232,
+    "native_bytes": 65448715698,
+    "cache_bytes": 10094692672,
+    "frames": 606575,
+    "spans": 3299
+  },
+  "decoded_right_sample": [
+    {
+      "source": "G1_WBT_SMPL_Dex1_Unload_Items_From_Tote_To_Table",
+      "name": "videos/observation.images.head_stereo_right/chunk-000/file-009.mp4",
+      "bytes": 42215633,
+      "images": 393,
+      "spans": 3
+    },
+    {
+      "source": "G1_WBT_SMPL_Brainco_Pick_Up_Cushions",
+      "name": "videos/observation.images.head_stereo_right/chunk-000/file-029.mp4",
+      "bytes": 14915921,
+      "images": 205,
+      "spans": 1
+    },
+    {
+      "source": "G1_WBT_SMPL_Inspire_Take_Towel_From_Towel_Rack_Put_In_Washing_Machine",
+      "name": "videos/observation.images.head_stereo_right/chunk-000/file-007.mp4",
+      "bytes": 12860093,
+      "images": 217,
+      "spans": 1
+    }
+  ],
+  "anonymous_hf_decode_sample": {
+    "revision": "9f088b6f0a3b8cb88cfe9dc378dde8b224d9270c",
+    "episodes": {
+      "G1_WBT_Brainco_Make_The_Bed/295": {
+        "hand": "Brainco",
+        "left_right_rgb_mae_0_255": 15.960198402404785,
+        "shared_labels": true,
+        "frame": 6,
+        "phrase": "I have little base or wrist motion."
+      },
+      "G1_WBT_SMPL_Dex1_Pick_Up_Fried_Chicken_Leg/69": {
+        "hand": "Dex1",
+        "left_right_rgb_mae_0_255": 40.13529586791992,
+        "shared_labels": true,
+        "frame": 6,
+        "phrase": "I have little base or wrist motion."
+      },
+      "G1_WBT_SMPL_Inspire_Take_Towel_From_Towel_Rack_Put_In_Washing_Machine/79": {
+        "hand": "Inspire",
+        "left_right_rgb_mae_0_255": 21.263103485107422,
+        "shared_labels": true,
+        "frame": 6,
+        "phrase": "I adjust my legs during the laundry task."
+      }
+    },
+    "files": {
+      "ego/G1_WBT_SMPL_Dex1_Pick_Up_Fried_Chicken_Leg/chunk-000/file-003.mp4": {
+        "sha256": "3639fb5bd3496f1805cacbc2e06760c20212fce4da3fe8e4e3185ccd330d2baa",
+        "bytes": 13508483,
+        "images": 52
+      },
+      "ego/G1_WBT_SMPL_Inspire_Take_Towel_From_Towel_Rack_Put_In_Washing_Machine/chunk-000/file-009.mp4": {
+        "sha256": "ecb83759fbbd89aff447678b801880df63650cbf0c15d7bf8e356503e425a705",
+        "bytes": 41655557,
+        "images": 435
+      },
+      "ego/G1_WBT_Brainco_Make_The_Bed/chunk-000/file-010.mp4": {
+        "sha256": "e1cc193cbf984ff0ff058b575bdd9280a96a43359fec5d865726d99fe4f23b1e",
+        "bytes": 43483968,
+        "images": 779
+      },
+      "ego_right/G1_WBT_SMPL_Inspire_Take_Towel_From_Towel_Rack_Put_In_Washing_Machine/chunk-000/file-007.mp4": {
+        "sha256": "3b979be6165b19778630cf042adcb339b119c8673527702e010d6b7255f3830f",
+        "bytes": 12860093,
+        "images": 217
+      },
+      "ego_right/G1_WBT_Brainco_Make_The_Bed/chunk-000/file-009.mp4": {
+        "sha256": "afe1c453eb6aac79e3ac6ace0910282bf09a8be681d2556126ba7c3bc1df476e",
+        "bytes": 25010317,
+        "images": 487
+      },
+      "ego_right/G1_WBT_SMPL_Dex1_Pick_Up_Fried_Chicken_Leg/chunk-000/file-003.mp4": {
+        "sha256": "980eaa7bd7cb17edfb9d16d5bc81dbd4bad9a1bf7a7b906dd95dea58d5ee77e8",
+        "bytes": 116462481,
+        "images": 509
+      }
+    }
+  },
+  "limitations": [
+    "Full clock coverage is not a full decode or a measurement of camera-to-motor latency. Decode samples may overlap.",
+    "Aperture and language are weak control and stage proxies, not annotated object contacts or successes.",
+    "All model checks are pipeline tests. No task-level result or deployment validation."
+  ]
+}

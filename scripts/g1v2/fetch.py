@@ -215,6 +215,9 @@ def install(pin, root, workers, check=False, dataset=False):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "--dataset", choices=("g1-v2", "g1-v3", "g1-v3-preview"), default="g1-v2"
+    )
     p.add_argument("--data", type=Path, default=Path("data/g1"))
     p.add_argument("--weights", type=Path, default=Path("models/qwen4"))
     subset = p.add_mutually_exclusive_group()
@@ -231,7 +234,11 @@ def main():
         p.error("--workers must be positive")
     if not args.weights_only:
         install(
-            CONFIG / "g1-v2.json", args.data, args.workers, args.check, dataset=True
+            CONFIG / (args.dataset + ".json"),
+            args.data,
+            args.workers,
+            args.check,
+            dataset=True,
         )
     if not args.data_only:
         install(CONFIG / "qwen4-bf16.json", args.weights, args.workers, args.check)

@@ -13,6 +13,7 @@ import tempfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -100,7 +101,19 @@ def probe(path, required):
     return base
 
 
-def decode(path, requests, dest):
+@lru_cache(maxsize=1)
+def passthrough():
+    # FFmpeg 4 lacks fps_mode. FFmpeg 9 has removed vsync.
+    opts = subprocess.check_output(
+        ["ffmpeg", "-hide_banner", "-h", "full"], stderr=subprocess.STDOUT
+    )
+    if b"-fps_mode" in opts:
+        return ("-fps_mode", "passthrough")
+    return ("-vsync", "0")
+
+
+def decode(path, requests, dest, *, resolution=(128, 96)):
+    width, height = resolution
     base = probe(path, max(a + n for a, n, _ in requests))
     expr = "+".join(
         f"between(n,{a + 6},{a + n - 1})*not(mod(n-{a},6))" for a, n, _ in requests
@@ -123,9 +136,8 @@ def decode(path, requests, dest):
         "-map",
         "0:v:0",
         "-vf",
-        f"select='{expr}',showinfo,scale=128:96:flags=bicubic",
-        "-fps_mode",
-        "passthrough",
+        f"select='{expr}',showinfo,scale={width}:{height}:flags=bicubic",
+        *passthrough(),
         "-threads",
         "1",
         "-pix_fmt",
@@ -146,10 +158,10 @@ def decode(path, requests, dest):
                     bounds = [4 * (len(times) + 1)]
                     fp.seek(pos + bounds[0])
                     for t in times:
-                        data = proc.stdout.read(128 * 96 * 3)
-                        if len(data) != 128 * 96 * 3:
+                        data = proc.stdout.read(width * height * 3)
+                        if len(data) != width * height * 3:
                             raise ValueError(f"Short camera decode at {t} in {path}")
-                        image = Image.frombytes("RGB", (128, 96), data)
+                        image = Image.frombytes("RGB", resolution, data)
                         image.save(fp, format="JPEG", quality=85, subsampling=2)
                         bounds.append(fp.tell() - pos)
                     fp.seek(pos)

@@ -30,7 +30,7 @@ def tokens(tok, text):
     return tok.encode(text, add_special_tokens=False)
 
 
-def pack(tok, example, device, text_at):
+def pack(tok, example, device, text_at, *, vision_width=None, continuation=None):
     # Goals are provided once. No action vector, future pose, or frame number
     # is ever read here. A marker represents an already emitted action.
     prompt = tok.apply_chat_template(
@@ -49,9 +49,16 @@ def pack(tok, example, device, text_at):
     n = len(example["prior"][0])
     if text_at is not None and not 0 <= text_at < n:
         raise ValueError("speech outside sequence")
+    if continuation is not None and text_at is not None:
+        raise ValueError("cannot decode and teacher force together")
     for i in range(n):
         if example["rgb"] is not None:
-            pix, g = patchify(torch.as_tensor(example["rgb"][i], device=device))
+            frame = torch.as_tensor(example["rgb"][i], device=device)
+            if vision_width is not None:
+                from .v3_model import camera
+
+                frame = camera(frame, vision_width)
+            pix, g = patchify(frame)
             pixels.append(pix)
             grid.append(g)
             ids += [start] + [image] * (g[1] * g[2] // 4) + [end]
@@ -61,12 +68,22 @@ def pack(tok, example, device, text_at):
         action.append(len(ids))
         ids.append(slot)
         if i == text_at:
-            words = tokens(tok, describe(tuple(x[i] for x in example["prior"]))) + [
-                stop
-            ]
+            # V3 stage labels describe the observation at i. They follow that
+            # action, so the same decision cannot read its own phrase.
+            phrase = (
+                example["phase"][i]
+                if vision_width is not None
+                else describe(tuple(x[i] for x in example["prior"]))
+            )
+            if not isinstance(phrase, str) or not phrase.strip():
+                raise ValueError("missing stage description")
+            words = tokens(tok, phrase) + [stop]
             speech.extend(range(len(ids) - 1, len(ids) - 1 + len(words)))
             labels.extend(words)
             ids.extend(words)
+    if continuation is not None:
+        ids.extend(continuation)
+        speech.append(len(ids) - 1)
     prior = tuple(torch.as_tensor(x, device=device) for x in example["prior"])
     return {
         "ids": torch.tensor([ids], device=device),
@@ -107,6 +124,8 @@ class Duplex(nn.Module):
         self.register_buffer("scale", scale.detach().clamp_min(1e-5))
 
     def forward(self, p):
+        if hasattr(self, "hands"):
+            raise ValueError("use aoc.grouped.joint_forward for v3 hand observations")
         slots = self.prior(*p["prior"]).flatten(0, 1)
         slots = F.rms_norm(slots, (slots.shape[-1],)) * self.scale
         embed = self.base.get_input_embeddings()

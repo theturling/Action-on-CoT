@@ -15,11 +15,13 @@ from aoc.grouped import decode, joint_forward
 from aoc.latent import KEY
 from aoc.qwen import REV
 from aoc.streams import sha256
-from aoc.v2 import MM_SOURCE, Corpus, example
+from aoc.v2 import MM_SOURCE
+from aoc.v3_model import ARCHITECTURE, TARGETS, hand_metrics, summarize_hands
 from scripts.train_v2 import (
     barrier,
     check_pair,
     check_params,
+    configure_corpus,
     corpus_hashes,
     digest,
     expert_mode,
@@ -34,6 +36,7 @@ def plan(corpus, limit):
     """Select one decision per eligible span per group without looking at model output."""
     groups = defaultdict(list)
     coverage = {"rgb_spans": 0, "rgb_without_idle": 0, "rgb_no_distinct_window": 0}
+    grid = np.random.default_rng(20261222)
     for row in corpus.rows:
         source = "sim" if row["simulated"] else ("rgb" if row.get("rgb") else "body")
         for event in ("start", "reach"):
@@ -42,6 +45,17 @@ def plan(corpus, limit):
         if not row.get("rgb"):
             continue
         coverage["rgb_spans"] += 1
+        if hasattr(corpus, "phases"):
+            from scripts.g1v3.hand_events import event_frames
+
+            # Control: draw one legal start per span without event conditioning.
+            times = range(6, row["frames"] - 36, 6)
+            if times:
+                t = times[grid.integers(len(times))]
+                groups["rgb_grid"].append((row, t, None, "natural"))
+            for kind, times in event_frames(corpus.phases, row).items():
+                if times:
+                    groups[f"rgb_{kind}"].append((row, times[0], None, kind))
         if not row.get("idle"):
             coverage["rgb_without_idle"] += 1
             continue
@@ -80,11 +94,18 @@ def plan(corpus, limit):
 
 def prefix(x):
     """No other observation, GT, action marker history or future image is passed."""
-    return {
+    fields = {
         "task": x["task"],
         "rgb": None if x["rgb"] is None else x["rgb"][:1],
         "prior": tuple(v[:1] for v in x["prior"]),
     }
+    if "hand_id" in x:
+        fields.update(
+            hand_id=x["hand_id"],
+            hand_prior=x["hand_prior"][:1],
+            hand_valid=x["hand_valid"][:1],
+        )
+    return fields
 
 
 def intervention(x, fixed):
@@ -179,18 +200,33 @@ def evaluate(job, corpus, net, tok, c, device):
         x = xs[0]
         feed = {"go": prefix(x), "wait": prefix(xs[1])}
     else:
-        x = example(corpus.root, corpus.codec, r, j, kind)
+        x = corpus.example(r, j, kind)
         base = prefix(x)
         feed = {
             "base": base,
             "zero_dq": intervention(base, False),
             "fixed": intervention(base, True),
         }
+        if "hand_id" in base:
+            # Preserve the last observation (and thus the hand residual anchor).
+            mask = base["hand_valid"] & base["hand_valid"][:, -1:]
+            feed["fixed_hand"] = dict(
+                base,
+                hand_prior=np.where(mask, base["hand_prior"][:, -1:], 0.0),
+                hand_valid=mask,
+            )
         if idle is not None:
-            other = example(corpus.root, corpus.codec, r, idle)
+            other = corpus.example(r, idle)
             feed["idle_rgb"] = dict(base, rgb=other["rgb"][:1])
-    z, g, _, _ = joint_forward(
-        net, tok, list(feed.values()), device, c, "residual", None
+    z, g, _, _, *hands = joint_forward(
+        net,
+        tok,
+        list(feed.values()),
+        device,
+        c,
+        "residual",
+        None,
+        with_hands=hasattr(net, "hands"),
     )
     pred = decode(z[:, 0], c).cpu().numpy()
     gate = g[:, 0].sigmoid().cpu().numpy()
@@ -206,7 +242,7 @@ def evaluate(job, corpus, net, tok, c, device):
     else:
         floor = decode(torch.as_tensor(x["z"][0], device=device), c).cpu().numpy()
         values = contrasts(pred, gate, list(feed), x["raw"][0], q, floor)
-    return {
+    row = {
         "group": group,
         "episode": str(r["episode"]),
         "source": r["source"],
@@ -216,6 +252,16 @@ def evaluate(job, corpus, net, tok, c, device):
         "tasks": [v["task"] for v in feed.values()],
         "metrics": values,
     }
+    if hands:
+        # Attach labels only after the forward pass.
+        refs = xs if kind == "pair" else [x] * len(feed)
+        targets = [
+            {**obs, **{k: ref[k][:1] for keys in TARGETS for k in keys}}
+            for obs, ref in zip(feed.values(), refs, strict=True)
+        ]
+        records = hand_metrics(hands[0], targets, export=False)
+        row["hands"] = dict(zip(feed, records, strict=True))
+    return row
 
 
 def summarize(rows, draws):
@@ -273,6 +319,7 @@ def run(a, rank, world):
         raise ValueError("incompatible data or checkpoint")
     a.seed = meta["seed"]
     torch.manual_seed(a.seed)
+    Corpus = configure_corpus(a, meta)
     corpus = Corpus(a.data, split=a.split)
     jobs, coverage = plan(corpus, a.limit)
     if not jobs:
@@ -317,6 +364,17 @@ def run(a, rank, world):
             "expert_mode": a.expert_mode,
             "groups": summarize(rows, a.draws),
         }
+        if a.v3:
+            report.update(architecture=ARCHITECTURE, vision_width=a.vision_width)
+            for name, group in report["groups"].items():
+                items = [row["hands"] for row in rows if row["group"] == name]
+                group["hands"] = {
+                    condition: {
+                        key: summarize_hands([item[condition] for item in items], key)
+                        for key in ("hand", "hand_cmd")
+                    }
+                    for condition in items[0]
+                }
         if corpus.physical_ids:
             report["data"]["mm_pairs.npz"] = sha256(corpus.root / "mm_pairs.npz")
         savejson(a.out / "probe.json", report)

@@ -1,0 +1,542 @@
+{
+  "aggregate": {
+    "train": {
+      "all": {
+        "rgb_spans": 34751,
+        "eligible_starts": 6904121,
+        "spans": 34751,
+        "windows": 6904121,
+        "valid_hands_400ms": 13808242,
+        "valid_active_hands_400ms": 13808242,
+        "hold_mae_400ms": 0.023474231928481606,
+        "active_hold_mae_400ms": 0.023474231928481606,
+        "active_hold_mae_1_to_12": 0.012778098951927762,
+        "active_peak_400ms": 0.023646676460899477
+      },
+      "events": {
+        "rgb_spans": 34751,
+        "eligible_starts": 6904121,
+        "spans": 33839,
+        "windows": 402557,
+        "valid_hands_400ms": 805114,
+        "valid_active_hands_400ms": 429245,
+        "hold_mae_400ms": 0.19906759052575648,
+        "active_hold_mae_400ms": 0.3721692829885931,
+        "active_hold_mae_1_to_12": 0.1610815230825364,
+        "active_peak_400ms": 0.37286456511544863
+      }
+    },
+    "val": {
+      "all": {
+        "rgb_spans": 518,
+        "eligible_starts": 99197,
+        "spans": 518,
+        "windows": 99197,
+        "valid_hands_400ms": 198394,
+        "valid_active_hands_400ms": 198394,
+        "hold_mae_400ms": 0.019456677352253822,
+        "active_hold_mae_400ms": 0.019456677352253822,
+        "active_hold_mae_1_to_12": 0.010569734782615005,
+        "active_peak_400ms": 0.019623383942919858
+      },
+      "events": {
+        "rgb_spans": 518,
+        "eligible_starts": 99197,
+        "spans": 511,
+        "windows": 4719,
+        "valid_hands_400ms": 9438,
+        "valid_active_hands_400ms": 4854,
+        "hold_mae_400ms": 0.19673797547926936,
+        "active_hold_mae_400ms": 0.3818107255718003,
+        "active_hold_mae_1_to_12": 0.1625758882193496,
+        "active_peak_400ms": 0.3823310696663044
+      }
+    },
+    "test": {
+      "all": {
+        "rgb_spans": 795,
+        "eligible_starts": 94756,
+        "spans": 795,
+        "windows": 94756,
+        "valid_hands_400ms": 189512,
+        "valid_active_hands_400ms": 189512,
+        "hold_mae_400ms": 0.026566742192326562,
+        "active_hold_mae_400ms": 0.026566742192326562,
+        "active_hold_mae_1_to_12": 0.01439538553298874,
+        "active_peak_400ms": 0.026778184968560135
+      },
+      "events": {
+        "rgb_spans": 795,
+        "eligible_starts": 94756,
+        "spans": 788,
+        "windows": 5629,
+        "valid_hands_400ms": 11258,
+        "valid_active_hands_400ms": 6153,
+        "hold_mae_400ms": 0.21018399372825927,
+        "active_hold_mae_400ms": 0.38380766475678224,
+        "active_hold_mae_1_to_12": 0.1629315909903817,
+        "active_peak_400ms": 0.3844603326140759
+      }
+    }
+  },
+  "units": "mean absolute change of normalized aperture, compared with holding observed state at t",
+  "scope": "all = all legal RGB starts, both hands. Events = disjoint groups, offline selection only. No model scores.",
+  "splits": {
+    "train": {
+      "Brainco": {
+        "all": {
+          "rgb_spans": 20689,
+          "eligible_starts": 4390893,
+          "spans": 20689,
+          "windows": 4390893,
+          "valid_hands_400ms": 8781786,
+          "valid_active_hands_400ms": 8781786,
+          "hold_mae_400ms": 0.025107904308452368,
+          "active_hold_mae_400ms": 0.025107904308452368,
+          "active_hold_mae_1_to_12": 0.013658464920092081,
+          "active_peak_400ms": 0.025229421684972487
+        },
+        "hand_open": {
+          "rgb_spans": 20689,
+          "eligible_starts": 4390893,
+          "spans": 18807,
+          "windows": 106903,
+          "valid_hands_400ms": 213806,
+          "valid_active_hands_400ms": 106903,
+          "hold_mae_400ms": 0.1968275820884427,
+          "active_hold_mae_400ms": 0.39226350761188183,
+          "active_hold_mae_1_to_12": 0.1694183938343563,
+          "active_peak_400ms": 0.39268610800744846
+        },
+        "hand_close": {
+          "rgb_spans": 20689,
+          "eligible_starts": 4390893,
+          "spans": 19205,
+          "windows": 126595,
+          "valid_hands_400ms": 253190,
+          "valid_active_hands_400ms": 126595,
+          "hold_mae_400ms": 0.1799591484354064,
+          "active_hold_mae_400ms": 0.35851604157742495,
+          "active_hold_mae_1_to_12": 0.15431876767902022,
+          "active_peak_400ms": 0.3591521725588827
+        },
+        "hand_both": {
+          "rgb_spans": 20689,
+          "eligible_starts": 4390893,
+          "spans": 5267,
+          "windows": 19558,
+          "valid_hands_400ms": 39116,
+          "valid_active_hands_400ms": 39116,
+          "hold_mae_400ms": 0.3785096340804076,
+          "active_hold_mae_400ms": 0.3785096340804076,
+          "active_hold_mae_1_to_12": 0.16075832897158948,
+          "active_peak_400ms": 0.3786039752819986
+        }
+      },
+      "Inspire": {
+        "all": {
+          "rgb_spans": 12609,
+          "eligible_starts": 2358809,
+          "spans": 12609,
+          "windows": 2358809,
+          "valid_hands_400ms": 4717618,
+          "valid_active_hands_400ms": 4717618,
+          "hold_mae_400ms": 0.019628325711127746,
+          "active_hold_mae_400ms": 0.019628325711127746,
+          "active_hold_mae_1_to_12": 0.010700558194989293,
+          "active_peak_400ms": 0.01985965093829187
+        },
+        "hand_open": {
+          "rgb_spans": 12609,
+          "eligible_starts": 2358809,
+          "spans": 11750,
+          "windows": 59772,
+          "valid_hands_400ms": 119544,
+          "valid_active_hands_400ms": 59772,
+          "hold_mae_400ms": 0.18057546780765063,
+          "active_hold_mae_400ms": 0.35917892945050145,
+          "active_hold_mae_1_to_12": 0.15930939024660531,
+          "active_peak_400ms": 0.35955517588324515
+        },
+        "hand_close": {
+          "rgb_spans": 12609,
+          "eligible_starts": 2358809,
+          "spans": 11957,
+          "windows": 70968,
+          "valid_hands_400ms": 141936,
+          "valid_active_hands_400ms": 70968,
+          "hold_mae_400ms": 0.1759918064629797,
+          "active_hold_mae_400ms": 0.35092490332082305,
+          "active_hold_mae_1_to_12": 0.15401022472822531,
+          "active_peak_400ms": 0.3521994249632752
+        },
+        "hand_both": {
+          "rgb_spans": 12609,
+          "eligible_starts": 2358809,
+          "spans": 2298,
+          "windows": 7076,
+          "valid_hands_400ms": 14152,
+          "valid_active_hands_400ms": 14152,
+          "hold_mae_400ms": 0.3835130733171443,
+          "active_hold_mae_400ms": 0.3835130733171443,
+          "active_hold_mae_1_to_12": 0.16228502790987082,
+          "active_peak_400ms": 0.3836400342053313
+        }
+      },
+      "Dex1": {
+        "all": {
+          "rgb_spans": 1453,
+          "eligible_starts": 154419,
+          "spans": 1453,
+          "windows": 154419,
+          "valid_hands_400ms": 308838,
+          "valid_active_hands_400ms": 308838,
+          "hold_mae_400ms": 0.03576855828173665,
+          "active_hold_mae_400ms": 0.03576855828173665,
+          "active_hold_mae_1_to_12": 0.019480182686975583,
+          "active_peak_400ms": 0.036489687753492324
+        },
+        "hand_open": {
+          "rgb_spans": 1453,
+          "eligible_starts": 154419,
+          "spans": 1439,
+          "windows": 5536,
+          "valid_hands_400ms": 11072,
+          "valid_active_hands_400ms": 5536,
+          "hold_mae_400ms": 0.24830178565662733,
+          "active_hold_mae_400ms": 0.4965505172748178,
+          "active_hold_mae_1_to_12": 0.21071434396577626,
+          "active_peak_400ms": 0.5029660995061794
+        },
+        "hand_close": {
+          "rgb_spans": 1453,
+          "eligible_starts": 154419,
+          "spans": 1441,
+          "windows": 6095,
+          "valid_hands_400ms": 12190,
+          "valid_active_hands_400ms": 6095,
+          "hold_mae_400ms": 0.24693671589430002,
+          "active_hold_mae_400ms": 0.4937568659832284,
+          "active_hold_mae_1_to_12": 0.20650390519375744,
+          "active_peak_400ms": 0.49655973218301946
+        },
+        "hand_both": {
+          "rgb_spans": 1453,
+          "eligible_starts": 154419,
+          "spans": 46,
+          "windows": 54,
+          "valid_hands_400ms": 108,
+          "valid_active_hands_400ms": 108,
+          "hold_mae_400ms": 0.6150620986052133,
+          "active_hold_mae_400ms": 0.6150620986052133,
+          "active_hold_mae_1_to_12": 0.31522686525110016,
+          "active_peak_400ms": 0.6309115199579133
+        }
+      }
+    },
+    "val": {
+      "Brainco": {
+        "all": {
+          "rgb_spans": 392,
+          "eligible_starts": 76123,
+          "spans": 392,
+          "windows": 76123,
+          "valid_hands_400ms": 152246,
+          "valid_active_hands_400ms": 152246,
+          "hold_mae_400ms": 0.021133501363023284,
+          "active_hold_mae_400ms": 0.021133501363023284,
+          "active_hold_mae_1_to_12": 0.011476943462023697,
+          "active_peak_400ms": 0.021267602324341706
+        },
+        "hand_open": {
+          "rgb_spans": 392,
+          "eligible_starts": 76123,
+          "spans": 380,
+          "windows": 1490,
+          "valid_hands_400ms": 2980,
+          "valid_active_hands_400ms": 1490,
+          "hold_mae_400ms": 0.20181879533217256,
+          "active_hold_mae_400ms": 0.4026263488919143,
+          "active_hold_mae_1_to_12": 0.16951879663538746,
+          "active_peak_400ms": 0.4030265167155522
+        },
+        "hand_close": {
+          "rgb_spans": 392,
+          "eligible_starts": 76123,
+          "spans": 386,
+          "windows": 1925,
+          "valid_hands_400ms": 3850,
+          "valid_active_hands_400ms": 1925,
+          "hold_mae_400ms": 0.18921655905711188,
+          "active_hold_mae_400ms": 0.37747597505519914,
+          "active_hold_mae_1_to_12": 0.16005872314303984,
+          "active_peak_400ms": 0.3778535075543763
+        },
+        "hand_both": {
+          "rgb_spans": 392,
+          "eligible_starts": 76123,
+          "spans": 70,
+          "windows": 135,
+          "valid_hands_400ms": 270,
+          "valid_active_hands_400ms": 270,
+          "hold_mae_400ms": 0.39793056183391146,
+          "active_hold_mae_400ms": 0.39793056183391146,
+          "active_hold_mae_1_to_12": 0.16297948091854284,
+          "active_peak_400ms": 0.39793056183391146
+        }
+      },
+      "Inspire": {
+        "all": {
+          "rgb_spans": 126,
+          "eligible_starts": 23074,
+          "spans": 126,
+          "windows": 23074,
+          "valid_hands_400ms": 46148,
+          "valid_active_hands_400ms": 46148,
+          "hold_mae_400ms": 0.013924698754186567,
+          "active_hold_mae_400ms": 0.013924698754186567,
+          "active_hold_mae_1_to_12": 0.00757677966852001,
+          "active_peak_400ms": 0.014198973964200282
+        },
+        "hand_open": {
+          "rgb_spans": 126,
+          "eligible_starts": 23074,
+          "spans": 120,
+          "windows": 528,
+          "valid_hands_400ms": 1056,
+          "valid_active_hands_400ms": 528,
+          "hold_mae_400ms": 0.1727732014593185,
+          "active_hold_mae_400ms": 0.3454289786997392,
+          "active_hold_mae_1_to_12": 0.1525957229462831,
+          "active_peak_400ms": 0.3454375014866166
+        },
+        "hand_close": {
+          "rgb_spans": 126,
+          "eligible_starts": 23074,
+          "spans": 124,
+          "windows": 641,
+          "valid_hands_400ms": 1282,
+          "valid_active_hands_400ms": 641,
+          "hold_mae_400ms": 0.18488260349250607,
+          "active_hold_mae_400ms": 0.3696209011648821,
+          "active_hold_mae_1_to_12": 0.16204728676443042,
+          "active_peak_400ms": 0.3714902460714584
+        },
+        "hand_both": {
+          "rgb_spans": 126,
+          "eligible_starts": 23074,
+          "spans": 0,
+          "windows": 0,
+          "valid_hands_400ms": 0,
+          "valid_active_hands_400ms": 0,
+          "hold_mae_400ms": null,
+          "active_hold_mae_400ms": null,
+          "active_hold_mae_1_to_12": null,
+          "active_peak_400ms": null
+        }
+      },
+      "Dex1": {
+        "all": {
+          "rgb_spans": 0,
+          "eligible_starts": 0,
+          "spans": 0,
+          "windows": 0,
+          "valid_hands_400ms": 0,
+          "valid_active_hands_400ms": 0,
+          "hold_mae_400ms": null,
+          "active_hold_mae_400ms": null,
+          "active_hold_mae_1_to_12": null,
+          "active_peak_400ms": null
+        },
+        "hand_open": {
+          "rgb_spans": 0,
+          "eligible_starts": 0,
+          "spans": 0,
+          "windows": 0,
+          "valid_hands_400ms": 0,
+          "valid_active_hands_400ms": 0,
+          "hold_mae_400ms": null,
+          "active_hold_mae_400ms": null,
+          "active_hold_mae_1_to_12": null,
+          "active_peak_400ms": null
+        },
+        "hand_close": {
+          "rgb_spans": 0,
+          "eligible_starts": 0,
+          "spans": 0,
+          "windows": 0,
+          "valid_hands_400ms": 0,
+          "valid_active_hands_400ms": 0,
+          "hold_mae_400ms": null,
+          "active_hold_mae_400ms": null,
+          "active_hold_mae_1_to_12": null,
+          "active_peak_400ms": null
+        },
+        "hand_both": {
+          "rgb_spans": 0,
+          "eligible_starts": 0,
+          "spans": 0,
+          "windows": 0,
+          "valid_hands_400ms": 0,
+          "valid_active_hands_400ms": 0,
+          "hold_mae_400ms": null,
+          "active_hold_mae_400ms": null,
+          "active_hold_mae_1_to_12": null,
+          "active_peak_400ms": null
+        }
+      }
+    },
+    "test": {
+      "Brainco": {
+        "all": {
+          "rgb_spans": 415,
+          "eligible_starts": 59707,
+          "spans": 415,
+          "windows": 59707,
+          "valid_hands_400ms": 119414,
+          "valid_active_hands_400ms": 119414,
+          "hold_mae_400ms": 0.030483052994412205,
+          "active_hold_mae_400ms": 0.030483052994412205,
+          "active_hold_mae_1_to_12": 0.016544801378599722,
+          "active_peak_400ms": 0.03065029282969459
+        },
+        "hand_open": {
+          "rgb_spans": 415,
+          "eligible_starts": 59707,
+          "spans": 376,
+          "windows": 1421,
+          "valid_hands_400ms": 2842,
+          "valid_active_hands_400ms": 1421,
+          "hold_mae_400ms": 0.1978085010268586,
+          "active_hold_mae_400ms": 0.3940297394969948,
+          "active_hold_mae_1_to_12": 0.166567811768204,
+          "active_peak_400ms": 0.39425035881207576
+        },
+        "hand_close": {
+          "rgb_spans": 415,
+          "eligible_starts": 59707,
+          "spans": 358,
+          "windows": 1654,
+          "valid_hands_400ms": 3308,
+          "valid_active_hands_400ms": 1654,
+          "hold_mae_400ms": 0.18550566818560627,
+          "active_hold_mae_400ms": 0.36980683188052105,
+          "active_hold_mae_1_to_12": 0.1567790710150667,
+          "active_peak_400ms": 0.3698975211133259
+        },
+        "hand_both": {
+          "rgb_spans": 415,
+          "eligible_starts": 59707,
+          "spans": 153,
+          "windows": 523,
+          "valid_hands_400ms": 1046,
+          "valid_active_hands_400ms": 1046,
+          "hold_mae_400ms": 0.382163243998647,
+          "active_hold_mae_400ms": 0.382163243998647,
+          "active_hold_mae_1_to_12": 0.15979366031177983,
+          "active_peak_400ms": 0.38231047154555586
+        }
+      },
+      "Inspire": {
+        "all": {
+          "rgb_spans": 280,
+          "eligible_starts": 27305,
+          "spans": 280,
+          "windows": 27305,
+          "valid_hands_400ms": 54610,
+          "valid_active_hands_400ms": 54610,
+          "hold_mae_400ms": 0.01761690164392487,
+          "active_hold_mae_400ms": 0.01761690164392487,
+          "active_hold_mae_1_to_12": 0.009513090609275576,
+          "active_peak_400ms": 0.017933043588148633
+        },
+        "hand_open": {
+          "rgb_spans": 280,
+          "eligible_starts": 27305,
+          "spans": 261,
+          "windows": 700,
+          "valid_hands_400ms": 1400,
+          "valid_active_hands_400ms": 700,
+          "hold_mae_400ms": 0.18673000002013784,
+          "active_hold_mae_400ms": 0.3732035711726972,
+          "active_hold_mae_1_to_12": 0.16373940467967518,
+          "active_peak_400ms": 0.3757421424133437
+        },
+        "hand_close": {
+          "rgb_spans": 280,
+          "eligible_starts": 27305,
+          "spans": 280,
+          "windows": 883,
+          "valid_hands_400ms": 1766,
+          "valid_active_hands_400ms": 883,
+          "hold_mae_400ms": 0.18655534815950275,
+          "active_hold_mae_400ms": 0.37294450146594377,
+          "active_hold_mae_1_to_12": 0.16115300198359483,
+          "active_peak_400ms": 0.374774909319856
+        },
+        "hand_both": {
+          "rgb_spans": 280,
+          "eligible_starts": 27305,
+          "spans": 0,
+          "windows": 0,
+          "valid_hands_400ms": 0,
+          "valid_active_hands_400ms": 0,
+          "hold_mae_400ms": null,
+          "active_hold_mae_400ms": null,
+          "active_hold_mae_1_to_12": null,
+          "active_peak_400ms": null
+        }
+      },
+      "Dex1": {
+        "all": {
+          "rgb_spans": 100,
+          "eligible_starts": 7744,
+          "spans": 100,
+          "windows": 7744,
+          "valid_hands_400ms": 15488,
+          "valid_active_hands_400ms": 15488,
+          "hold_mae_400ms": 0.027928341767995538,
+          "active_hold_mae_400ms": 0.027928341767995538,
+          "active_hold_mae_1_to_12": 0.015037933440800354,
+          "active_peak_400ms": 0.02811142894162071
+        },
+        "hand_open": {
+          "rgb_spans": 100,
+          "eligible_starts": 7744,
+          "spans": 100,
+          "windows": 208,
+          "valid_hands_400ms": 416,
+          "valid_active_hands_400ms": 208,
+          "hold_mae_400ms": 0.21984869695734233,
+          "active_hold_mae_400ms": 0.4395659421570599,
+          "active_hold_mae_1_to_12": 0.1796804972381767,
+          "active_peak_400ms": 0.4395905348042456
+        },
+        "hand_close": {
+          "rgb_spans": 100,
+          "eligible_starts": 7744,
+          "spans": 100,
+          "windows": 239,
+          "valid_hands_400ms": 478,
+          "valid_active_hands_400ms": 239,
+          "hold_mae_400ms": 0.22476316052079826,
+          "active_hold_mae_400ms": 0.4491853277553574,
+          "active_hold_mae_1_to_12": 0.1872330280423497,
+          "active_peak_400ms": 0.4491853277553574
+        },
+        "hand_both": {
+          "rgb_spans": 100,
+          "eligible_starts": 7744,
+          "spans": 1,
+          "windows": 1,
+          "valid_hands_400ms": 2,
+          "valid_active_hands_400ms": 2,
+          "hold_mae_400ms": 0.45577217638492584,
+          "active_hold_mae_400ms": 0.45577217638492584,
+          "active_hold_mae_1_to_12": 0.16527277060473958,
+          "active_peak_400ms": 0.45577217638492584
+        }
+      }
+    }
+  }
+}

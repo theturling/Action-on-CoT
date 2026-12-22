@@ -1,0 +1,125 @@
+{
+  "world": 5,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.12.1+cu130",
+  "nccl": [
+    2,
+    29,
+    7
+  ],
+  "model": "Qwen/Qwen4-35B-A3B",
+  "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "parameter_count": 55964637040,
+  "trainable": 2527693,
+  "synthetic_base": true,
+  "adapter_sha256": "96426f93ade30b35d577456d0c3c37147ec21eb3d51ec37f1c63ca36ba56d68c",
+  "initial": "7d3a2d8795b7a767b4a77529b8be4501b49515534be425115e585ceba16090b1",
+  "dataset": {
+    "codec.npz": "5a57cd4528042db6c44d9c180fdd08fdfa46e3a1321606811a8f98349d609db1",
+    "stats.npz": "4e4f59bbcc0749d0787504e004e9f5ba4166848aecb1e5eb28a47181dc849685",
+    "index.jsonl": "d77b6b1c3e34dc831fbe08fe7cb669c887474bc3f1e570ca009437d5d5a0153f",
+    "reuse.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "v3.json": "87cd3226839e5f3f91eba3c489bbb83e4440787b63d605e41305dc8a9f28b1c5",
+    "phases/manifest.json": "84f3675326508164814b79322f4a43c42f1d8ed55393855086ecc794573acfcf",
+    "phases/phrases.json": "99c813f4a4c5e55964dcb0065c6de8894ffbb28b2e0791675ddccba463e229d8",
+    "phases/offsets.npy": "9adbb203e45516e26b24b91a4e60e741a4e8744ec54bec3a46af85763028f664",
+    "phases/labels.npy": "981b6a2f89d4bd73c7544ee89caf2e939f5d44e3811fe0b76185218ebb0a42f6",
+    "eye": "left"
+  },
+  "vision_width": 256,
+  "limit_gib": 21.0,
+  "status": "passed",
+  "start_utc": "Tue Dec 22 12:38:25 UTC 2026",
+  "end_utc": "Tue Dec 22 12:38:41 UTC 2026",
+  "snapshots": {
+    "stress.py": "c24db74c8d1b1ffc047b9a9c965270bbf01743a36b69babc695ae34e279d9a7f",
+    "run.sh": "d27c533954ab3f65b3a8d689fdbceaaa479c4534fdfa126437f707cf89f685d5",
+    "scripts/train_v2.py": "ed40be799becaddefb6fea5d05444b7a59fabf65e4ba6dafa78c75102f55e776",
+    "aoc/duplex.py": "41ccc406d94f88293adf21ef258b208cb6f36504b534b42e92c63c546d5859f9",
+    "aoc/grouped.py": "39eafd6a7023e896396c764ce69cfa7c64e9d8d3e58721760924a82f103be62c",
+    "aoc/v3_model.py": "3226667e599861c5b1e257ce6b7bac71740cc5ca69142bbd4cdb118fdc57769c",
+    "aoc/v3.py": "bf8f33dc6d188746d2867fdbea47dfe8f6db584ed0e345d7dc1566b238b2c7ec"
+  },
+  "label": "One five-GPU engineering smoke test with a shared synthetic BF16 weight pool at Qwen4-35B-A3B shapes.",
+  "limits": [
+    "Only the base configuration, buffers, tokenizer, v2 step5000 adapter, codec, stats and v3 preview data are real. Base weights are synthetic, including repeated rows for PLE.",
+    "The logical parameter count includes offloaded tables. The shared CPU pool reuses storage.",
+    "VRAM figures are peaks from the PyTorch CUDA allocator and exclude driver or NCCL allocations outside it.",
+    "The diagnostic windows intentionally include large changes in hand state and repeat two instruction pairs.",
+    "Model quality, sustained throughput, RTX 4090 memory use and production performance require separate tests."
+  ],
+  "safety": {
+    "unchanged_before_after": true,
+    "gpu_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "preflight_samples": 3,
+    "timeout_s": 180
+  },
+  "max_setup_gib": 18.114795207977295,
+  "batch_per_rank": 2,
+  "visual_size": [
+    256,
+    192
+  ],
+  "image_tokens_per_frame": 48,
+  "windows_per_update": 10,
+  "updates": [
+    {
+      "mode": "mixed",
+      "phase_at": 0,
+      "feedback_valid": 2640,
+      "command_valid": 2640,
+      "global_loss": 1.3930867910385132,
+      "grad_norm": 0.8415278196334839,
+      "hand_grads": {
+        "feedback": 0.15998663008213043,
+        "command": 0.045375142246484756,
+        "to_slots": 0.147811159491539
+      },
+      "model_hash": "41d92948a8629376c4851b602d373cef3214c165498e8a8f49de8a239e23363c",
+      "hand_windows": {
+        "Brainco": 3,
+        "Inspire": 2,
+        "Dex1": 3,
+        "none": 2
+      },
+      "distinct_episodes": 4,
+      "rgb_windows": 8,
+      "max_peak_gib": 19.325711250305176,
+      "max_reserved_gib": 19.443359375,
+      "max_elapsed_s": 2.6791655644774437,
+      "max_tokens": 268
+    },
+    {
+      "mode": "all_rgb_pair",
+      "phase_at": 3,
+      "feedback_valid": 4800,
+      "command_valid": 2400,
+      "global_loss": 1.416725993156433,
+      "grad_norm": 0.9876518249511719,
+      "hand_grads": {
+        "feedback": 0.022211767733097076,
+        "command": 0.08763626217842102,
+        "to_slots": 0.15696017444133759
+      },
+      "model_hash": "c3f329a2a3776daa6b3cbb44980c4567b280a507ade9a05bb3e7639c6ce4f748",
+      "hand_windows": {
+        "Brainco": 6,
+        "Inspire": 4
+      },
+      "distinct_episodes": 2,
+      "rgb_windows": 10,
+      "max_peak_gib": 19.357829093933105,
+      "max_reserved_gib": 19.44921875,
+      "max_elapsed_s": 1.4460276141762733,
+      "max_tokens": 256
+    }
+  ],
+  "max_peak_gib": 19.357829093933105,
+  "max_reserved_gib": 19.44921875
+}

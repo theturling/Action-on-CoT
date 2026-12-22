@@ -2,6 +2,25 @@
 
 **Unitree G1 的语言与全身动作联合建模原型。** 以指令、第一视角图像和 200 ms 本体历史为输入，用同一因果序列生成普通文字和 400 ms 动作。当前动作事件为 64 维连续码，解码为 10 个参考节点，插值为 20 拍可执行参考和 9 拍预览。冻结 MorphMimic 在 MuJoCo 中做身体跟踪。
 
+## G1 v3 · 头摄、双手与阶段语言
+
+[Hugging Face 公开数据](https://huggingface.co/datasets/turling/Action-on-CoT-G1-v3) · [下载与验证](docs/v3.md) · [模型](docs/v3-model.md) · [灵巧手映射](docs/v3-hands.md) · [阶段与事件](docs/v3-phases.md)
+
+**555.012 小时训练轨迹**中，395.947 小时是真机全身、头戴双目原视频、双手反馈与控制指令同步的片段，159.065 小时是无相机、无手部传感器的 Kimodo 仿真。数据集约 1.58 TB。两眼记录同一运动，时长只计一次。训练默认读取左目，按需切换右目。
+
+在已有 CUDA PyTorch、NumPy、Pillow、curl 的 Linux x86_64 机器上，先进入仓库根目录。将下列挂载点换成可写目录，旧版 Qwen4 权重可复用，给 v3 数据与训练记录各用新目录。
+
+```bash
+export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5
+export DATA=/data/aoc/g1-v3 WEIGHTS=/data/aoc/qwen4 RUN=/data/aoc/runs/g1-v3-6
+bash scripts/g1-v3.sh smoke
+bash scripts/g1-v3.sh
+```
+
+第一条脚本用约 51 MB 的真实预览包执行四步微型模型自检。第二条从固定版本下载核心包和单眼约 789 GB 原片，边校验边转为 5 Hz 训练缓存，随后启动 5–8 卡专家分片。保留本地原片须在首次准备时设置 `KEEP_VIDEO=1`。建议给数据留 200 GB，给全新基座及共享权重缓存另留 230 GiB。先检查工作流可运行 `bash scripts/g1-v3.sh prepare`，此命令会下载正式数据和模型。
+
+训练使用因果动作标志与独立的连续动作头。阶段短句由任务和截至当前时刻的运动生成，属于弱监督。手部指令没有接到真机，当前验证覆盖数据一致性和训练链路。下文 v2 与早期图示保留供复现。
+
 ## 单机 5–8 张 4090 · G1 v2
 
 [Hugging Face 公开数据集](https://huggingface.co/datasets/turling/Action-on-CoT-G1) · [实验设计与基准](docs/g1-v2.md) · [环境、续训与评估](docs/8gpu.md) · [可选补图](docs/expand-rgb.md)

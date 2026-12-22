@@ -103,7 +103,7 @@ def read_physical_pairs(path):
     return ids, q
 
 
-def example(root, codec, r, frame, kind="natural", prompt=None):
+def example(root, codec, r, frame, kind="natural", prompt=None, *, image_reader=images):
     fps = r["fps"]
     q = decompress(part(root, r["pose"]))
     if len(q) != r["frames"] or fps not in (30, 50):
@@ -115,7 +115,7 @@ def example(root, codec, r, frame, kind="natural", prompt=None):
     if r.get("rgb"):
         if frame % (fps // 5):
             raise ValueError("off camera clock")
-        rgb = images(root, r["rgb"], t // (fps // 5) - 1)
+        rgb = image_reader(root, r["rgb"], t // (fps // 5) - 1)
     if kind == "wait":
         # Construct the counterfactual only AFTER the shared causal observation.
         q[frame + 1 :] = q[frame]
@@ -223,6 +223,9 @@ class Corpus:
             )
         ]
 
+    def example(self, r, t, kind="natural", prompt=None):
+        return example(self.root, self.codec, r, t, kind, prompt)
+
     def pair_at(self, i, seed=0):
         return self._pair(self.pairs[i], np.random.default_rng([seed, i]))
 
@@ -230,10 +233,7 @@ class Corpus:
         t = int(rng.choice(r["go"]))
         words = PROMPTS["test" if self.split == "retention" else self.split]
         pos, neg = words[rng.integers(len(words))]
-        return [
-            example(self.root, self.codec, r, t, k, w)
-            for k, w in [("go", pos), ("wait", neg)]
-        ]
+        return [self.example(r, t, k, w) for k, w in [("go", pos), ("wait", neg)]]
 
     def pair(self, seed, step, rank):
         rng = np.random.default_rng([seed, step, rank, 97])
@@ -275,5 +275,5 @@ class Corpus:
                 )
             else:
                 t = int(rng.choice(r[k]))
-            xs.append(example(self.root, self.codec, r, t, k))
+            xs.append(self.example(r, t, k))
         return xs

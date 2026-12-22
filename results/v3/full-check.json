@@ -1,0 +1,77 @@
+{
+  "torch": "2.8.0+cu128",
+  "world": 5,
+  "width": 256,
+  "rows": [
+    {
+      "rank": 0,
+      "episode": "G1_WBT_Brainco_Clean_Tea_Table_Garbage/68",
+      "frame": 654,
+      "hand": "Brainco",
+      "label": "I have little base or wrist motion.",
+      "loss": 0.8830238580703735,
+      "norm": 3.7494635581970215,
+      "hand_norm": 0.2697385254635793,
+      "before": "b41fc4d8787433506c4017caad336ca205e2cd70f515dfc772530f9fff50f394",
+      "after": "b62be3d324d452b1e5c25cb40e8a076a87a4200020832426253982e4ac4f59d8",
+      "params": 2527693
+    },
+    {
+      "rank": 1,
+      "episode": "G1_WBT_Inspire_Pick_Cloth_On_Bed_And_Put_In_Laundry/115",
+      "frame": 648,
+      "hand": "Inspire",
+      "label": "I open my right hand to put the bed clothes in the basket.",
+      "loss": 0.8288974761962891,
+      "norm": 3.7494635581970215,
+      "hand_norm": 0.2697385254635793,
+      "before": "b41fc4d8787433506c4017caad336ca205e2cd70f515dfc772530f9fff50f394",
+      "after": "b62be3d324d452b1e5c25cb40e8a076a87a4200020832426253982e4ac4f59d8",
+      "params": 2527693
+    },
+    {
+      "rank": 2,
+      "episode": "G1_WBT_Dex1_Put_Clothes_into_Washing_Machine/39",
+      "frame": 30,
+      "hand": "Dex1",
+      "label": "My wrists and base are moving very little.",
+      "loss": 0.49892428517341614,
+      "norm": 3.7494635581970215,
+      "hand_norm": 0.2697385254635793,
+      "before": "b41fc4d8787433506c4017caad336ca205e2cd70f515dfc772530f9fff50f394",
+      "after": "b62be3d324d452b1e5c25cb40e8a076a87a4200020832426253982e4ac4f59d8",
+      "params": 2527693
+    },
+    {
+      "rank": 3,
+      "episode": "kimodo-g1-longhorizon-v2/0",
+      "frame": 510,
+      "hand": "none",
+      "label": "My base and wrists are nearly still.",
+      "loss": 2.3003628253936768,
+      "norm": 3.7494635581970215,
+      "hand_norm": 0.2697385254635793,
+      "before": "b41fc4d8787433506c4017caad336ca205e2cd70f515dfc772530f9fff50f394",
+      "after": "b62be3d324d452b1e5c25cb40e8a076a87a4200020832426253982e4ac4f59d8",
+      "params": 2527693
+    },
+    {
+      "rank": 4,
+      "episode": "G1_WBT_Brainco_Clean_Tea_Table_Garbage/68",
+      "frame": 654,
+      "hand": "Brainco",
+      "label": "I have little base or wrist motion.",
+      "loss": 0.8830238580703735,
+      "norm": 3.7494635581970215,
+      "hand_norm": 0.2697385254635793,
+      "before": "b41fc4d8787433506c4017caad336ca205e2cd70f515dfc772530f9fff50f394",
+      "after": "b62be3d324d452b1e5c25cb40e8a076a87a4200020832426253982e4ac4f59d8",
+      "params": 2527693
+    }
+  ],
+  "synthetic_base": false,
+  "backend": "CPU Gloo",
+  "updates": 1,
+  "model": "Qwen/Qwen4-35B-A3B",
+  "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8"
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>G1 v3 · 双手与第一视角</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#152633;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:4vh 22px}nav,header,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #ccd6d4;padding-bottom:15px}
+small,label{color:#516771;font-size:13px}b{font-weight:650}h1{font-size:25px;letter-spacing:-.5px;margin:2px 0 0}
+button,select{font:inherit;color:inherit;border:1px solid #c4ccca;border-radius:7px;padding:8px 13px;background:white;cursor:pointer}button:disabled{opacity:.5;cursor:auto}
+button:hover:not(:disabled){border-color:#18735f}#play{background:#13594d;border-color:#13594d;color:white;width:85px}
+.grid{display:grid;grid-template-columns:44fr 56fr;gap:26px;margin:20px 0}
+img{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:9px;background:#e2eae7}#id{display:block;overflow-wrap:anywhere;padding-top:7px;font:12px/1.5 monospace}
+article{background:white;border:1px solid #d8dfdb;border-radius:12px;padding:18px 22px}
+p{margin:4px 0 13px}#phrase{font-size:20px;font-weight:600;line-height:1.32;color:#14624f}
+.legend{border-top:1px solid #dde3e2;padding-top:12px;margin:18px 0 10px;font-size:13px}#task{font-weight:500}
+svg{display:block;width:100%;height:auto;overflow:visible}#hands{display:grid;grid-template-columns:1fr 1fr;gap:18px}#hands b,time{font-variant-numeric:tabular-nums}#hands .row{gap:2px}
+footer{font-size:13px;line-height:1.7;color:#52616b;margin-top:18px}#track{width:100%;margin:12px 0 15px;accent-color:#13594d;cursor:pointer}.pill{color:#126352;background:#e5efeb;padding:2px 9px;border-radius:4px}
+@media(max-width:700px){main{padding:12px}.grid{grid-template-columns:1fr;gap:10px}article{padding:12px}nav{gap:6px}#hands{gap:10px}#phrase{font-size:18px}h1{font-size:20px}}
+</style>
+<main>
+<header><div><small>ACTION-ON-COT　/　G1 v3　　真机数据核验</small><h1>第一视角与双手动作</h1></div><select id="choose" aria-label="真机轨迹"></select></header>
+<div class="grid"><section><img id="image" alt="G1 左目头摄画面"><small id="id"></small></section>
+<article>
+<label>任务指令</label><p id="task"></p>
+<div class="row"><label>当前阶段语言 · 弱标签</label><small class="pill" id="evidence"></small></div>
+<p id="phrase"></p>
+<div class="row legend"><b>双手开度 · 30 Hz</b><div><span style="color:#166752">━ 反馈</span>　<span style="color:#ab561a">┄ 控制指令</span></div></div>
+<div id="hands"></div>
+</article></div>
+<nav><div><button id="prev" aria-label="上一帧">←</button> <button id="play">播放</button> <button id="next" aria-label="下一帧">→</button></div>
+<time id="stamp"></time><button id="event">下一次手部变化 ↗</button></nav>
+<input type="range" id="track" aria-label="片段时间" min="0" step="1" value="0">
+<footer>图像按训练采样率 5 Hz 播放。曲线覆盖整个片段，竖线标记当前时刻。Brainco 和 Inspire 取食指至小指的平均开度，Dex1 取夹爪开度，数值越大越张开。<br>
+英文短句来自任务与截至当前帧的运动规则，用于语言监督。图中没有模型预测，也未标注接触或抓取成功。<br>
+来源　Unitree Robotics G1 WBT · Apache 2.0　 /　Action-on-CoT G1 v3</footer>
+</main>
+<script type="application/json" id="records">__PAYLOAD__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),all=JSON.parse(el("records").textContent);
+let clip,i=0,timer;
+all.forEach((c,n)=>el("choose").add(new Option(c.hand+"  ·  "+c.split+"  /  "+c.id.split("/").pop(),n)));
+function chart(side){
+  const path=trace=>trace.reduce((s,p,n)=>p[side]===null?s:s+(n&&trace[n-1][side]!==null?"L":"M")+(n*240/(trace.length-1)).toFixed(1)+" "+(92-p[side]*82).toFixed(1),"");
+  return '<div><div class="row"><b>'+["左手","右手"][side]+'</b><small id="num'+side+'"></small></div><svg viewBox="0 0 240 104"><path d="M0 10H240M0 51H240M0 92H240" stroke="#dee7e1"/><path d="'+path(clip.traces[1])+'" stroke="#c37234" stroke-width="2" stroke-dasharray="4 3" fill="none"/><path d="'+path(clip.traces[0])+'" stroke="#14624f" stroke-width="2" fill="none"/><path id="cursor'+side+'" d="M0 0V102" stroke="#182639" stroke-width="1.25"/></svg></div>';
+}
+function stop(){clearInterval(timer);timer=null;el("play").textContent="播放"}
+function seek(k){
+  i=Math.max(0,Math.min(k,clip.frames.length-1));
+  const f=clip.frames[i],t=f.frame;
+  el("track").value=i;el("image").src="data:image/jpeg;base64,"+f.jpg;
+  el("phrase").textContent=f.text;
+  el("evidence").textContent=({task_intent:"任务意图",kinematic:"运动阶段",tentative_goal:"可能意图",task_context:"任务上下文"})[f.confidence]||f.confidence;
+  el("stamp").textContent=(t/30).toFixed(1)+" s  /  "+(clip.frames.at(-1).frame/30).toFixed(1)+" s　·　片段第 "+t+" 帧";
+  for(let j=0;j<2;j++){
+    el("num"+j).textContent=clip.traces.map(x=>x[t][j]===null?"—":x[t][j].toFixed(2)).join(" / ");
+    el("cursor"+j).setAttribute("transform","translate("+(240*t/(clip.traces[0].length-1))+" 0)");
+  }
+  el("prev").disabled=i===0;el("next").disabled=i===clip.frames.length-1;
+  if(el("next").disabled)stop();
+}
+function onset(f,j){return f.hand&&(!j||clip.frames[j-1].hand!==f.hand)}
+function load(){
+  stop();clip=all[Number(el("choose").value)];
+  el("id").textContent=clip.id;el("task").textContent=clip.task;
+  el("hands").innerHTML=chart(0)+chart(1);el("track").max=clip.frames.length-1;
+  const first=clip.frames.findIndex(onset);el("event").disabled=first<0;seek(Math.max(0,first));
+}
+el("choose").onchange=load;el("track").oninput=()=>{stop();seek(Number(el("track").value))};
+el("event").onclick=()=>{stop();const j=clip.frames.findIndex((f,n)=>n>i&&onset(f,n));seek(j<0?clip.frames.findIndex(onset):j)};
+el("prev").onclick=()=>{stop();seek(i-1)};el("next").onclick=()=>{stop();seek(i+1)};
+el("play").onclick=()=>{if(timer)return stop();if(i===clip.frames.length-1)seek(0);el("play").textContent="暂停";timer=setInterval(()=>seek(i+1),200)};
+load();
+</script></html>

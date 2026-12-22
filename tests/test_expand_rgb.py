@@ -246,3 +246,49 @@ def test_limit_and_existing_stage(sample):
     ]
     assert "rgb" in changed[0]
     assert changed[1:] == rows[1:]
+
+
+def test_v3_original_video_to_causal_cache(sample, monkeypatch):
+    from aoc.v3 import rgb_frames, select_eye
+    from scripts.g1v3 import camera
+
+    root, _, local, rows = sample
+    monkeypatch.setenv("AOC_V3_EYE", "left")
+    video = local / SOURCE / VIDEO
+    h = sha256(video)
+    right = VIDEO.replace("_left/", "_right/")
+    (root / "views.lock.json").write_text(
+        json.dumps(
+            {SOURCE: {"files": {k: [video.stat().st_size, h] for k in [VIDEO, right]}}}
+        )
+    )
+    rows = rows[:2]
+    for i, r in enumerate(rows):
+        r.update(
+            ego=f"ego/{SOURCE}/chunk-000/file-000.mp4",
+            rgb=[f"rgb/{h}.bin", 9 * i, (r["frames"] - 1) // 6],
+        )
+        r.update(
+            views={"head_stereo_right": [right, r["camera"][1]]}, rgb_right=r["rgb"]
+        )
+    save(root / "index.jsonl", rows)
+    (job,) = camera.jobs(root)
+    result = camera.materialize(root, job, None, [local])
+    assert result["images"] == 19
+    assert camera.materialize(root, job, None) == result
+    for row in rows:
+        ids = np.arange(row["rgb"][2])
+        images = rgb_frames(root, row["rgb"], ids)
+        assert images.shape == (len(ids), 240, 320, 3)
+        expected = ((row["camera"][1] + 6 * ids + 6) * 17 % 220) * 255 / 219
+        np.testing.assert_allclose(images.mean((1, 2, 3)), expected, atol=3)
+        with pytest.raises(ValueError):
+            rgb_frames(root, row["rgb"], np.array([len(ids)]))
+        select_eye(row, "right")
+        assert row["ego"].startswith("ego_right/")
+        assert row["camera"][0] == right
+    monkeypatch.setenv("AOC_V3_EYE", "right")
+    assert camera.jobs(root)[0][0][1] == right
+    (root / rows[0]["rgb"][0]).write_bytes(b"bad")
+    with pytest.raises(ValueError, match="cache corrupt"):
+        camera.materialize(root, job, None)

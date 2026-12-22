@@ -12,6 +12,21 @@ py=${PYTHON:-python3}
 weights=${WEIGHTS:-models/qwen4}
 data=${DATA:-${BASE_DATA:-data/g1}}
 base_data=${BASE_DATA:-$data}
+release=${AOC_G1_RELEASE:-v2}
+if [[ "$release" == v3 ]]; then
+    base_data=$data
+    if [[ $AOC_V3_EYE != left && $AOC_V3_EYE != right ]]; then
+        echo "EYE must be left or right." >&2
+        exit 2
+    fi
+    if [[ -f "$data/index.jsonl" && ! -f "$data/v3.json" && ! -f "$data/.v3-download" ]]; then
+        echo "Use a new DATA directory for G1 v3. Preserving $data." >&2
+        exit 2
+    fi
+elif [[ "$release" != v2 || -f "$data/v3.json" || -f "$data/.v3-download" ]]; then
+    echo "For G1 v3 use scripts/g1-v3.sh. Check DATA." >&2
+    exit 2
+fi
 run=${RUN:-runs/v2}
 workers=${WORKERS:-4}
 runtime=${RUNTIME:-.aoc-env}
@@ -26,6 +41,7 @@ if [[ "$mode" != prepare && "$mode" != smoke ]]; then
     # Count CUDA's logical devices. Physical ordinals may be sparse or UUIDs.
     nproc=$("$py" - "$mode" "$run" <<'PY'
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -39,7 +55,13 @@ if not torch.distributed.is_nccl_available():
 mode, directory = sys.argv[1:]
 run = Path(directory)
 if mode == "train" and (run / "latest.pt").is_file() and (run / "run.json").is_file():
-    previous = json.loads((run / "run.json").read_text())["world"]
+    meta = json.loads((run / "run.json").read_text())
+    previous = meta["world"]
+    if "hashes" in meta:
+        saved_eye = meta["hashes"].get("eye")
+        expected = os.environ.get("AOC_V3_EYE") if os.environ.get("AOC_G1_RELEASE")=="v3" else None
+        if saved_eye != expected:
+            sys.exit("Release or camera differs from the previous training. Choose a new RUN directory.")
     if previous != count:
         sys.exit(f"{run} used {previous} GPUs. Resume with {previous} GPUs or set RUN to a new directory for {count} GPUs.")
 print(count)
@@ -47,7 +69,7 @@ PY
     )
 fi
 # Expanded RGB sets have a different index. Verify their original pinned release.
-if [[ -z ${BASE_DATA:-} && -f "$data/expansion.json" ]]; then
+if [[ $release == v2 && -z ${BASE_DATA:-} && -f "$data/expansion.json" ]]; then
     base_data=$("$py" - "$data/expansion.json" <<'PY'
 import json
 import sys
@@ -60,12 +82,31 @@ print(base)
 PY
     )
 fi
-"$py" -m scripts.g1v2.fetch --data-only --data "$base_data" --workers "$workers"
+if [[ $release == v3 ]]; then
+    mkdir -p "$data"
+    touch "$data/.v3-download"
+    if [[ $mode == smoke ]]; then
+        export AOC_V3_EYE=left
+        "$py" -m scripts.g1v2.fetch --data-only --data "$base_data" --workers "$workers" --dataset g1-v3-preview
+        data="$base_data/preview"
+    else
+        "$py" -m scripts.g1v2.fetch --data-only --data "$base_data" --workers "$workers" --dataset g1-v3
+    fi
+else
+    "$py" -m scripts.g1v2.fetch --data-only --data "$base_data" --workers "$workers"
+fi
 "$py" -m scripts.g1v2.wheels "$base_data/training-linux-x86_64.zip" --venv "$runtime"
 python_bin="$runtime/bin/python"
 export PYTHONNOUSERSITE=1
 if [[ "$mode" == smoke ]]; then
     exec "$python_bin" -m scripts.train_v2 --smoke --data "$data" --pair-every 2 --steps 4 --out "$(mktemp -d ./smoke-XXXXXX)" "$@"
+fi
+if [[ $release == v3 ]]; then
+    video_options=(--workers "${VIDEO_WORKERS:-$workers}")
+    if [[ ${KEEP_VIDEO:-0} == 1 ]]; then video_options+=(--keep); fi
+    echo "G1 v3: preparing $AOC_V3_EYE head camera at $data (one-time transfer about 789 GB)."
+    "$python_bin" -m scripts.g1v3.camera --data "$data" --manifest configs/g1-v3.json \
+        "${video_options[@]}"
 fi
 "$py" -m scripts.g1v2.fetch --weights-only --weights "$weights" --workers "$workers"
 if [[ "$mode" == prepare ]]; then exit 0; fi
@@ -75,11 +116,11 @@ shared=(--data "$data" --weights "$weights")
 ckpt=${CKPT:-$run/best.pt}
 case "$mode" in
 train)
-    options=()
+    options=(--steps "${STEPS:-50000}")
     if [[ -f "$run/latest.pt" ]]; then options+=(--resume)
     elif [[ "${INIT:-1}" == 1 ]]; then options+=(--init "$base_data/step5000.safetensors")
     fi
-    exec "${launch[@]}" scripts.train_v2 "${shared[@]}" --out "$run" --steps "${STEPS:-50000}" "${options[@]}" "$@" ;;
+    exec "${launch[@]}" scripts.train_v2 "${shared[@]}" --out "$run" "${options[@]}" "$@" ;;
 eval)
     exec "${launch[@]}" scripts.train_v2 "${shared[@]}" --evaluate "$ckpt" --out "${OUT:-$run-eval}" --split test --val-batches 64 --eval-pairs 32 "$@" ;;
 probe)

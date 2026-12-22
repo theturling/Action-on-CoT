@@ -17,6 +17,10 @@ def launch(tmp_path):
     shutil.copyfile(
         Path(__file__).resolve().parents[1] / "scripts" / script.name, script
     )
+    wrapper = script.with_name("g1-v3.sh")
+    shutil.copyfile(
+        Path(__file__).resolve().parents[1] / "scripts" / wrapper.name, wrapper
+    )
     runtime = tmp_path / ".aoc-env/bin/python"
     runtime.parent.mkdir(parents=True)
     runtime.write_text("""#!/usr/bin/env bash
@@ -38,7 +42,7 @@ cuda = SimpleNamespace(device_count=lambda: int(os.environ["VISIBLE"]))
 distributed = SimpleNamespace(is_nccl_available=lambda: os.environ["NCCL"] == "1")
 """)
 
-    def run(count, *args, mask=None, nccl=True, **settings):
+    def run(count, *args, mask=None, nccl=True, v3=False, **settings):
         env = {
             "PATH": os.environ["PATH"],
             "PYTHON": str(runtime),
@@ -52,7 +56,7 @@ distributed = SimpleNamespace(is_nccl_available=lambda: os.environ["NCCL"] == "1
         for name in ("last-args", "last-mask", "calls"):
             (tmp_path / name).write_text("")
         result = subprocess.run(
-            ["bash", script, *args],
+            ["bash", wrapper if v3 else script, *args],
             env=env,
             capture_output=True,
             text=True,
@@ -179,3 +183,28 @@ def test_expanded_dataset_keeps_original_source(launch, tmp_path):
     assert str(moved / "training-linux-x86_64.zip") in result.calls[1]
     assert argv[argv.index("--data") + 1] == str(expanded)
     assert argv[argv.index("--init") + 1] == str(moved / "step5000.safetensors")
+
+
+@pytest.mark.parametrize("count", range(5, 9))
+def test_v3_separate_cache(launch, tmp_path, count):
+    data = str(tmp_path / "my data")
+    result, argv = launch(
+        count, v3=True, DATA=data, WEIGHTS="w path", RUN="r path", EYE="right"
+    )
+    assert result.returncode == 0, result.stderr
+    assert f"--nproc_per_node={count}" in argv and data in argv
+    assert (
+        "r path" in argv and "w path" in argv and data + "/step5000.safetensors" in argv
+    )
+    assert "g1-v3" in result.calls[0]
+    assert any("scripts.g1v3.camera" in c and data in c for c in result.calls)
+    result, argv = launch(0, "smoke", v3=True, DATA=data)
+    assert result.returncode == 0 and "g1-v3-preview" in result.calls[0]
+    assert "--smoke" in argv and data + "/preview" in argv
+    assert not any("scripts.g1v3.camera" in c for c in result.calls)
+
+
+def test_v3_will_not_overwrite_v2(launch, tmp_path):
+    (tmp_path / "index.jsonl").touch()
+    result, _ = launch(6, v3=True, DATA=str(tmp_path))
+    assert result.returncode != 0 and not result.calls and "Preserving" in result.stderr
