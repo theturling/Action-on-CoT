@@ -2,7 +2,6 @@
 
 import argparse
 import fcntl
-import getpass
 import os
 import platform
 import shutil
@@ -62,28 +61,6 @@ def preflight(gpu):
             )
 
 
-def private_token():
-    saved = Path(
-        os.environ.get("HF_TOKEN_PATH")
-        or Path(os.environ.get("HF_HOME") or Path.home() / ".cache" / "huggingface")
-        / "token"
-    )
-    token = os.environ.pop("HF_TOKEN", "").strip()
-    if not token and saved.is_file():
-        token = saved.read_text().strip()
-    if not token:
-        if not sys.stdin.isatty():
-            raise ValueError(
-                "No HF login. Use an interactive terminal once or provide HF_TOKEN with read access."
-            )
-        token = getpass.getpass(
-            "Hugging Face read token (private G1 runtime, hidden, not saved): "
-        ).strip()
-    if not token:
-        raise ValueError("Empty Hugging Face token.")
-    return token
-
-
 def install_base(payload, names, target, final):
     # Only the archive and wheels already verified against the pinned release enter this step.
     [archive] = [payload / n for n in names if n.endswith(".tar.gz")]
@@ -121,12 +98,6 @@ def install_base(payload, names, target, final):
         check=True,
     )
     subprocess.run(pip + ["check"], check=True)
-    tools = target / "tools"
-    tools.mkdir()
-    for tool in ("ffmpeg", "ffprobe"):
-        dest = tools / tool
-        shutil.copyfile(payload / "runtime" / tool, dest)
-        dest.chmod(0o755)
     shutil.copyfile(payload / "runtime" / BUNDLE, target / BUNDLE)
     # Fix shebangs written by pip before publishing the staged directory.
     for entry in (target / "python" / "bin").iterdir():
@@ -158,12 +129,7 @@ def provision(root):
                 raise ValueError(
                     f"Allow 18 GiB for the runtime in {root} or set AOC_ENV_DIR."
                 )
-            token = (
-                private_token()
-                if any(not (cache / k).is_file() for k in files)
-                else None
-            )
-            fetch.install(PIN, cache, 4, dataset=True, token=token)
+            fetch.install(PIN, cache, 4, dataset=True)
             with tempfile.TemporaryDirectory(dir=root, prefix=".base-") as work:
                 install_base(cache, files, Path(work), runtime)
                 Path(work).rename(runtime)
@@ -180,6 +146,8 @@ def provision(root):
 
 
 def launch(mode, extra):
+    # The runtime is public. Keep inherited credentials out of all subprocesses.
+    os.environ.pop("HF_TOKEN", None)
     gpu = mode in ("train", "eval", "probe")
     preflight(gpu)
     data = Path(os.environ.get("DATA") or "data/g1-v3").resolve()
@@ -189,12 +157,10 @@ def launch(mode, extra):
         .resolve()
     )
     runtime = provision(root)
-    os.environ.pop("HF_TOKEN", None)
     py = str(runtime / "python/bin/python3")
     os.environ.update(
         PYTHON=py,
         RUNTIME=str(runtime / "venv"),
-        PATH=str(runtime / "tools") + os.pathsep + os.environ["PATH"],
         OMP_NUM_THREADS="2",
         OPENBLAS_NUM_THREADS="1",
         MKL_NUM_THREADS="2",

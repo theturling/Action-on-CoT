@@ -1,18 +1,10 @@
 {
   "repo": "turling/Action-on-CoT-G1-runtime",
-  "revision": "95b162f5401f0d29286c1541868f912e50c91f04",
+  "revision": "d16c92ae880f0d941736d33877756b970cd326da",
   "files": {
     "runtime/cpython-3.12.16+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": [
       31010528,
       "482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad"
-    ],
-    "runtime/ffmpeg": [
-      79826272,
-      "e7e7fb30477f717e6f55f9180a70386c62677ef8a4d4d1a5d948f4098aa3eb99"
-    ],
-    "runtime/ffprobe": [
-      79665792,
-      "4f231a1960d83e403d08f7971e271707bec278a9ae18e21b8b5b03186668450d"
     ],
     "runtime/mpmath-1.3.0-py3-none-any.whl": [
       536198,
@@ -26,45 +18,45 @@
       16527618,
       "fd83c01228a688733f1ded5201c678f0c53ecc1006ffbc404db9f7a899ac6249"
     ],
-    "runtime/nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl": [
-      594346921,
-      "8ac4e771d5a348c551b2a426eda6193c19aa630236b418086020df5ba9667142"
+    "runtime/nvidia_cublas_cu12-12.8.4.1-1aoc-py3-none-manylinux_2_27_x86_64.whl": [
+      594297970,
+      "00d0c6b44d4d6830bdd14c90eb2e0e25ffd31cbf1f29e95bcac929b4d7c5d4e6"
     ],
-    "runtime/nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": [
-      10248621,
-      "ea0cb07ebda26bb9b29ba82cda34849e73c166c18162d3913575b0c9db9a6182"
+    "runtime/nvidia_cuda_cupti_cu12-12.8.90-1aoc-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": [
+      2345166,
+      "5d7789ef947d83394da2b7138f7b2ffdb4fd870c680ffc682e7aec5f600a15a9"
     ],
-    "runtime/nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl": [
-      88040029,
-      "a7756528852ef889772a84c6cd89d41dfa74667e24cca16bb31f8f061e3e9994"
+    "runtime/nvidia_cuda_nvrtc_cu12-12.8.93-1aoc-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl": [
+      44003501,
+      "3d01c6bcd13ee335b97437b6d8bbffa00c94b5f0efd8b4b2e83d2b0736a61a17"
     ],
-    "runtime/nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": [
-      954765,
-      "adade8dcbd0edf427b7204d480d6066d33902cab2a4707dcfc48a2d0fd44ab90"
+    "runtime/nvidia_cuda_runtime_cu12-12.8.90-1aoc-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": [
+      230896,
+      "8f861b9dca4d8d5e50ee73fb5bd1c75f1bc961de8f0fb8d64a7b49b0fbab8704"
     ],
-    "runtime/nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl": [
-      706758467,
-      "949452be657fa16687d0930933f032835951ef0892b37d2d53824d1a84dc97a8"
+    "runtime/nvidia_cudnn_cu12-9.10.2.21-1aoc-py3-none-manylinux_2_27_x86_64.whl": [
+      706686731,
+      "a83f4b82e839542211d7fc5ae48d4b7482179a2352ef489ff637629d05f5c0f6"
     ],
-    "runtime/nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": [
-      193118695,
-      "4d2dd21ec0b88cf61b62e6b43564355e5222e4a3fb394cac0db101f2dd0d4f74"
+    "runtime/nvidia_cufft_cu12-11.3.3.83-1aoc-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": [
+      193107051,
+      "4b8432093a3e296949ea41399829bf6ba7a2fad55be9ce36446ae3dcabf38a6b"
     ],
-    "runtime/nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": [
-      1197834,
-      "1d069003be650e131b21c932ec3d8969c1715379251f8d23a1860554b1cb24fc"
+    "runtime/nvidia_cufile_cu12-1.13.1.3-1aoc-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": [
+      1190153,
+      "af0d0690cb4aaca1f2d57e95e953265ac8a0c6d9b0605d91ecfdd61e90aa46b8"
     ],
-    "runtime/nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_x86_64.whl": [
-      63619976,
-      "b32331d4f4df5d6eefa0554c565b626c7216f87a06a4f56fab27c3b68a830ec9"
+    "runtime/nvidia_curand_cu12-10.3.9.90-1aoc-py3-none-manylinux_2_27_x86_64.whl": [
+      63125608,
+      "329ddf50a4e688201356a7f942242b80280de336bdbd6e9b020cca6b3aff8548"
     ],
-    "runtime/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl": [
-      267506905,
-      "4376c11ad263152bd50ea295c05370360776f8c3427b30991df774f9fb26c450"
+    "runtime/nvidia_cusolver_cu12-11.7.3.90-1aoc-py3-none-manylinux_2_27_x86_64.whl": [
+      165502695,
+      "6a60cfb837a2a56ae4c1544aceafde3824e26ecc067a97bf0b70e42072350a9f"
     ],
-    "runtime/nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": [
-      288216466,
-      "1ec05d76bbbd8b61b06a80e1eaf8cf4959c3d4ce8e711b65ebd0443bb0ebb13b"
+    "runtime/nvidia_cusparse_cu12-12.5.8.93-1aoc-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": [
+      288197833,
+      "1be11f2e2491333fd1ac903df04ab69245bb04d4238a3942a7ff27306a756523"
     ],
     "runtime/nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl": [
       287193691,
@@ -74,13 +66,13 @@
       322364134,
       "adf27ccf4238253e0b826bce3ff5fa532d65fc42322c8bfdfaf28024c0fbe039"
     ],
-    "runtime/nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl": [
-      39254836,
-      "81ff63371a7ebd6e6451970684f916be2eab07321b73c9d244dc2b4da7f73b88"
+    "runtime/nvidia_nvjitlink_cu12-12.8.93-1aoc-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl": [
+      39250898,
+      "cebab417b5154feec98d1a363c53147945d95e432963709b0a8177e9963d3157"
     ],
-    "runtime/nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": [
-      89954,
-      "5b17e2001cc0d751a5bc2c6ec6d26ad95913324a4adb86788c944f8ce9ba441f"
+    "runtime/nvidia_nvtx_cu12-12.8.90-1aoc-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": [
+      17897,
+      "0e2d754c4e1abba37d9637828bd0beba3a0dacaafe122e66c363d6c88451cfb2"
     ],
     "runtime/pillow-11.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": [
       7644652,

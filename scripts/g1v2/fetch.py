@@ -124,7 +124,7 @@ def transfer(url, part, size, *, token=None):
                     continue
                 if auth and code in (401, 403, 404):
                     raise ValueError(
-                        f"HF HTTP {code}. Check read access to the pinned private runtime."
+                        f"HF HTTP {code}. Check read access to the requested file."
                     )
                 if code == 206:
                     expected = f"bytes {start}-{size - 1}/{size}"
@@ -214,7 +214,7 @@ def install(pin, root, workers, check=False, dataset=False, *, token=None):
         try:
             for i, job in enumerate(as_completed(queued), 1):
                 job.result()
-                if token or i % 20 == 0 or i == len(files):
+                if len(files) <= 32 or i % 20 == 0 or i == len(files):
                     print(f"verified {i}/{len(files)}", flush=True)
         except BaseException:
             for job in queued:

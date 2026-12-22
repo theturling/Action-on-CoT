@@ -1,4 +1,4 @@
-"""Offline coverage for the host Python bootstrap and Hub credentials."""
+"""Offline coverage for the host Python bootstrap and anonymous Hub downloads."""
 
 import hashlib
 import io
@@ -33,6 +33,7 @@ def test_driver_accepted(raw, expected):
 
 
 def test_driver_failure_before_install(monkeypatch):
+    monkeypatch.delenv("HF_TOKEN", raising=False)
     monkeypatch.setattr(boot.platform, "machine", lambda: "x86_64")
     monkeypatch.setattr(boot.platform, "libc_ver", lambda: ("glibc", "2.35"))
     monkeypatch.setattr(sys, "platform", "linux")
@@ -88,14 +89,45 @@ def test_reject_header_injection(tmp_path):
         )
 
 
-def test_cached_or_ephemeral_token(monkeypatch, tmp_path):
+@pytest.mark.parametrize("logged_in", [False, True])
+def test_anonymous_runtime_and_cache_reuse(monkeypatch, tmp_path, logged_in):
+    monkeypatch.setattr(sys, "stdin", io.StringIO())
     monkeypatch.setenv("HF_HOME", str(tmp_path))
     monkeypatch.delenv("HF_TOKEN_PATH", raising=False)
-    monkeypatch.setenv("HF_TOKEN", "hf_ephemeral")
-    assert boot.private_token() == "hf_ephemeral"
-    assert not list(tmp_path.iterdir())
-    (tmp_path / "token").write_text("hf_cached\n")
-    assert boot.private_token() == "hf_cached"
+    monkeypatch.delenv("HF_TOKEN", raising=False)
+    if logged_in:
+        monkeypatch.setenv("HF_TOKEN", "hf_example")
+        # Decoding this file would fail if the installer tried to load credentials.
+        (tmp_path / "token").write_bytes(b"\xff")
+    rev = "a" * 40
+    archive = "runtime/interpreter.tar.gz"
+    digest = hashlib.sha256(b"123").hexdigest()
+    monkeypatch.setattr(
+        fetch, "manifest", lambda _: ("turling/a", rev, {archive: [3, digest]})
+    )
+    monkeypatch.setattr(
+        boot.shutil, "disk_usage", lambda _: SimpleNamespace(free=24 * 2**30)
+    )
+    monkeypatch.setattr(boot.wheels, "SIZE", 3)
+    monkeypatch.setattr(boot.wheels, "SHA256", digest)
+    requests = []
+
+    def download(url, part, size):
+        requests.append(url)
+        part.write_bytes(b"123")
+
+    def install(cache, files, stage, final):
+        (stage / "python/bin").mkdir(parents=True)
+        (stage / "python/bin/python3").touch()
+        (stage / boot.BUNDLE).write_bytes((cache / archive).read_bytes())
+
+    monkeypatch.setattr(fetch, "transfer", download)
+    monkeypatch.setattr(boot, "install_base", install)
+    assert boot.provision(tmp_path) == tmp_path / rev
+    assert boot.provision(tmp_path) == tmp_path / rev
+    assert requests == [
+        f"https://huggingface.co/datasets/turling/a/resolve/{rev}/{archive}"
+    ]
 
 
 def test_train_order_and_user_paths(monkeypatch, tmp_path):
@@ -105,9 +137,9 @@ def test_train_order_and_user_paths(monkeypatch, tmp_path):
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "0,1,3,5,6")
     monkeypatch.setenv("PYTHON", "python3")
     monkeypatch.setenv("HF_TOKEN", "hf_example")
+    monkeypatch.setenv("PATH", "/usr/bin:/bin")
     for name in [
         "RUNTIME",
-        "PATH",
         "OMP_NUM_THREADS",
         "OPENBLAS_NUM_THREADS",
         "MKL_NUM_THREADS",
@@ -115,7 +147,12 @@ def test_train_order_and_user_paths(monkeypatch, tmp_path):
         "TRANSFORMERS_OFFLINE",
     ]:
         monkeypatch.setenv(name, boot.os.environ.get(name, ""))
-    monkeypatch.setattr(boot, "preflight", lambda gpu: calls.append(gpu))
+
+    def preflight(gpu):
+        assert "HF_TOKEN" not in boot.os.environ
+        calls.append(gpu)
+
+    monkeypatch.setattr(boot, "preflight", preflight)
     monkeypatch.setattr(boot, "provision", lambda root: tmp_path)
     monkeypatch.setattr(boot.subprocess, "run", lambda cmd, **kw: calls.append(cmd))
     monkeypatch.setattr(boot.os, "execvp", lambda _, cmd: calls.append(cmd))
@@ -127,6 +164,7 @@ def test_train_order_and_user_paths(monkeypatch, tmp_path):
         ["bash", "scripts/g1-v3.sh", "train", "--steps", "10"],
     ]
     assert boot.os.environ["PYTHON"] == str(tmp_path / "python/bin/python3")
+    assert boot.os.environ["PATH"] == "/usr/bin:/bin"
     assert boot.os.environ["CUDA_VISIBLE_DEVICES"] == "0,1,3,5,6"
     assert "HF_TOKEN" not in boot.os.environ
 
@@ -146,9 +184,7 @@ def test_pinned_runtime_includes_host_and_training_layers():
     ]:
         assert sum(k.startswith("runtime/" + prefix) for k in files) == 1
     assert files["runtime/" + boot.BUNDLE] == [boot.wheels.SIZE, boot.wheels.SHA256]
-    assert all(
-        files["runtime/" + name][0] > 1_000_000 for name in ["ffmpeg", "ffprobe"]
-    )
+    assert {"runtime/ffmpeg", "runtime/ffprobe"}.isdisjoint(files)
 
 
 def test_install_failure_does_not_publish_partial_runtime(tmp_path, monkeypatch):
@@ -160,7 +196,6 @@ def test_install_failure_does_not_publish_partial_runtime(tmp_path, monkeypatch)
     monkeypatch.setattr(
         boot.shutil, "disk_usage", lambda _: SimpleNamespace(free=24 * 2**30)
     )
-    monkeypatch.setattr(boot, "private_token", lambda: "hf_example")
 
     def download(pin, root, *args, **kwargs):
         (root / "runtime").mkdir()

@@ -8,7 +8,7 @@
 
 **555.012 小时训练轨迹**中，395.947 小时是真机全身、头戴双目原视频、双手反馈与控制指令同步的片段，159.065 小时是无相机、无手部传感器的 Kimodo 仿真。数据集约 1.58 TB。两眼记录同一运动，时长只计一次。训练默认读取左目，按需切换右目。
 
-如果主机只有系统 Python 3.10 和 NVIDIA 驱动，且能读取项目私有环境包，在仓库根目录运行 `bash scripts/g1-auto.sh`。该入口会独立安装依赖，检查 GPU 通信，跑四步预览后进入训练。详见[受限网络下启动 G1 v3](docs/g1-runtime.md)。
+在只有系统 Python 3.10 和 NVIDIA 驱动的 Linux x86_64 主机上，从仓库根目录运行 `bash scripts/g1-auto.sh`。该入口会匿名下载[公开训练环境](https://huggingface.co/datasets/turling/Action-on-CoT-G1-runtime)，检查 GPU 通信，跑四步预览后进入训练。无需登录 Hugging Face 或设置 `HF_TOKEN`。详见[受限网络下启动 G1 v3](docs/g1-runtime.md)。
 
 在已有 CUDA PyTorch、NumPy、Pillow、curl 的 Linux x86_64 机器上，先进入仓库根目录。将下列挂载点换成可写目录，旧版 Qwen4 权重可复用，给 v3 数据与训练记录各用新目录。
 
