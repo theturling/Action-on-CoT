@@ -67,7 +67,7 @@ def matches(file, size, digest):
     return h.hexdigest() == digest
 
 
-def transfer(url, part, size):
+def transfer(url, part, size, *, token=None):
     """Manually validate each HTTPS hop before curl can follow it."""
     start = part.stat().st_size if part.exists() else 0
     for _ in range(6):
@@ -91,8 +91,21 @@ def transfer(url, part, size):
         ]
         if start:
             cmd.extend(["--range", f"{start}-"])
-        with subprocess.Popen([*cmd, checked_url(url)], stdout=subprocess.PIPE) as proc:
+        # Credentials stay out of argv and are never forwarded to the CDN.
+        auth = (
+            token if urlsplit(checked_url(url)).hostname == "huggingface.co" else None
+        )
+        if auth:
+            if not re.fullmatch(r"[A-Za-z0-9_.-]{1,512}", auth):
+                raise ValueError("invalid HF token format")
+            cmd.extend(["--header", "@-"])
+        with subprocess.Popen(
+            [*cmd, url], stdout=subprocess.PIPE, stdin=subprocess.PIPE if auth else None
+        ) as proc:
             try:
+                if auth:
+                    proc.stdin.write(f"Authorization: Bearer {auth}\n".encode("ascii"))
+                    proc.stdin.close()
                 stream = proc.stdout
                 for _ in range(4):
                     status = stream.readline(8192).split()
@@ -109,6 +122,10 @@ def transfer(url, part, size):
                 if code in (301, 302, 303, 307, 308) and headers.get("Location"):
                     url = urljoin(url, headers["Location"])
                     continue
+                if auth and code in (401, 403, 404):
+                    raise ValueError(
+                        f"HF HTTP {code}. Check read access to the pinned private runtime."
+                    )
                 if code == 206:
                     expected = f"bytes {start}-{size - 1}/{size}"
                     if headers.get("Content-Range") != expected:
@@ -146,7 +163,7 @@ def local_path(root, name):
     return path
 
 
-def fetch(root, base, name, size, digest, check):
+def fetch(root, base, name, size, digest, check, *, token=None):
     dest = local_path(root, name)
     if matches(dest, size, digest):
         return
@@ -164,7 +181,10 @@ def fetch(root, base, name, size, digest, check):
                     part.replace(dest)
                     return
                 part.unlink()
-            transfer(url, part, size)
+            if token:
+                transfer(url, part, size, token=token)
+            else:
+                transfer(url, part, size)
             if not matches(part, size, digest):
                 part.unlink()
                 raise OSError("SHA-256 mismatch")
@@ -176,7 +196,7 @@ def fetch(root, base, name, size, digest, check):
             print(f"retry {attempt + 1}/5 {name}: {error}", flush=True)
 
 
-def install(pin, root, workers, check=False, dataset=False):
+def install(pin, root, workers, check=False, dataset=False, *, token=None):
     repo, rev, files = manifest(pin)
     root = root.resolve()
     prefix = "datasets/" if dataset else ""
@@ -187,14 +207,14 @@ def install(pin, root, workers, check=False, dataset=False):
     )
 
     def one(name):
-        fetch(root, base, name, *files[name], check)
+        fetch(root, base, name, *files[name], check, token=token)
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         queued = [pool.submit(one, name) for name in files]
         try:
             for i, job in enumerate(as_completed(queued), 1):
                 job.result()
-                if i % 20 == 0 or i == len(files):
+                if token or i % 20 == 0 or i == len(files):
                     print(f"verified {i}/{len(files)}", flush=True)
         except BaseException:
             for job in queued:
