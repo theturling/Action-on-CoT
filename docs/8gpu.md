@@ -32,7 +32,7 @@ export DATA=data/g1 WEIGHTS=models/qwen4 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2
 source .aoc-env/bin/activate
 ```
 
-每次新实验使用空目录。续训恢复优化器与步数，核对适配器哈希、训练选项、索引、归一化和 PCA 文件。训练日志在 `metrics.jsonl`。默认每 50 步更新 `latest.pt`，每 100 步及结束时验证，按验证评分更新 `best.pt`。评测输出 `evaluation.json` 和每卡一份 `predictions-*.jsonl`，包含指令、源片段、时间位置、门概率、预测 latent、原始目标与误差。
+每次新实验使用空目录。续训恢复优化器与步数，核对适配器哈希、训练选项、索引、重复片段标记、归一化和 PCA 文件。训练日志在 `metrics.jsonl`。默认每 50 步更新 `latest.pt`，每 100 步及结束时验证，按验证评分更新 `best.pt`。评测输出 `evaluation.json` 和每卡一份 `predictions-*.jsonl`，包含指令、源片段、时间位置、门概率、预测 latent、原始目标与误差。
 
 ## 资源估算与回退
 
@@ -59,7 +59,7 @@ score = joint / 0.1 + xy / 0.1 + 0.25 × idle_false_move
 
 ## 独立评测首个动作
 
-[配对评测脚本](../scripts/g1v2/probe.py) 从 `best.pt` 恢复参数，校验训练时的索引、归一化和 PCA 文件。每次只输入当前指令、当前单帧画面（若有）和最近 200 ms 的本体历史。对照时首个动作锚点保持不变。先用验证集选择设置，最终在 test 上一次性报告。默认遍历所选切分所有符合条件的片段，试跑可加 `--limit 64` 将各组限制在 64 条。
+[配对评测脚本](../scripts/g1v2/probe.py) 从 `best.pt` 恢复参数，校验训练时的索引、重复片段标记、归一化和 PCA 文件。每次只输入当前指令、当前单帧画面（若有）和最近 200 ms 的本体历史。对照时首个动作锚点保持不变。先用验证集选择设置，最终在 test 上一次性报告。默认遍历所选切分所有符合条件的片段，试跑可加 `--limit 64` 将各组限制在 64 条。
 
 ```bash
 torchrun --nproc_per_node=8 --master_addr=127.0.0.1 --master_port=29500 -m scripts.g1v2.probe \
@@ -86,6 +86,8 @@ python -m scripts.g1v2.probe --smoke --data "$DATA" --checkpoint runs/check-v2/b
 ## 工程自检
 
 [微型模型记录](../results/v2/micro.json)覆盖两进程 Gloo 专家分片、四步反传、从第 2 步恢复、独立评测及八组干预。Linux 环境还实际运行了 `bash scripts/g1-8x4090.sh smoke`，核对 137 个文件与离线包内 42 个 wheel，使用 PyTorch 2.8.0+cu128 完成 CPU 更新。随机初始化的模型只用于检验流程。
+
+[完整 Qwen4 八进程结果](../results/v2/full-check.json)记录了 8 对实际训练输入的前向损失与反传检查。全部进程加载了相同的第 5,000 步适配器，平均后、裁剪前的梯度范数均为 1.68966。样本来自同一版轨迹，运行时发布索引尚在定稿，已按最终索引复核全部 8 个 episode 和取样位置。此检查未运行 GPU，也未更新模型权重。
 
 若要在大内存 CPU 机器诊断真实 BF16 模型的多进程计算，可在准备权重后执行下列命令。每个进程处理一对起步与等待样本，四个进程有图像，四个没有，检查第 5,000 步参数哈希、损失与同步梯度，不执行优化器更新。正常使用 4090 时无须运行本项。
 
