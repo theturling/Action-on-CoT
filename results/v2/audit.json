@@ -1,0 +1,203 @@
+{
+  "raw": {
+    "real": {
+      "raw_frames": 45874102,
+      "invalid_clocks": 0,
+      "segments": 36184,
+      "retained": 44151096,
+      "duplicates": 41,
+      "duplicate_frames": 93072,
+      "episodes": 36390
+    },
+    "sim": {
+      "raw_frames": 30855387,
+      "invalid_clocks": 0,
+      "segments": 20434,
+      "retained": 28652183,
+      "duplicates": 1586,
+      "duplicate_frames": 689513,
+      "episodes": 19888
+    }
+  },
+  "all": {
+    "hours": 567.531309,
+    "rgb_hours": 22.377602,
+    "simulated_hours": 159.065272,
+    "sources": 259,
+    "families_real": 220,
+    "episodes": 54200,
+    "segments": 56617,
+    "frames": 72802698,
+    "eligible_real_go_episodes": 12704,
+    "eligible_rgb_go_episodes": 915,
+    "event_indices": {
+      "start": 150167,
+      "go": 26238,
+      "stop": 85572,
+      "reach": 224854,
+      "idle": 575330
+    }
+  },
+  "groups": {
+    "legacy": {
+      "hours": 115.297417,
+      "rgb_hours": 0,
+      "simulated_hours": 0,
+      "sources": 48,
+      "families_real": 29,
+      "episodes": 10498,
+      "segments": 10548,
+      "frames": 12462669,
+      "eligible_real_go_episodes": 1655,
+      "eligible_rgb_go_episodes": 0,
+      "event_indices": {
+        "start": 20749,
+        "go": 1995,
+        "stop": 11464,
+        "reach": 56299,
+        "idle": 127046
+      }
+    },
+    "wbt": {
+      "hours": 293.16862,
+      "rgb_hours": 22.377602,
+      "simulated_hours": 0,
+      "sources": 209,
+      "families_real": 198,
+      "episodes": 24862,
+      "segments": 25635,
+      "frames": 31687846,
+      "eligible_real_go_episodes": 11049,
+      "eligible_rgb_go_episodes": 915,
+      "event_indices": {
+        "start": 86500,
+        "go": 16327,
+        "stop": 50160,
+        "reach": 127566,
+        "idle": 276668
+      }
+    },
+    "v2": {
+      "hours": 48.651167,
+      "rgb_hours": 0,
+      "simulated_hours": 48.651167,
+      "sources": 1,
+      "families_real": 0,
+      "episodes": 8966,
+      "segments": 9157,
+      "frames": 8766367,
+      "eligible_real_go_episodes": 0,
+      "eligible_rgb_go_episodes": 0,
+      "event_indices": {
+        "start": 12558,
+        "go": 2336,
+        "stop": 6898,
+        "reach": 11739,
+        "idle": 63241
+      }
+    },
+    "v3": {
+      "hours": 110.414106,
+      "rgb_hours": 0,
+      "simulated_hours": 110.414106,
+      "sources": 1,
+      "families_real": 0,
+      "episodes": 9874,
+      "segments": 11277,
+      "frames": 19885816,
+      "eligible_real_go_episodes": 0,
+      "eligible_rgb_go_episodes": 0,
+      "event_indices": {
+        "start": 30360,
+        "go": 5580,
+        "stop": 17050,
+        "reach": 29250,
+        "idle": 108375
+      }
+    }
+  },
+  "splits": {
+    "train": {
+      "hours": 555.012143,
+      "rgb_hours": 19.555731,
+      "simulated_hours": 159.065272,
+      "sources": 242,
+      "families_real": 203,
+      "episodes": 52818,
+      "segments": 55185,
+      "frames": 71449196,
+      "eligible_real_go_episodes": 12017,
+      "eligible_rgb_go_episodes": 733,
+      "event_indices": {
+        "start": 145815,
+        "go": 25094,
+        "stop": 83045,
+        "reach": 219258,
+        "idle": 560866
+      }
+    },
+    "val": {
+      "hours": 5.69512,
+      "rgb_hours": 0.843861,
+      "simulated_hours": 0,
+      "sources": 8,
+      "families_real": 8,
+      "episodes": 500,
+      "segments": 518,
+      "frames": 615591,
+      "eligible_real_go_episodes": 271,
+      "eligible_rgb_go_episodes": 60,
+      "event_indices": {
+        "start": 1860,
+        "go": 504,
+        "stop": 1315,
+        "reach": 2642,
+        "idle": 5839
+      }
+    },
+    "test": {
+      "hours": 5.548426,
+      "rgb_hours": 0.731898,
+      "simulated_hours": 0,
+      "sources": 9,
+      "families_real": 9,
+      "episodes": 770,
+      "segments": 795,
+      "frames": 600025,
+      "eligible_real_go_episodes": 350,
+      "eligible_rgb_go_episodes": 56,
+      "event_indices": {
+        "start": 2171,
+        "go": 553,
+        "stop": 1049,
+        "reach": 2388,
+        "idle": 7156
+      }
+    },
+    "retention": {
+      "hours": 1.27562,
+      "rgb_hours": 1.246111,
+      "simulated_hours": 0,
+      "sources": 2,
+      "families_real": 2,
+      "episodes": 112,
+      "segments": 119,
+      "frames": 137886,
+      "eligible_real_go_episodes": 66,
+      "eligible_rgb_go_episodes": 66,
+      "event_indices": {
+        "start": 321,
+        "go": 87,
+        "stop": 163,
+        "reach": 566,
+        "idle": 1469
+      }
+    }
+  },
+  "videos": 261,
+  "missing_metadata_frames_excluded": 581,
+  "excluded_parquet": [
+    "v2/file-054.parquet",
+    "v3/file-121.parquet"
+  ]
+}

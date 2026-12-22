@@ -2,6 +2,22 @@
 
 **Unitree G1 的语言与全身动作联合建模原型。** 以指令、第一视角图像和 200 ms 本体历史为输入，用同一因果序列生成普通文字和 400 ms 动作。当前动作事件为 64 维连续码，解码为 10 个参考节点，插值为 20 拍可执行参考和 9 拍预览。冻结 MorphMimic 在 MuJoCo 中做身体跟踪。
 
+## 八卡 4090 · G1 v2
+
+[Hugging Face 公开数据集](https://huggingface.co/datasets/turling/Action-on-CoT-G1) · [实验设计与基准](docs/g1-v2.md) · [环境、续训与评估](docs/8gpu.md) · [可选补图](docs/expand-rgb.md)
+
+训练有 555.01 小时轨迹，按 29 个关节去掉完全相同的非重叠整秒后剩 502.67 小时。其中带图训练轨迹 19.56 小时。验证、测试、旧任务回归和独立的 89 组起步与站立仿真另计。默认复用第 5,000 步适配器，以配对指令约束第一个动作。新训练的效果需实测。
+
+Linux x86_64，Python 3.11/3.12，已有 CUDA PyTorch ≥2.8 和 NCCL、NumPy ≥1.26、Pillow ≥10.0.1、curl。建议 192–256 GiB 主存及 250 GiB 可用 SSD。后续依赖、数据和基础模型从固定版本的 Hugging Face 下载。
+
+```bash
+git clone --depth 1 https://github.com/theturling/Action-on-CoT.git
+cd Action-on-CoT
+bash scripts/g1-8x4090.sh
+```
+
+重复执行自动续训。训练完成后用 `bash scripts/g1-8x4090.sh eval` 和 `bash scripts/g1-8x4090.sh probe` 分别评测常规窗口与首个动作干预。
+
 [数据与开源模型选型](docs/data-plan.md) · [训练和奖惩设计](docs/training.md) · [实验、对照与限制](docs/experiments.md) · [汇总指标](results/summary.json) · [G1 动作 latent 对照](docs/latent-comparison.md) · [动作锚点与长时漂移](docs/anchor-comparison.md)
 
 ![模型结构](docs/figures/model.png)
@@ -12,7 +28,7 @@
 | [训练流程](docs/figures/training.excalidraw) | [SVG](docs/figures/training.svg) | [PNG](docs/figures/training.png) |
 | [项目全景](docs/figures/project.excalidraw) | [SVG](docs/figures/project.svg) | [PNG](docs/figures/project.png) |
 
-## 当前进度
+## 早期实验记录
 
 - [G1 动作收缩诊断和双卡续训](docs/g1-p0.md)记录 16 段过拟合、位移分层、当前姿态残差和两卡梯度同步的检查结果。
 - [G1 连续数据与 Qwen4 训练](docs/g1-streams.md)已载入完整预训练 Qwen4-35B-A3B，在两张 A100 上做 LoRA 和本体、动作适配器的配对训练。两个 Unitree WBT 任务共 560 条图像与本体配对轨迹，10 Hz 建索引，225,982 个有效时刻。首轮每次抽取 4 个 200 ms 间隔的动作事件。[训练快照](results/streams/checkpoints.json)

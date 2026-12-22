@@ -1,0 +1,98 @@
+{
+  "legacy": {
+    "poses": 12462669,
+    "labels": 4073376,
+    "segments": 10548,
+    "sequence_starts": 4010088,
+    "joint_mean": 0.0253095806494898,
+    "xy_mean": 0.00370539178863106,
+    "hold_joint_mean": 0.07018210923346951,
+    "hold_xy_mean": 0.03542308516696897
+  },
+  "train": {
+    "poses": 71449196,
+    "labels": 19572244,
+    "segments": 55185,
+    "sequence_starts": 18901677,
+    "camera_frames": 351242,
+    "joint_mean": 0.03781474442470607,
+    "xy_mean": 0.00483708088994128,
+    "hold_joint_mean": 0.10430465719252585,
+    "hold_xy_mean": 0.05126830185619841
+  },
+  "total": {
+    "poses": 72802698,
+    "labels": 20012426,
+    "segments": 56617,
+    "sequence_starts": 19284581,
+    "camera_frames": 401911,
+    "joint_mean": 0.03752221430944345,
+    "xy_mean": 0.00481164391493694,
+    "hold_joint_mean": 0.10385206194908252,
+    "hold_xy_mean": 0.05122566225084617
+  },
+  "wbt": {
+    "poses": 31687846,
+    "labels": 10366110,
+    "segments": 25635,
+    "sequence_starts": 9824157,
+    "camera_frames": 401911,
+    "joint_mean": 0.025356117936266364,
+    "xy_mean": 0.003623170108762999,
+    "hold_joint_mean": 0.08373493165078745,
+    "hold_xy_mean": 0.044770480915006156
+  },
+  "val": {
+    "poses": 615591,
+    "labels": 201227,
+    "segments": 518,
+    "sequence_starts": 183480,
+    "camera_frames": 15161,
+    "joint_mean": 0.024557524037218895,
+    "xy_mean": 0.0035791955590358925,
+    "hold_joint_mean": 0.08266205414144961,
+    "hold_xy_mean": 0.04611437092738673
+  },
+  "test": {
+    "poses": 600025,
+    "labels": 193899,
+    "segments": 795,
+    "sequence_starts": 176741,
+    "camera_frames": 13123,
+    "joint_mean": 0.025428570413416264,
+    "xy_mean": 0.003945006121277102,
+    "hold_joint_mean": 0.0862967025296366,
+    "hold_xy_mean": 0.05387929883322291
+  },
+  "retention": {
+    "poses": 137886,
+    "labels": 45056,
+    "segments": 119,
+    "sequence_starts": 22683,
+    "camera_frames": 22385,
+    "joint_mean": 0.02039509237088892,
+    "xy_mean": 0.0029957571397885826,
+    "hold_joint_mean": 0.07743302340294891,
+    "hold_xy_mean": 0.044110951212175724
+  },
+  "v2": {
+    "poses": 8766367,
+    "labels": 1682258,
+    "segments": 9157,
+    "sequence_starts": 1627316,
+    "joint_mean": 0.06877204148225101,
+    "xy_mean": 0.0077977596881782674,
+    "hold_joint_mean": 0.16490637569753247,
+    "hold_xy_mean": 0.07522041786064224
+  },
+  "v3": {
+    "poses": 19885816,
+    "labels": 3890682,
+    "segments": 11277,
+    "sequence_starts": 3823020,
+    "joint_mean": 0.06921112395616583,
+    "xy_mean": 0.007845203049222298,
+    "hold_joint_mean": 0.16630323506771114,
+    "hold_xy_mean": 0.07459421009059627
+  }
+}

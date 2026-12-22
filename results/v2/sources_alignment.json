@@ -1,0 +1,118 @@
+{
+  "model_xml_sha256": "6df866e6a3f5a7dbe2050e5063443a075e5f96465673c4bc715d8c2a4a4074e8",
+  "mujoco": "3.11.0",
+  "method": "Legacy. Compare xyzw-derived projected gravity against state_base_rot over all rows. Use every tenth row with the torso-relative gripper point. Express it in the FK wrist-yaw frame. Report mean of the six within-shard coordinate standard deviations, in millimeters. 456 uses raw arm array order and 564 follows declared wrist names. WBT. Compare the six measured wrist slots with the provided wrist references. The comparison cannot verify absolute joint conventions across all repositories.",
+  "samples": [
+    {
+      "repo": "unitreerobotics/G1_WBT_Brainco_Put_Clothes_Into_Washing_Machine",
+      "revision": "819e9c7c88b01dc6564c7d73ee35fbf6911673c6",
+      "path": "data/chunk-000/file-002.parquet",
+      "sha256": "c4046c0803f06f633448f9af223c8ca87caf07593524217a092c9dc72ea66268",
+      "frames": 5671,
+      "gravity_xyzw_rmse": 1.5012605486823114e-08,
+      "poses": 568,
+      "tool_offset_std_mm": {
+        "456": 0.6327626310415159,
+        "465": 31.67777024317555,
+        "546": 33.99225659968337,
+        "564": 45.74234867184392,
+        "645": 42.144130438672605,
+        "654": 42.72905612504582
+      }
+    },
+    {
+      "repo": "unitreerobotics/G1_WBT_Brainco_Supermarket_Shelf_Organizing",
+      "revision": "d694aed0b35319d1a97251b8986dbedd40568c8f",
+      "path": "data/chunk-000/file-002.parquet",
+      "sha256": "a32b4742bd3e9a5060bc2819eb6e01847f20e2e2cf67691ade67b7cee43c065b",
+      "frames": 5884,
+      "gravity_xyzw_rmse": 1.0212787733918634e-08,
+      "poses": 589,
+      "tool_offset_std_mm": {
+        "456": 0.2488549885489928,
+        "465": 15.477023986650247,
+        "546": 11.546182651259334,
+        "564": 15.857293227350896,
+        "645": 17.066226067090575,
+        "654": 9.66787167959473
+      }
+    },
+    {
+      "repo": "unitreerobotics/G1_WBT_Inspire_Walk_To_Table_Put_Cups_And_Rack_Plates_In_Dishwasher",
+      "revision": "56e28880a4be491ec305d502cc6dc42489832ebb",
+      "path": "data/chunk-000/file-006.parquet",
+      "sha256": "e8d4a3222930900fad5f54e3588b6e41d3825df510b5ad008b464de1a5039482",
+      "frames": 3483,
+      "gravity_xyzw_rmse": 1.0164257370048007e-08,
+      "poses": 349,
+      "tool_offset_std_mm": {
+        "456": 0.31648203416792275,
+        "465": 30.688675041548276,
+        "546": 34.66382193460322,
+        "564": 41.44221181428996,
+        "645": 43.298829453711214,
+        "654": 34.32314587471844
+      }
+    },
+    {
+      "repo": "unitreerobotics/G1_WBT_SMPL_Inspire_Box_From_Drawer_To_Coffee_Table",
+      "revision": "a4ac904ab006a185fa57a3bd318a8ec3ea46ebf1",
+      "path": "data/chunk-000/file-000.parquet",
+      "sha256": "fbe8b03b90c211e70bcf262650fad17d8d1a4f3a46b9bcb0ce3016253e0e2718",
+      "frames": 75526,
+      "q_abs_mean_wxyz": [
+        0.8924278537585325,
+        0.016977348187850332,
+        0.05889171815243858,
+        0.26639296900246207
+      ],
+      "max_abs_quat_norm_error": 4.179985624297444e-08,
+      "max_correlation_index": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "wrist_ref_same_index_correlations": [
+        0.9748038037365023,
+        0.8850104201783116,
+        0.9547305463357327,
+        0.9701741440280643,
+        0.8980359859054471,
+        0.9316829106003819
+      ]
+    },
+    {
+      "repo": "unitreerobotics/G1_WBT_SMPL_Inspire_Walk_To_Table_Put_Cups_And_Rack_Plates_In_Dishwasher",
+      "revision": "e93531d21480a5fc9f58e380e4a5bb22610ddd64",
+      "path": "data/chunk-000/file-000.parquet",
+      "sha256": "d93290ced73ed6b65613048a3a4f04cd463f47de25ccf3ef6c711a279e872583",
+      "frames": 144060,
+      "q_abs_mean_wxyz": [
+        0.8380234586558258,
+        0.0209897389270957,
+        0.02090280470655635,
+        0.4461480787912676
+      ],
+      "max_abs_quat_norm_error": 4.198707337366159e-08,
+      "max_correlation_index": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "wrist_ref_same_index_correlations": [
+        0.9551330047071709,
+        0.964835006382997,
+        0.9377488213013183,
+        0.9838051252531598,
+        0.9320746754766278,
+        0.9504918977554191
+      ]
+    }
+  ]
+}

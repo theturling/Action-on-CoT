@@ -1,4 +1,4 @@
-"""Equal task/layout batches. Sensor and action embeddings are replaced separately per row."""
+"""Causal right-padded batches with one sensor layout. Sensor and action embeddings are replaced separately per row."""
 
 import torch
 from torch.nn import functional as F
@@ -10,7 +10,8 @@ def features(net, tok, examples, device, text_at=None):
     ps = [pack(tok, x, device, text_at) for x in examples]
     p = ps[0]
     if not all(
-        len(q["query"]) == len(p["query"]) and x["task"] == examples[0]["task"]
+        len(q["query"]) == len(p["query"])
+        and (x["rgb"] is None) == (examples[0]["rgb"] is None)
         for q, x in zip(ps, examples)
     ):
         raise ValueError("one common token layout required")
@@ -38,8 +39,12 @@ def features(net, tok, examples, device, text_at=None):
     try:
         feat = net.base.model(
             input_ids=ids,
-            pixel_values=torch.cat([q["pixels"] for q in ps]).to(embed.weight.dtype),
-            image_grid_thw=torch.cat([q["grid"] for q in ps]),
+            pixel_values=torch.cat([q["pixels"] for q in ps]).to(embed.weight.dtype)
+            if p["pixels"] is not None
+            else None,
+            image_grid_thw=torch.cat([q["grid"] for q in ps])
+            if p["grid"] is not None
+            else None,
             mm_token_type_ids=ids.eq(net.base.config.image_token_id).long(),
             use_cache=False,
             return_dict=True,

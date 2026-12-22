@@ -1,0 +1,19 @@
+{
+  "index_sha256": "2da0400dbd475e3521a6fd7e653db0d5af654e8eeb5fcbe16f2a6a326c0fad05",
+  "codec_sha256": "5a57cd4528042db6c44d9c180fdd08fdfa46e3a1321606811a8f98349d609db1",
+  "pairs": 89,
+  "prior_equal_all": true,
+  "max_pack_abs": 5.0008296966552734e-05,
+  "go_minus_stand_400ms_local_x_cm": {
+    "raw": {
+      "mean": 4.696638584136963,
+      "min": 3.711793899536133,
+      "positive": 89
+    },
+    "decoded": {
+      "mean": 4.479525089263916,
+      "min": 3.124589681625366,
+      "positive": 89
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "tasks": {
+    "wbt": [
+      "Walk over to the sink, pick up the cup, carry it to the dishwasher, place the cup inside the dishwasher, then close the dishwasher door."
+    ],
+    "box": [
+      "Walk up to the small cabinet, open the drawer, take out the box inside the drawer, close the drawer, turn around and walk to the tea table, place the box on the tea table."
+    ]
+  },
+  "pool": {
+    "eligible": 179083,
+    "start": 2788,
+    "early": 407,
+    "still": 83116,
+    "fast": 26768
+  },
+  "episodes": 448,
+  "candidates": 178187,
+  "900": {
+    "rows": 3600,
+    "unique_windows": 3556,
+    "decisions": 14400,
+    "eligible": {
+      "total": 14349,
+      "unique": 13620,
+      "episodes": 446
+    },
+    "start": {
+      "total": 266,
+      "unique": 252,
+      "episodes": 171
+    },
+    "early": {
+      "total": 31,
+      "unique": 30,
+      "episodes": 30
+    },
+    "still": {
+      "total": 5720,
+      "unique": 5463,
+      "episodes": 430
+    },
+    "fast": {
+      "total": 3537,
+      "unique": 3265,
+      "episodes": 381
+    }
+  },
+  "5000": {
+    "rows": 20000,
+    "unique_windows": 18564,
+    "decisions": 80000,
+    "eligible": {
+      "total": 79717,
+      "unique": 60478,
+      "episodes": 448
+    },
+    "start": {
+      "total": 1571,
+      "unique": 1133,
+      "episodes": 404
+    },
+    "early": {
+      "total": 229,
+      "unique": 167,
+      "episodes": 167
+    },
+    "still": {
+      "total": 31292,
+      "unique": 24757,
+      "episodes": 448
+    },
+    "fast": {
+      "total": 19650,
+      "unique": 13381,
+      "episodes": 448
+    }
+  },
+  "subset_600ms": {
+    "episodes": 141,
+    "eligible": 28838,
+    "start": 433
+  }
+}

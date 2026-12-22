@@ -1,0 +1,55 @@
+{
+  "unit": "complete nonoverlapping seconds of 29 joints, 1e-4 rad grid, per-span clock",
+  "splits": {
+    "train": {
+      "blocks": 1967367,
+      "distinct": 1809615,
+      "distinct_hours": 502.67083333333335
+    },
+    "val": {
+      "blocks": 20260,
+      "distinct": 20260,
+      "distinct_hours": 5.627777777777778
+    },
+    "test": {
+      "blocks": 19603,
+      "distinct": 19603,
+      "distinct_hours": 5.445277777777778
+    },
+    "retention": {
+      "blocks": 4539,
+      "distinct": 4539,
+      "distinct_hours": 1.2608333333333333
+    }
+  },
+  "cross_split_blocks": {
+    "retention/test": 0,
+    "retention/train": 0,
+    "retention/val": 0,
+    "test/train": 0,
+    "test/val": 0,
+    "train/val": 0
+  },
+  "source_blocks": {
+    "legacy": {
+      "total": 409968,
+      "distinct": 409968
+    },
+    "wbt": {
+      "total": 1042995,
+      "distinct": 1041401
+    },
+    "v2": {
+      "total": 168906,
+      "distinct": 88900
+    },
+    "v3": {
+      "total": 389900,
+      "distinct": 315999
+    }
+  },
+  "cross_version_blocks": {
+    "legacy/wbt": 0,
+    "v2/v3": 2251
+  }
+}

@@ -1,0 +1,554 @@
+{
+  "repo": "turling/Action-on-CoT-G1",
+  "revision": "1c00a2e82b00794ca0e9fb497cec50e46ae25642",
+  "files": {
+    "LICENSE": [
+      11544,
+      "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+    ],
+    "NOTICE": [
+      1352,
+      "9172f3caffae71e61d3deb6f273660685b5b11a7b38b49681a8a7bd84dfa1840"
+    ],
+    "README.md": [
+      7379,
+      "a7d64f2de493540ae17851e89445f712005c88f84cd122ef99955be7a036bc77"
+    ],
+    "audit.json": [
+      4638,
+      "1a87de24fde24f79546f7cd5ed26d536206a9546fd4e8814182d31f5ce6b8a84"
+    ],
+    "benchmark.json": [
+      3267,
+      "8ddfdc2dbc3f5b517e54f3eb44c6002ad9a79f52c30dcd3a84d57f7f312211e4"
+    ],
+    "benchmark.npz": [
+      1499208,
+      "cf75c83bc677c1301e79786ccca44b3e4b501a4f0d4f5ec314469fd91fe5b79a"
+    ],
+    "codec.npz": [
+      93632,
+      "5a57cd4528042db6c44d9c180fdd08fdfa46e3a1321606811a8f98349d609db1"
+    ],
+    "index.jsonl": [
+      36545741,
+      "b71566b555faf6a9796af689cd9f607e8771d890c5dd5dfddc0cc0b19c43eed5"
+    ],
+    "mm_pairs.npz": [
+      4315915,
+      "b3081df4abfdb5eb57db78904da77a4844c693e9db5cac8d5ada436c8668b5ec"
+    ],
+    "overlap.json": [
+      1099,
+      "a98d38fa1134cc81e9016c11d754a16c38752dd5eee51a5088434fd40254f722"
+    ],
+    "qa.json": [
+      2665,
+      "37e7b980652e5f606a966559362414df3b42445956a8dc4975a9fdae05bddae0"
+    ],
+    "real/0000.bin": [
+      33519009,
+      "c88ea55953425e47fd7fe2b4198b12ed784d156bc8f848677489a2664baaee3e"
+    ],
+    "real/0001.bin": [
+      33516488,
+      "d00a92a1f4e8aac86127a327d7477e8b130754a8d26ea0c1d02e51454e362a28"
+    ],
+    "real/0002.bin": [
+      33550363,
+      "86d2bbb788c765cd6bde403a8fe4b9018e29e3087ad23b607c3698c84bff28d5"
+    ],
+    "real/0003.bin": [
+      33490948,
+      "cb758a6cd3e24b05ff05ba61c99fe018714d3c1b7180f84a19a20ac758891ab8"
+    ],
+    "real/0004.bin": [
+      33444474,
+      "3cbea7e12dd32f6caa3a28dc85be3306b11901d49053671fb04aa3111b918d52"
+    ],
+    "real/0005.bin": [
+      33551379,
+      "0094ec6831cd898a7a74b6f1c3308df2cf0934253a28da15f2eec5e073bb3387"
+    ],
+    "real/0006.bin": [
+      33531012,
+      "6a6af7a90765a4bdd7471bec41cba4b48035fb60469c2005dce3aba901362644"
+    ],
+    "real/0007.bin": [
+      33517574,
+      "83eb3ca59ac8dd33395e7ec59692156613a161a7d310c50505e03ace05724839"
+    ],
+    "real/0008.bin": [
+      33526125,
+      "f034c6b787a683d961811d60eb4c005e036add30e2cb0bdd4573fd154a580c40"
+    ],
+    "real/0009.bin": [
+      33532582,
+      "c8c33952d040c16ca1ccc252ada4f213a323c35693c3a9e56b9eb11a2e7c9d4f"
+    ],
+    "real/0010.bin": [
+      33399833,
+      "6e568d42e6a98aa3da9ada412233cff66240ff515345e8a9c14711d2b64fab39"
+    ],
+    "real/0011.bin": [
+      33528543,
+      "c8d194b04abdbe1565591772828f4743352c55ef89c7ae46bd0d5c76d52b06dc"
+    ],
+    "real/0012.bin": [
+      33525664,
+      "98d52aa67165fe084bbe567f23aa8b7e29f6074f8e3bc499163a407868b35ea2"
+    ],
+    "real/0013.bin": [
+      33499900,
+      "99426a4dd7a7189afb5b949c523a38f717d3d03b0d36f36be32354ccdffba7a1"
+    ],
+    "real/0014.bin": [
+      33478822,
+      "4a94eb6dac9f94ea0ae37a7ea930ecfcc9cffa0efcc424f26ce0b1ab3338b677"
+    ],
+    "real/0015.bin": [
+      33482150,
+      "9293a24afbc3fcd8a8ce2022b87efe3ecc5e2581a1c6f2efbd424984a36db8fb"
+    ],
+    "real/0016.bin": [
+      33461812,
+      "0d477b2593d6536e4e016434a462c1d98e411168f37f9ab4f9d33a3b30a21f4a"
+    ],
+    "real/0017.bin": [
+      33551422,
+      "310fa1e5c6c2f6df368bf9a66b27dc4903f003eb64be6c9f5af33f2fa7141184"
+    ],
+    "real/0018.bin": [
+      33543648,
+      "731599ad16a628ba03892b11e7b114ebccfd08e9d5a7ec787a18ebcb0c1f94fc"
+    ],
+    "real/0019.bin": [
+      33531629,
+      "c27ef90fe99da490a23717ffb1f73f3e37aad18cf2c2c93cf6a4e3d7f8fb8f01"
+    ],
+    "real/0020.bin": [
+      33507706,
+      "5caa7189accec304a24be0c73a6ace366ad1e5ff0e04266727f9c4aec45a3ed0"
+    ],
+    "real/0021.bin": [
+      33515103,
+      "34ae2fddb5d9637e2fb07b10d4e80013c808e541ee47f009f467aaaeb4bc86d1"
+    ],
+    "real/0022.bin": [
+      33536162,
+      "7990400d1a6ee8b9fb37d4564b38edc72cdb0468d94e72470ce9462853e4d200"
+    ],
+    "real/0023.bin": [
+      33521808,
+      "79050b2f41f224e83b2a0dc7f024686478d4209ee412f16bdb36a3cbd2f6d7b0"
+    ],
+    "real/0024.bin": [
+      33535940,
+      "76f9faf4ed227f4bcc8c6dae55a011f936f2a1c4ceb8a24ce409bdc00cf4a3a2"
+    ],
+    "real/0025.bin": [
+      33493899,
+      "c94b100b858a9d1e7d0b431df032d154664eb7d2d13cb48e8be63615a54a1683"
+    ],
+    "real/0026.bin": [
+      33546560,
+      "e135fdfa6ac43edc3dd1b26cc59da1345afd9b6f88968e07042ce54bfe403357"
+    ],
+    "real/0027.bin": [
+      33506403,
+      "2a8c2f1d8dab26f509196315890e271f67a0bb3a51a30f455ed98c4b041d2c3d"
+    ],
+    "real/0028.bin": [
+      33510118,
+      "4a01eb025b2f5d3c2341a3c63b538ac1dab9519358bfc343486b0c67d639f93c"
+    ],
+    "real/0029.bin": [
+      33543784,
+      "3ed2ea25ffcab769b7682f5771a8573b65607540c490688375cd919ff4a630be"
+    ],
+    "real/0030.bin": [
+      33378627,
+      "84cc6290650754f5ed1d420ea359af0d1c4b8af2f423610fc0533bfec2fd5c63"
+    ],
+    "real/0031.bin": [
+      33477016,
+      "864aa7a7006f0b8cd774360efb6a7257b95da18ab6fae7510f3afcc3aee48eb8"
+    ],
+    "real/0032.bin": [
+      33523841,
+      "48211872370763b90a9a2d6cc88291e9b48982357e6aa7b5c9de47a45ce7b68d"
+    ],
+    "real/0033.bin": [
+      33513003,
+      "1be27f37eb24f53d1133901de46049ce711c18406834862f4a5f4a32e77423a0"
+    ],
+    "real/0034.bin": [
+      33523715,
+      "af2850193f29969290558e4b9846c6cbe5272c2ef291a8ad6b263c3bab67e9a9"
+    ],
+    "real/0035.bin": [
+      33517438,
+      "5526ee9ec271ced4747e569e5df563f89caeb14e933c8b223e8fac490843aa08"
+    ],
+    "real/0036.bin": [
+      33542819,
+      "9cc2597ac59e2e9ccd04e548b52f8f38f7d96cb31aab01b6582e4d7e49c45881"
+    ],
+    "real/0037.bin": [
+      33539701,
+      "2e91956ab0778e31b927bbed0ae2beb9cfe6a3a93415f6eff878ccca6f9d0021"
+    ],
+    "real/0038.bin": [
+      33534410,
+      "03a198af8a29d7b1d5f18b9c74e63ebb586e02a9a6eff24094d292db977eba66"
+    ],
+    "real/0039.bin": [
+      33479088,
+      "baef2b045fb78dfd602890043ebf1e91c80278c38ad80cf865fb5f034afbda60"
+    ],
+    "real/0040.bin": [
+      33533920,
+      "7ceeaef9fc8b82fb1cc80da2371b6542a94333de8e4f790f22f3b47c0d4fbe97"
+    ],
+    "real/0041.bin": [
+      33537444,
+      "56cac5f68ebca0a3c4ed1376e7ef62559a633486f25885ab599868fa02c6f87e"
+    ],
+    "real/0042.bin": [
+      33514353,
+      "8806d0fe2aa3d724a64113cbe2b70d51d8daa653851d3336699fdda20cd7d60a"
+    ],
+    "real/0043.bin": [
+      33513019,
+      "195f17d0b6a2479c14946637446a0bc07a41808f8340638c9919d98f929f8efa"
+    ],
+    "real/0044.bin": [
+      33510149,
+      "4c902a08c57b53d45e68d829b7a6d3f623a51fcceaba62abbc3a9f32db0e3d30"
+    ],
+    "real/0045.bin": [
+      33552110,
+      "ad7dce6cf717ca593f4b7d3f0294a1866f044267ba77c3c5a7e242da27f8b5b1"
+    ],
+    "real/0046.bin": [
+      33470902,
+      "b7ef6bf5f761e963496987ad6c5588c9edcbf009ee96bb0d0f04d9a69b5de6e5"
+    ],
+    "real/0047.bin": [
+      33519336,
+      "834f83873436fa6f4923c2cecbdcaa658aa5e7b0a0d42efeacded687b2a52e4b"
+    ],
+    "real/0048.bin": [
+      33554133,
+      "e06919cc7fe7854ba9708f71d9b836612a891a672ac0ed2bb05217248c85027c"
+    ],
+    "real/0049.bin": [
+      33520366,
+      "2d3d36e637606cc978dbf3a6a3381a47d2c5a6769df35dd4772d6d3e834f569d"
+    ],
+    "real/0050.bin": [
+      33502456,
+      "a8c26b046c3d04241cdea634e2139fa8913b24c8c85d18fbbcd1e7b469272283"
+    ],
+    "real/0051.bin": [
+      33496249,
+      "675311819d384693acbc6b07f045ddac705685899baf041c6eb1113069b7e97c"
+    ],
+    "real/0052.bin": [
+      33525655,
+      "bba8ae7a0fd9bdaa96670cb5ef07389c94d3f7020ea85a6ab5872f4cf6320a48"
+    ],
+    "real/0053.bin": [
+      24025380,
+      "825aa5ffc323919b3e87071937962f363cab4d1ab666481c66e9f03e3c1fcda5"
+    ],
+    "reuse.json": [
+      1581344,
+      "df107d17d06df4cc316090ef613296ec5103eefede8cb9213f9c61b63646a9ae"
+    ],
+    "rgb/0000.bin": [
+      32055667,
+      "09a994f95e54e0af073b0e8e6b7462a230d33b5a2aaf8527e933ce3dcaccbda8"
+    ],
+    "rgb/0001.bin": [
+      32993496,
+      "ad8ecdd66d716eb2b4515b3f48af15eaa02ccd995f87bf134809f2ed4286c174"
+    ],
+    "rgb/0002.bin": [
+      33042663,
+      "3a5bc156f6e1c5f05534cc009a155e4c5f74849db2893f449148811e033be3a5"
+    ],
+    "rgb/0003.bin": [
+      33551671,
+      "42dc1bccab90706af7f21796148050daaf654779cb4eda084e9d4f9c73f70a14"
+    ],
+    "rgb/0004.bin": [
+      33378514,
+      "e8e161aa193548aa780c5f14f63ef9c540b379453c0f6051fc9cdc1bc04eca2f"
+    ],
+    "rgb/0005.bin": [
+      33530321,
+      "9ec61305294afc267118ebfab91778650266d67d3a4de8cffe4218b70fa0bd24"
+    ],
+    "rgb/0006.bin": [
+      32991883,
+      "0392f435783f3848ff79936c620bf8dddace3052ae389ac5e5efeaff78f7bb69"
+    ],
+    "rgb/0007.bin": [
+      32960462,
+      "e2049065a28f1068f09833369db0e56abbc5da4306d59cbff293f0540a1b5c9d"
+    ],
+    "rgb/0008.bin": [
+      33398957,
+      "bb91db2d51b4f2680c0c3101b500fd7587d5b9cfb148b733949daab30c0e69a4"
+    ],
+    "rgb/0009.bin": [
+      33339125,
+      "8de5eb10c3c0537a87ad645c077c9be6fbe90c75e354eeec83134f5c7b1fa292"
+    ],
+    "rgb/0010.bin": [
+      33412157,
+      "f4a437e9f28985ce0c9d39e53e2188ff46d7f29852367bbe3a2a91889cd89818"
+    ],
+    "rgb/0011.bin": [
+      33370782,
+      "1bfdc6a98f650e532829a11321b763cb1daf5e066624f5db4d6a28609bf0fc84"
+    ],
+    "rgb/0012.bin": [
+      33304787,
+      "a2088a638116eef37538f5140a5feb14c7b7841b91070f58c382ddbe77361a33"
+    ],
+    "rgb/0013.bin": [
+      33324913,
+      "470642fddc721c8791b1c87de58c2657e1a9ace69534a69ea9364451dc843c73"
+    ],
+    "rgb/0014.bin": [
+      33369533,
+      "a1b7c3e580328df0d92aec39e6ae9ec6ffd2417bd3450e4e17332f55195a7634"
+    ],
+    "rgb/0015.bin": [
+      33387692,
+      "b3be2cf62cc6318556c940338fe598c8103341d0ee7836e3faa74ca9de7dc4f2"
+    ],
+    "rgb/0016.bin": [
+      33251124,
+      "aa0fb9e26da0a074fb14aa4fbfce2d56634353400efd9281e55d40264b7dfd83"
+    ],
+    "rgb/0017.bin": [
+      33375294,
+      "eeb5aef0202c688d17d22db5b8e598b226b680a724968383c9107f5905692f38"
+    ],
+    "rgb/0018.bin": [
+      33113590,
+      "025ef455707c84c8c3b8b36a079c8a935ddea94d00ce4242b677e0c0e2ef3af4"
+    ],
+    "rgb/0019.bin": [
+      33409350,
+      "f0d49959bfb757b0b2b806d67671c0073d055ea8e7f703c4b8008d111e62d285"
+    ],
+    "rgb/0020.bin": [
+      33544727,
+      "ec1d8f48613cc58dace05f6ee75e57ba0667a765ed886a9d7e2559e35712a416"
+    ],
+    "rgb/0021.bin": [
+      33290960,
+      "0e38b40e19981b36b85f92dae83d35922700af907411315c2cdc9a0051be2544"
+    ],
+    "rgb/0022.bin": [
+      33169030,
+      "8717736d4020715e801bf62bf279f1a816c5ec37efc50e5ecc19ed9c7ef40bcd"
+    ],
+    "rgb/0023.bin": [
+      33133085,
+      "f66d7b3b8af3cb6a7b529366f5d09a6eec23499cbbd6b589340200251591790c"
+    ],
+    "rgb/0024.bin": [
+      33385447,
+      "20e9c07c0ca0b9623d7422c146d87637d0c0b192a24bb3bbdd59e88aa362ee39"
+    ],
+    "rgb/0025.bin": [
+      33463714,
+      "dd823ed9ffc015b6eab1e10761a69eaf5f6c87575aaa58dc17f27b607095ef8a"
+    ],
+    "rgb/0026.bin": [
+      32959452,
+      "c1bd5f6658d1374e2f5d529dedc8f393c599568273ea88db6007889d9cc15d01"
+    ],
+    "rgb/0027.bin": [
+      33138529,
+      "d76e1e16faca4c3de015fb19d4b91d51a3358c16267e65e14f78e673b1bc59fd"
+    ],
+    "rgb/0028.bin": [
+      30016677,
+      "b4f202c8bd21390ed039c42c00c3be7d30d52ecfd015eb31b5ff43ad1aa8369d"
+    ],
+    "sim/0000.bin": [
+      33519299,
+      "702996100da6bb7b28167e255480fa2bef5f905f324e2e469b837c7cffb99e6c"
+    ],
+    "sim/0001.bin": [
+      33504356,
+      "7b2684fe690aac993f32b07c7832461be13d00f7b2fef2e9eb2b3631db1e10bf"
+    ],
+    "sim/0002.bin": [
+      33554103,
+      "9e8f7cc45efb34303aa39ec82758717d122294d5854f5f58cf18a598eed6f1a4"
+    ],
+    "sim/0003.bin": [
+      33495253,
+      "6f7af8c4fca84ea6d6ee483b076b2ccb2c83ff2dd3828cace4b4c261b90c013a"
+    ],
+    "sim/0004.bin": [
+      33545895,
+      "1c3c0929fb1b90164eeef322d5497365d0fc50343af5a6d37560aac0a4237990"
+    ],
+    "sim/0005.bin": [
+      33515871,
+      "090b076dc3203c25b8b8eb9f5865b92ca5bf501205eab6864adad8125e4e77f8"
+    ],
+    "sim/0006.bin": [
+      33512084,
+      "097d69bdccfe18816ab6e303c5ca1b13c248364374998206c513094f952d4d86"
+    ],
+    "sim/0007.bin": [
+      33524394,
+      "f8b2a6a6f0b9348f557401508de378d0fe281a65348a2ee50047c784b1dc750b"
+    ],
+    "sim/0008.bin": [
+      33553361,
+      "396ef3e2da46ef7653b64d69cf59a3dbb53578baf8a43606abb36feea7e049a0"
+    ],
+    "sim/0009.bin": [
+      33516417,
+      "d0d87b7f4015031eae54dcc667db33f81663e90cb14c449d753e484b96ce4eb5"
+    ],
+    "sim/0010.bin": [
+      33504530,
+      "bd8a5eaa9a83a58d70c1916ca14db68f5ae6788feb2f48f9d1c8775a082c382e"
+    ],
+    "sim/0011.bin": [
+      33460248,
+      "27d5d63a1433a33d09fb3888e466c182106c10b7312d92b82ff045469199634d"
+    ],
+    "sim/0012.bin": [
+      33486129,
+      "071256684bffd581dbcd68d36a43728c90f27fe07a7853f02e62e72435855bef"
+    ],
+    "sim/0013.bin": [
+      33480183,
+      "3a410b622cc5e6ef937dd2a95e7bb1302a99e70ada740017dc75d469c389f3a6"
+    ],
+    "sim/0014.bin": [
+      33534886,
+      "be39b47a9f200691ae82b5ec9a78467bd8792f65a6e89a65b17ac90d8b94bf64"
+    ],
+    "sim/0015.bin": [
+      33499406,
+      "eeed45492464da454f364b648db2660cb2dfa90db29fc844ce18757d94fab2b2"
+    ],
+    "sim/0016.bin": [
+      33472561,
+      "74dab5539b4e686203bebbe4d799826aab9fec1cf14ea32520f961ec044621d9"
+    ],
+    "sim/0017.bin": [
+      33518060,
+      "1ce5003b19cf3aee89111753ab1774c68bd0f3fa2944647bf29e2973cfc49fd0"
+    ],
+    "sim/0018.bin": [
+      33542927,
+      "9dae5660e030e455d4db9559cfe125feb3345146da4888f461056156147db4a7"
+    ],
+    "sim/0019.bin": [
+      33498642,
+      "d259987308aafb7d9692a010c6d7c28b7f7af4de6cbc9b0cdb3f8494934b951d"
+    ],
+    "sim/0020.bin": [
+      33516878,
+      "f4e38d0fc98d6910af1eae04093be3507cf253760702df2113c9ac9dfd41e42b"
+    ],
+    "sim/0021.bin": [
+      33469104,
+      "e378f7f2ddfa9235d735011979129e6bfbb0aa57d9a1748a9e81be277708fb9b"
+    ],
+    "sim/0022.bin": [
+      33516743,
+      "ae52cce66ff43e68bb691e3fe0957a1e25480134d446d80eaf317c045021fdb8"
+    ],
+    "sim/0023.bin": [
+      33499374,
+      "f54d18e8838ef524130af0496e1247f8b0c41c5a569ff624e83533f96955fa4e"
+    ],
+    "sim/0024.bin": [
+      33484783,
+      "bfb2ecc4759b8054c7b3c9931e8dd103098645e2ba1305727568257050b07031"
+    ],
+    "sim/0025.bin": [
+      33495611,
+      "343934106e4feef80d85c16097261841c4d385b790c257c5b67fb70dd9eae8f1"
+    ],
+    "sim/0026.bin": [
+      33551950,
+      "d5b6388ee06e208aa57f098531405313ba23b267ae3eaf9fba3a08a0f918a952"
+    ],
+    "sim/0027.bin": [
+      33536752,
+      "88ddadc1c4265d0af8633f92cf29b9750f6c280fb112e79e18377b0faa001e57"
+    ],
+    "sim/0028.bin": [
+      33495314,
+      "f06dc8b10d63176dd6e4470594b08d0e00eda85dcdd1977f6c4f5847664a61d9"
+    ],
+    "sim/0029.bin": [
+      33475003,
+      "e5accafeb98c52148b406a365aa0997def473b681d36da703dced1e22079c849"
+    ],
+    "sim/0030.bin": [
+      33547842,
+      "e11e7c76021dae0a46b1b2085803b3cd7bf641094720ebae372d8ff69c125b61"
+    ],
+    "sim/0031.bin": [
+      33455661,
+      "540ec3d0cc0f58581813d859908373c570ad70eddfa5f5b39d0a0774d5eb532e"
+    ],
+    "sim/0032.bin": [
+      33542828,
+      "dd5c38a0a530564aa5b432e847b20efceeb4d34019a58e262440ed103257c640"
+    ],
+    "sim/0033.bin": [
+      33530861,
+      "bf545c3c041de5cba371d4ba932807278c93ad21fa71895eca151ad0b8772835"
+    ],
+    "sim/0034.bin": [
+      33488153,
+      "b2f92e91857496b7c83bf49ee0c08ee3e8d96f897848b2f2aa05e171b658a9e1"
+    ],
+    "sim/0035.bin": [
+      33488352,
+      "0304618220413f4c986f4967f11cfca790f7f35a55da019ba7a068d1c3727bad"
+    ],
+    "sim/0036.bin": [
+      31319691,
+      "578b3e4eba3d0415f36f101a995395c3907eedf2a3811e0fd10c970246f113d6"
+    ],
+    "sources.lock.json": [
+      888733,
+      "0593a1f372afcefcf93d0329b5b74f6195109a5cae13fc14eda53a47a31aa5de"
+    ],
+    "stats.npz": [
+      1108,
+      "4e4f59bbcc0749d0787504e004e9f5ba4166848aecb1e5eb28a47181dc849685"
+    ],
+    "step5000.safetensors": [
+      6714532,
+      "96426f93ade30b35d577456d0c3c37147ec21eb3d51ec37f1c63ca36ba56d68c"
+    ],
+    "training-linux-x86_64.zip": [
+      41384500,
+      "6ebea63aa42a4239a9bf07afed48e50a9a2e043eb6b0843a467c69d2582ea055"
+    ],
+    "vision.lock.json": [
+      111280,
+      "1a0e0b857c1fc01f15f31105a593e20fd5b664d900ab2ba52944a10ec8c485ea"
+    ]
+  }
+}
