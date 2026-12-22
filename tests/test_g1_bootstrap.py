@@ -138,6 +138,7 @@ def test_train_order_and_user_paths(monkeypatch, tmp_path):
     monkeypatch.setenv("PYTHON", "python3")
     monkeypatch.setenv("HF_TOKEN", "hf_example")
     monkeypatch.setenv("PATH", "/usr/bin:/bin")
+    monkeypatch.delenv("AOC_GPU_CHECK_TIMEOUT", raising=False)
     for name in [
         "RUNTIME",
         "OMP_NUM_THREADS",
@@ -154,12 +155,15 @@ def test_train_order_and_user_paths(monkeypatch, tmp_path):
 
     monkeypatch.setattr(boot, "preflight", preflight)
     monkeypatch.setattr(boot, "provision", lambda root: tmp_path)
+    monkeypatch.setattr(
+        boot, "run_gpu_check", lambda py, timeout: calls.append((py, timeout))
+    )
     monkeypatch.setattr(boot.subprocess, "run", lambda cmd, **kw: calls.append(cmd))
     monkeypatch.setattr(boot.os, "execvp", lambda _, cmd: calls.append(cmd))
     boot.launch("train", ["--steps", "10"])
     assert calls == [
         True,
-        [str(tmp_path / "python/bin/python3"), "-m", "scripts.g1v3.gpu_check"],
+        (str(tmp_path / "python/bin/python3"), 900),
         ["bash", "scripts/g1-v3.sh", "smoke"],
         ["bash", "scripts/g1-v3.sh", "train", "--steps", "10"],
     ]
@@ -167,6 +171,97 @@ def test_train_order_and_user_paths(monkeypatch, tmp_path):
     assert boot.os.environ["PATH"] == "/usr/bin:/bin"
     assert boot.os.environ["CUDA_VISIBLE_DEVICES"] == "0,1,3,5,6"
     assert "HF_TOKEN" not in boot.os.environ
+
+
+@pytest.mark.parametrize("value", ["0", "-1", "1.2", "inf", ""])
+def test_invalid_probe_limit(monkeypatch, value):
+    monkeypatch.setenv("AOC_GPU_CHECK_TIMEOUT", value)
+    with pytest.raises(ValueError, match="AOC_GPU_CHECK_TIMEOUT"):
+        boot.launch("train", [])
+
+
+def test_probe_only_no_data_or_training(monkeypatch, tmp_path):
+    data = tmp_path / "unprepared"
+    monkeypatch.setattr(
+        boot.os, "environ", {"DATA": str(data), "AOC_GPU_CHECK_TIMEOUT": "1234"}
+    )
+    monkeypatch.setattr(
+        boot, "preflight", lambda enabled: enabled or pytest.fail("GPU check disabled")
+    )
+    monkeypatch.setattr(boot, "provision", lambda root: tmp_path)
+    probes = []
+    monkeypatch.setattr(boot, "run_gpu_check", lambda *args: probes.append(args))
+    monkeypatch.setattr(boot.os, "execvp", lambda *_: pytest.fail("launched training"))
+    boot.launch("gpu-check", [])
+    assert probes == [(str(tmp_path / "python/bin/python3"), 1234)]
+    assert not data.exists()
+
+
+def test_probe_survives_slow_startup(monkeypatch, capsys):
+    clock = SimpleNamespace(seconds=0)
+    monkeypatch.setattr(boot, "time", SimpleNamespace(monotonic=lambda: clock.seconds))
+
+    def start(cmd, *, start_new_session):
+        assert start_new_session
+        assert cmd == ["python3", "-m", "scripts.g1v3.gpu_check"]
+
+        def wait(timeout):
+            assert timeout == 60
+            if clock.seconds == 300:
+                return 0
+            clock.seconds += timeout
+            raise boot.subprocess.TimeoutExpired(cmd, timeout)
+
+        return SimpleNamespace(wait=wait)
+
+    monkeypatch.setattr(boot.subprocess, "Popen", start)
+    boot.run_gpu_check("python3", 900)
+    out = capsys.readouterr().out
+    assert "240s/900s" in out and "GPU preflight passed in 300.0s" in out
+
+
+def test_probe_timeout_kills_only_its_group(monkeypatch, capsys):
+    events = []
+    clock = SimpleNamespace(seconds=0)
+    monkeypatch.setattr(boot, "time", SimpleNamespace(monotonic=lambda: clock.seconds))
+
+    def wait(timeout=None):
+        events.append(("wait", timeout))
+        if timeout is not None:
+            clock.seconds += timeout
+            raise boot.subprocess.TimeoutExpired("probe", timeout)
+
+    monkeypatch.setattr(
+        boot.subprocess, "Popen", lambda cmd, **kw: SimpleNamespace(pid=987, wait=wait)
+    )
+    monkeypatch.setattr(boot.os, "killpg", lambda pid, sig: events.append((pid, sig)))
+    with pytest.raises(RuntimeError, match="exceeded 75s"):
+        boot.run_gpu_check("python3", 75)
+    assert events == [
+        ("wait", 60),
+        ("wait", 15),
+        (987, boot.signal.SIGKILL),
+        ("wait", None),
+    ]
+    assert "preflight passed" not in capsys.readouterr().out
+
+
+def test_failed_probe_blocks_training(monkeypatch, tmp_path, capsys):
+    data = tmp_path / "unprepared"
+    monkeypatch.setattr(boot.os, "environ", {"DATA": str(data)})
+    monkeypatch.setattr(boot, "preflight", lambda gpu: None)
+    monkeypatch.setattr(boot, "provision", lambda root: tmp_path)
+    monkeypatch.setattr(
+        boot.subprocess,
+        "Popen",
+        lambda *a, **kw: SimpleNamespace(wait=lambda timeout: 3),
+    )
+    monkeypatch.setattr(boot.os, "execvp", lambda *_: pytest.fail("launched training"))
+    with pytest.raises(boot.subprocess.CalledProcessError) as error:
+        boot.launch("train", [])
+    assert error.value.returncode == 3
+    assert "preflight passed" not in capsys.readouterr().out
+    assert not data.exists()
 
 
 def test_pinned_runtime_includes_host_and_training_layers():

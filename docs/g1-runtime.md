@@ -11,6 +11,7 @@
 - 训练环境专供本项目使用。组件保留各自的许可条款和声明，详见[来源和使用条件](https://huggingface.co/datasets/turling/Action-on-CoT-G1-runtime/blob/main/THIRD_PARTY_NOTICES.md)。
 - 环境目录默认为 `DATA` 父目录下的 `.aoc-runtime`，首次安装需预留 18 GiB，并允许执行文件。可用 `AOC_ENV_DIR` 指定其他目录。完整训练建议预留约 500 GB 可用 SSD 和 192–256 GiB 主存。默认单眼原视频首次传输约 789 GB，逐批转为训练缓存。设置 `KEEP_VIDEO=1` 将额外保留原视频。
 - 脚本先检查驱动，再下载环境。固定 CUDA 12.8 包要求 Linux 驱动至少 525.60.13。旧驱动使用 [CUDA 12.x 次版本兼容](https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html)时可能无法运行新 PTX，建议使用 570.124.06 或更高版本。实际启动会在所有可见卡上做 BF16 矩阵乘法和 NCCL all-to-all、all-reduce，失败即停止，不会尝试更新驱动。
+- 多卡自检总时限默认 900 秒，包含 PyTorch 导入、进程启动、通信和退出。共享存储首次加载较慢时可以设置 `AOC_GPU_CHECK_TIMEOUT=1800`。通信组自身仍使用 90 秒超时。每张卡会在关闭 NCCL 后输出结果，启动器等所有进程正常退出才打印 `GPU preflight passed`。若总时限耗尽，启动器会终止本次自检的进程组，停止后续步骤。
 - 自检通过后运行四步 CPU 微型模型预览，再准备全量数据和 Qwen 权重，进入正式专家分片训练。重复运行会复用已安装环境和校验通过的文件。同配置、同 GPU 数量及同一 `RUN` 下有 `latest.pt` 时会续训。建议在已有 tmux 或持久终端会话中运行。
 
 ## 单独检查
@@ -18,6 +19,7 @@
 | 命令 | 范围 |
 | --- | --- |
 | `bash scripts/g1-auto.sh env` | 安装并验证 Python、PyTorch、Transformers 和 Qwen4 导入 |
+| `bash scripts/g1-auto.sh gpu-check` | 只安装基础环境并检查所选显卡与 NCCL，不下载数据或权重 |
 | `bash scripts/g1-auto.sh smoke` | 额外运行真实预览数据的四步 CPU 自检 |
 | `bash scripts/g1-auto.sh prepare` | 下载并处理完整数据和权重，不启动训练 |
 | `bash scripts/g1-auto.sh` | 驱动检查、环境安装、多卡自检、预览、完整训练 |

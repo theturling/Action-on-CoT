@@ -5,9 +5,12 @@ import fcntl
 import os
 import platform
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import time
+from contextlib import suppress
 from pathlib import Path
 
 from scripts.g1v2 import fetch, wheels
@@ -145,10 +148,63 @@ def provision(root):
     return runtime
 
 
+def gpu_check_timeout():
+    value = os.environ.get("AOC_GPU_CHECK_TIMEOUT", "900")
+    try:
+        seconds = int(value)
+        if seconds > 0:
+            return seconds
+    except ValueError:
+        pass
+    raise ValueError("AOC_GPU_CHECK_TIMEOUT must be a positive integer in seconds.")
+
+
+def run_gpu_check(py, timeout):
+    """Bound the entire probe, including PyTorch imports and worker shutdown."""
+    cmd = [py, "-m", "scripts.g1v3.gpu_check"]
+    print(f"GPU preflight starting (limit {timeout}s). Loading PyTorch...", flush=True)
+    start = time.monotonic()
+    # mp.spawn creates grandchildren. Isolate this probe from the shell and other jobs.
+    proc = subprocess.Popen(cmd, start_new_session=True)
+    try:
+        while True:
+            elapsed = time.monotonic() - start
+            if elapsed >= timeout:
+                raise RuntimeError(
+                    f"GPU preflight exceeded {timeout}s. Training has not started. "
+                    "Check the last stage above. For slow startup, increase "
+                    "AOC_GPU_CHECK_TIMEOUT and retry bash scripts/g1-auto.sh gpu-check."
+                )
+            try:
+                code = proc.wait(timeout=min(60, timeout - elapsed))
+                break
+            except subprocess.TimeoutExpired:
+                elapsed = time.monotonic() - start
+                if elapsed < timeout:
+                    print(
+                        f"GPU preflight still running ({elapsed:.0f}s/{timeout}s)",
+                        flush=True,
+                    )
+    except BaseException:
+        # Kill the group before reaping its leader, even if only a worker is stuck.
+        with suppress(ProcessLookupError):
+            os.killpg(proc.pid, signal.SIGKILL)
+        proc.wait()
+        raise
+    if code:
+        raise subprocess.CalledProcessError(code, cmd)
+    print(
+        f"GPU preflight passed in {time.monotonic() - start:.1f}s. All workers exited.",
+        flush=True,
+    )
+
+
 def launch(mode, extra):
     # The runtime is public. Keep inherited credentials out of all subprocesses.
     os.environ.pop("HF_TOKEN", None)
-    gpu = mode in ("train", "eval", "probe")
+    gpu = mode in ("train", "eval", "probe", "gpu-check")
+    if gpu:
+        timeout = gpu_check_timeout()
     preflight(gpu)
     data = Path(os.environ.get("DATA") or "data/g1-v3").resolve()
     root = (
@@ -169,7 +225,9 @@ def launch(mode, extra):
     )
     print("Using", py)
     if gpu:
-        subprocess.run([py, "-m", "scripts.g1v3.gpu_check"], check=True, timeout=240)
+        run_gpu_check(py, timeout)
+        if mode == "gpu-check":
+            return
     if mode == "env":
         subprocess.run(
             [
@@ -205,7 +263,7 @@ if __name__ == "__main__":
         "mode",
         nargs="?",
         default="train",
-        choices=("train", "env", "prepare", "smoke", "eval", "probe"),
+        choices=("train", "env", "prepare", "smoke", "eval", "probe", "gpu-check"),
     )
     args, extra = parser.parse_known_args()
     try:
