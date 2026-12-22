@@ -1,0 +1,132 @@
+{
+  "scope": "Engineering validation only. No RTX 4090 measurement, throughput claim or quality evaluation.",
+  "dataset_revision": "1c00a2e82b00794ca0e9fb497cec50e46ae25642",
+  "base_revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "expert_test": {
+    "source": "tests/test_elastic_ep.py",
+    "cpu": "PyTorch 2.8.0+cu128, Gloo",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, PyTorch 2.12.1+cu130, NCCL 2.29.7",
+    "reference": "Unsharded per-route FP32 einsum. Compare output, input gradient and routing-score gradient.",
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "layers": [
+      0,
+      1,
+      39
+    ],
+    "expert_counts": [
+      128,
+      256
+    ],
+    "top_k": 8,
+    "cases": [
+      "unequal token counts with duplicate routes",
+      "all traffic to one expert, including empty receivers",
+      "one empty sender"
+    ],
+    "workers_passed_both_backends": [
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "launcher": {
+    "cuda_masks_detected_and_resume_mismatch_rejected": [
+      "0,2,4,6,7",
+      "7,6,5,4,3,1",
+      "0,1,2,3,4,5,7",
+      "0,1,2,3,4,5,6,7"
+    ],
+    "external_dataset_smoke": {
+      "torch": "2.8.0+cu128",
+      "dataset_files_verified": 137,
+      "wheels_verified": 42,
+      "in_repo_dataset_created": false,
+      "cpu_micro_updates": 4
+    }
+  },
+  "gpu_memory": {
+    "method": "Full 40-layer Qwen4 architecture, synthetic frozen BF16 matrices from a repeated random pool, CPU PLE lookup, actual step5000 adapter and WBT inputs. Identical batches across ranks. One ordinary and one paired forward/backward with AdamW updates. PyTorch allocator cap 21 GiB per process. Peaks exclude memory outside PyTorch. Real pretrained GPU routing and memory can differ.",
+    "parameters": 55964637040,
+    "trainable": 1677761,
+    "transformers": "5.27.1",
+    "batch_per_worker": 2,
+    "workers": {
+      "5": {
+        "max_setup_gib": 18.101014614105225,
+        "max_allocated_gib": 19.045503616333008,
+        "max_reserved_gib": 19.099609375,
+        "allocated_peak_gib_by_rank": [
+          19.045503616333008,
+          18.900372982025146,
+          18.932342052459717,
+          18.914742946624756,
+          18.88645029067993
+        ]
+      },
+      "6": {
+        "max_setup_gib": 16.102967739105225,
+        "max_allocated_gib": 17.01663112640381,
+        "max_reserved_gib": 17.06640625,
+        "allocated_peak_gib_by_rank": [
+          17.01663112640381,
+          16.865193367004395,
+          16.895163536071777,
+          16.926743507385254,
+          16.883113861083984,
+          16.873399257659912
+        ]
+      },
+      "7": {
+        "max_setup_gib": 14.673280239105225,
+        "max_allocated_gib": 15.583613872528076,
+        "max_reserved_gib": 15.64453125,
+        "allocated_peak_gib_by_rank": [
+          15.583613872528076,
+          15.44552230834961,
+          15.438252449035645,
+          15.467124462127686,
+          15.461759090423584,
+          15.384689331054688,
+          15.414093494415283
+        ]
+      },
+      "8": {
+        "max_setup_gib": 13.601014614105225,
+        "max_allocated_gib": 14.516324520111084,
+        "max_reserved_gib": 14.572265625,
+        "allocated_peak_gib_by_rank": [
+          14.36328935623169,
+          14.516324520111084,
+          14.293290615081787,
+          14.355562210083008,
+          14.410161018371582,
+          14.3464035987854,
+          14.314582824707031,
+          14.349828720092773
+        ]
+      }
+    }
+  },
+  "pretrained_cpu": {
+    "backend": "Gloo",
+    "torch": "2.8.0+cu128",
+    "workers": 5,
+    "input": "First five Go/Wait pairs of full-check.json, two with RGB, three without",
+    "adapter_digest": "365b08d89b314c7cfe341e63163e2f1734d9e581fc7e446f7ada75edb2915c5c",
+    "forward_metrics_compared": [
+      "loss",
+      "latent",
+      "pose",
+      "xy",
+      "event_loss",
+      "lm",
+      "pair_gap",
+      "gate"
+    ],
+    "max_abs_difference_vs_same_inputs_in_8_worker_run": 0.0,
+    "preclip_norm_all_workers": 1.7250089645385742,
+    "optimizer_steps": 0
+  }
+}

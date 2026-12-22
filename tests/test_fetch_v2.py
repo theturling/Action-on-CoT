@@ -143,3 +143,23 @@ def test_redirect_and_local_path_guards(tmp_path, monkeypatch):
     with pytest.raises(ValueError):
         fetch.install(pin, root, 1)
     assert len(calls) == 1 and not (root / "verified.json").exists()
+
+
+def test_weights_only_skips_dataset(tmp_path, monkeypatch):
+    # There is intentionally no dataset manifest in this directory.
+    _pin(tmp_path / "qwen4-bf16.json", filename="config.json")
+    monkeypatch.setattr(fetch, "CONFIG", tmp_path)
+    model = tmp_path / "model directory"
+    data = tmp_path / "training set"
+    calls = _mock(monkeypatch, b"HTTP/2 200\r\n\r\n12345")
+    args = ["fetch", "--weights", str(model), "--weights-only", "--data", str(data)]
+    monkeypatch.setattr(sys, "argv", args)
+    fetch.main()
+    args.append("--check")
+    fetch.main()
+    assert (model / "config.json").read_bytes() == b"12345"
+    assert (model / "verified.json").is_file()
+    assert not data.exists() and len(calls) == 1
+    args.append("--data-only")
+    with pytest.raises(SystemExit):
+        fetch.main()

@@ -2,7 +2,7 @@
 
 **Unitree G1 的语言与全身动作联合建模原型。** 以指令、第一视角图像和 200 ms 本体历史为输入，用同一因果序列生成普通文字和 400 ms 动作。当前动作事件为 64 维连续码，解码为 10 个参考节点，插值为 20 拍可执行参考和 9 拍预览。冻结 MorphMimic 在 MuJoCo 中做身体跟踪。
 
-## 八卡 4090 · G1 v2
+## 单机 5–8 张 4090 · G1 v2
 
 [Hugging Face 公开数据集](https://huggingface.co/datasets/turling/Action-on-CoT-G1) · [实验设计与基准](docs/g1-v2.md) · [环境、续训与评估](docs/8gpu.md) · [可选补图](docs/expand-rgb.md)
 
@@ -13,10 +13,14 @@ Linux x86_64，Python 3.11/3.12，已有 CUDA PyTorch ≥2.8 和 NCCL、NumPy �
 ```bash
 git clone --depth 1 https://github.com/theturling/Action-on-CoT.git
 cd Action-on-CoT
+export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5
+export DATA=/data/aoc/g1 WEIGHTS=/data/aoc/qwen4 RUN=/data/aoc/runs/g1-6
 bash scripts/g1-8x4090.sh
 ```
 
-重复执行自动续训。训练完成后用 `bash scripts/g1-8x4090.sh eval` 和 `bash scripts/g1-8x4090.sh probe` 分别评测常规窗口与首个动作干预。
+示例使用 6 卡。按需修改可写路径和选卡列表。脚本根据 CUDA 可见卡数自动启动 5、6、7 或 8 个进程，默认使用 GPU 专家分片。数据、模型与缓存、训练输出可分盘保存。已有完整文件会校验并复用。同卡数、同配置和同一 `RUN` 下重复执行自动续训。改卡数训练请换新的 `RUN`。
+
+训练完成后用 `bash scripts/g1-8x4090.sh eval` 和 `bash scripts/g1-8x4090.sh probe` 分别评测常规窗口与首个动作干预。
 
 [数据与开源模型选型](docs/data-plan.md) · [训练和奖惩设计](docs/training.md) · [实验、对照与限制](docs/experiments.md) · [汇总指标](results/summary.json) · [G1 动作 latent 对照](docs/latent-comparison.md) · [动作锚点与长时漂移](docs/anchor-comparison.md)
 

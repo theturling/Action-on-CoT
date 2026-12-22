@@ -22,6 +22,7 @@ from scripts.train_v2 import (
     check_params,
     corpus_hashes,
     digest,
+    expert_mode,
     gpu_budget,
     restore,
     savejson,
@@ -354,9 +355,7 @@ def main():
         p.error("invalid limit or draw count")
     a.cache = a.cache or a.weights / f"shared-{REV[:12]}.pt"
     a.device = "cpu" if a.smoke else "cuda"
-    a.expert_mode = a.expert_mode or ("shard" if world == 8 and not a.smoke else "cpu")
-    if a.expert_mode == "shard" and world not in ((2, 4) if a.smoke else (8,)):
-        p.error("sharding needs 8 workers for full Qwen or 2/4 in --smoke")
+    a.expert_mode = expert_mode(a.expert_mode, world, a.smoke)
     if not a.smoke:
         torch.cuda.set_device(rank)
         gpu_budget(a, True)

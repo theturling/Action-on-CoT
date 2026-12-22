@@ -45,18 +45,55 @@ class _Exchange(torch.autograd.Function):
         return _Exchange.apply(grad, ctx.recv, ctx.send), None, None
 
 
+GPU_WORLDS = (5, 6, 7, 8)
+
+
+def expert_mode(requested, world, smoke):
+    """Shared training/evaluation default. Explicit CPU streaming remains available."""
+    if requested is None:
+        return "shard" if not smoke and world in GPU_WORLDS else "cpu"
+    if requested == "shard" and world not in ((2, 3, 4) if smoke else GPU_WORLDS):
+        raise ValueError(
+            "sharding requires 5–8 GPUs for Qwen4 or 2–4 workers for --smoke"
+        )
+    return requested
+
+
+def expert_counts(total, world, layer_idx):
+    """Per-rank sizes, with the extra rows alternating across successive layers."""
+    if world < 1 or total < world or layer_idx < 0:
+        raise ValueError("invalid expert partition")
+    size, extra = divmod(total, world)
+    # The leftover rows of all layers form one circular sequence of ranks.
+    # Across any prefix of layers, cumulative counts differ by at most one.
+    first = layer_idx * extra % world
+    return [size + int((i - first) % world < extra) for i in range(world)]
+
+
 class ExpertShard(nn.Module):
     """No dropped routes. Multiply by soft router scores on the originating rank."""
 
-    def __init__(self, bank, rank, world, device):
+    def __init__(self, bank, rank, world, device, layer_idx=0):
         super().__init__()
-        if bank.num_experts % world:
-            raise ValueError("expert count must be divisible by worker count")
+        counts = expert_counts(bank.num_experts, world, layer_idx)
+        if not 0 <= rank < world:
+            raise ValueError("invalid expert rank")
         self.world = world
-        self.count = bank.num_experts // world
+        self.count = counts[rank]
+        self.start = sum(counts[:rank])
         self.act = bank.act_fn
+        # Both routing and weight ownership use this layer's exact partition.
+        routes = [(r, i) for r, n in enumerate(counts) for i in range(n)]
+        self.register_buffer(
+            "dispatch",
+            torch.tensor(routes, dtype=torch.long, device=device),
+            persistent=False,
+        )
         for key in ("gate_up_proj", "down_proj"):
-            shard = getattr(bank, key).detach().chunk(world)[rank]
+            weights = getattr(bank, key).detach()
+            if weights.shape[0] != bank.num_experts:
+                raise ValueError("expert axis does not match router")
+            shard = weights.narrow(0, self.start, self.count)
             self.register_buffer(key, shard.to(device), persistent=False)
 
     def local(self, x, experts):
@@ -90,13 +127,13 @@ class ExpertShard(nn.Module):
 
     def forward(self, x, index, w):
         routes = index.reshape(-1).long()
-        owner = routes // self.count
+        owner, local_id = self.dispatch.index_select(0, routes).unbind(1)
         order = owner.argsort(stable=True)
         nsend = torch.bincount(owner, minlength=self.world)
         nrecv = torch.empty_like(nsend)
         dist.all_to_all_single(nrecv, nsend)
         send, recv = nsend.tolist(), nrecv.tolist()
-        local = _Exchange.apply(routes[order] % self.count, send, recv)
+        local = _Exchange.apply(local_id[order], send, recv)
         routed = _Exchange.apply(x[order // index.shape[1]], send, recv)
         if torch.is_grad_enabled() and routed.requires_grad:
             out = checkpoint(
@@ -105,7 +142,11 @@ class ExpertShard(nn.Module):
         else:
             out = self.local(routed, local)
         back = _Exchange.apply(out, recv, send)
-        full = torch.empty_like(back).index_copy_(0, order, back).view(*index.shape, -1)
+        full = (
+            torch.empty_like(back)
+            .index_copy_(0, order, back)
+            .view(*index.shape, x.shape[-1])
+        )
         return (full * w.unsqueeze(-1)).to(x.dtype).sum(1)
 
 
@@ -261,9 +302,9 @@ def setup(a, rank, world, stats):
         base.model.language_model.activation_checkpointing_enable(
             activation_checkpointing_kwargs={"use_reentrant": True}
         )
-        for layer in base.model.language_model.layers:
+        for layer_idx, layer in enumerate(base.model.language_model.layers):
             layer.mlp.experts = ExpertShard(
-                layer.mlp.experts.bank, rank, world, a.device
+                layer.mlp.experts.bank, rank, world, a.device, layer_idx=layer_idx
             )
     # Explicit seeds after HF load, which takes different paths on worker zero.
     torch.manual_seed(a.seed)
@@ -568,14 +609,7 @@ def corpus_hashes(data):
 def execute(a, rank, world):
     from aoc.v2 import Corpus
 
-    if a.expert_mode is None:
-        a.expert_mode = "shard" if world == 8 and not a.smoke else "cpu"
-    if a.expert_mode == "shard" and world < 2:
-        raise ValueError("expert sharding needs torchrun with multiple workers")
-    if not a.smoke and a.expert_mode == "shard" and world != 8:
-        raise ValueError(
-            "for full BF16 expert sharding use 8 workers, or --expert-mode cpu"
-        )
+    a.expert_mode = expert_mode(a.expert_mode, world, a.smoke)
     if rank == 0:
         a.out.mkdir(parents=True, exist_ok=True)
         if not a.resume and any(a.out.iterdir()):
@@ -752,6 +786,11 @@ def execute(a, rank, world):
         keys = ["loss", "latent", "pose", "xy", "event_loss", "lm", "pair_gap", "gate"]
         numbers = dict(zip(keys, values.tolist(), strict=True))
         peak = 0.0 if a.smoke else torch.cuda.max_memory_allocated() / 2**30
+        peak_max = peak
+        if world > 1 and not a.smoke:
+            max_used = values.new_tensor(peak)
+            dist.all_reduce(max_used, op=dist.ReduceOp.MAX)
+            peak_max = max_used.item()
         elapsed = time.monotonic() - start
         if rank == 0:
             line = dict(
@@ -763,6 +802,7 @@ def execute(a, rank, world):
                 seconds=elapsed,
                 windows=world * len(xs),
                 peak_gib_rank0=peak,
+                peak_gib_max=peak_max,
                 **numbers,
             )
             emit(log, line)

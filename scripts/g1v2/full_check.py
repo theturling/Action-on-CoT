@@ -1,4 +1,4 @@
-"""Optional eight-worker CPU check with the real Qwen weights. No optimizer step."""
+"""Optional 5–8 worker CPU check with the real Qwen weights. No optimizer step."""
 
 import argparse
 import datetime
@@ -14,6 +14,7 @@ from safetensors.torch import load_file
 from aoc.qwen import REV
 from aoc.v2 import example
 from scripts.train_v2 import (
+    GPU_WORLDS,
     avg_grads,
     check_pair,
     check_params,
@@ -24,9 +25,12 @@ from scripts.train_v2 import (
 
 
 def run(a, rank):
-    net, tok, params = setup(a, rank, 8, dict(np.load(a.data / "stats.npz")))
+    world = dist.get_world_size()
+    net, tok, params = setup(a, rank, world, dict(np.load(a.data / "stats.npz")))
     restore(params, load_file(a.data / "step5000.safetensors"))
-    print(rank, "loaded", check_params(params, "cpu", 8), flush=True)
+    # Emit one line per write so different workers' metrics stay separate.
+    signature = check_params(params, "cpu", world)
+    print(f"{rank} loaded {signature}\n", end="", flush=True)
     c = dict(np.load(a.data / "codec.npz"))
     with (a.data / "index.jsonl").open() as fp:
         candidates = (
@@ -46,10 +50,10 @@ def run(a, rank):
     codec = {k: torch.tensor(v, dtype=torch.float32) for k, v in c.items()}
     net.train()
     loss, values = train_loss(net, tok, xs, codec, a, 3, True)
-    print(rank, row["episode"], "forward", values.tolist(), flush=True)
+    print(f"{rank} {row['episode']} forward {values.tolist()}\n", end="", flush=True)
     loss.backward()
-    norm = avg_grads(params, 8)
-    print(rank, "gradient", float(norm), flush=True)
+    norm = avg_grads(params, world)
+    print(f"{rank} gradient {float(norm)}\n", end="", flush=True)
     if not torch.isfinite(norm) or norm <= 0:
         raise ValueError("invalid gradient")
 
@@ -70,8 +74,9 @@ def main():
     a = p.parse_args()
     a.data = a.data.resolve()
     a.cache = a.cache or a.weights / f"shared-{REV[:12]}.pt"
-    if os.getenv("LOCAL_WORLD_SIZE") != "8" or os.getenv("WORLD_SIZE") != "8":
-        p.error("expected 8 processes on one machine")
+    world = int(os.getenv("WORLD_SIZE", "1"))
+    if int(os.getenv("LOCAL_WORLD_SIZE", "1")) != world or world not in GPU_WORLDS:
+        p.error("expected 5–8 processes on one machine")
     torch.set_num_threads(2)
     dist.init_process_group("gloo", timeout=datetime.timedelta(minutes=90))
     try:

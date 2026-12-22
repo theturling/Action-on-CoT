@@ -217,7 +217,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, default=Path("data/g1"))
     p.add_argument("--weights", type=Path, default=Path("models/qwen4"))
-    p.add_argument("--data-only", action="store_true")
+    subset = p.add_mutually_exclusive_group()
+    subset.add_argument("--data-only", action="store_true")
+    subset.add_argument("--weights-only", action="store_true")
     p.add_argument(
         "--check",
         action="store_true",
@@ -227,7 +229,10 @@ def main():
     args = p.parse_args()
     if args.workers < 1:
         p.error("--workers must be positive")
-    install(CONFIG / "g1-v2.json", args.data, args.workers, args.check, dataset=True)
+    if not args.weights_only:
+        install(
+            CONFIG / "g1-v2.json", args.data, args.workers, args.check, dataset=True
+        )
     if not args.data_only:
         install(CONFIG / "qwen4-bf16.json", args.weights, args.workers, args.check)
 
