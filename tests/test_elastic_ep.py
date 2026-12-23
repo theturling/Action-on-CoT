@@ -76,8 +76,14 @@ def _worker(rank, world, uri, device="cpu"):
         rng = torch.Generator().manual_seed(652 + rank)
         for size in (128, 256):
             bank = _Bank(size).requires_grad_(False).to(device)
-            for layer in (0, 1, 39):
-                shard = ExpertShard(bank, rank, world, device, layer_idx=layer)
+            for layer in (0, 1, 39, 40):
+                layout = None
+                if layer == 40:
+                    layout = [size // (2 * world)] * (world - 1)
+                    layout.append(size - sum(layout))
+                shard = ExpertShard(
+                    bank, rank, world, device, layer_idx=layer, counts=layout
+                )
                 n = 41 + 3 * rank
                 # Every rank touches every boundary, with unequal token counts.
                 mixed = (

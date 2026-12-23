@@ -159,9 +159,9 @@ def gpu_check_timeout():
     raise ValueError("AOC_GPU_CHECK_TIMEOUT must be a positive integer in seconds.")
 
 
-def run_gpu_check(py, timeout):
+def run_gpu_check(py, timeout, *budget):
     """Bound the entire probe, including PyTorch imports and worker shutdown."""
-    cmd = [py, "-m", "scripts.g1v3.gpu_check"]
+    cmd = [py, "-m", "scripts.g1v3.gpu_check", *budget]
     print(f"GPU preflight starting (limit {timeout}s). Loading PyTorch...", flush=True)
     start = time.monotonic()
     # mp.spawn creates grandchildren. Isolate this probe from the shell and other jobs.
@@ -225,7 +225,16 @@ def launch(mode, extra):
     )
     print("Using", py)
     if gpu:
-        run_gpu_check(py, timeout)
+        parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+        parser.add_argument("--limit-gib", type=float)
+        parser.add_argument("--spare-gib", type=float)
+        opts, _ = parser.parse_known_args(extra)
+        budget = [
+            f"--{k.replace('_', '-')}={v}"
+            for k, v in vars(opts).items()
+            if v is not None
+        ]
+        run_gpu_check(py, timeout, *budget)
         if mode == "gpu-check":
             return
     if mode == "env":

@@ -307,3 +307,34 @@ def test_install_failure_does_not_publish_partial_runtime(tmp_path, monkeypatch)
     assert not (tmp_path / rev).exists()
     assert not list(tmp_path.glob(".base-*"))
     assert (tmp_path / ("downloads-" + rev) / archive).read_bytes() == b"123"
+
+
+def test_uneven_g1_placement(monkeypatch):
+    from scripts.g1v2.placement import allocation
+
+    monkeypatch.delenv("AOC_GPU_LIMITS_GIB", raising=False)
+    monkeypatch.delenv("AOC_EXPERT_COUNTS", raising=False)
+    assert allocation(6, 0, 21) == (None, 21)
+    layout = (45, 39, 31, 39, 51, 51)
+    monkeypatch.setenv("AOC_EXPERT_COUNTS", ",".join(map(str, layout)))
+    monkeypatch.setenv("AOC_GPU_LIMITS_GIB", "19.25,18,16,17.75,20.5,20.5")
+    assert allocation(6, 2, 21) == (layout, 16)
+    assert allocation(6, 3, 17) == (layout, 17)
+    with pytest.raises(ValueError, match="AOC_EXPERT_COUNTS"):
+        allocation(5, 1, 21)
+    with pytest.raises(ValueError, match="AOC_EXPERT_COUNTS"):
+        allocation(6, 1, 21, total=128)
+    for invalid in ("0,1,2,3,4,5", "1,2", "nan,1,2,3,4,5", "inf,1,2,3,4,5"):
+        monkeypatch.setenv("AOC_GPU_LIMITS_GIB", invalid)
+        with pytest.raises(ValueError, match="AOC_GPU_LIMITS_GIB"):
+            allocation(6, 1, 21)
+
+
+def test_forward_gpu_budget(monkeypatch, tmp_path):
+    monkeypatch.setattr(boot.os, "environ", {})
+    monkeypatch.setattr(boot, "preflight", lambda gpu: None)
+    monkeypatch.setattr(boot, "provision", lambda root: tmp_path)
+    checks = []
+    monkeypatch.setattr(boot, "run_gpu_check", lambda *a: checks.append(a[2:]))
+    boot.launch("gpu-check", ["--limit-gib=20.25", "--spare-gib", "1.5"])
+    assert checks == [("--limit-gib=20.25", "--spare-gib=1.5")]

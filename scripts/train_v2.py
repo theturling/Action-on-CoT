@@ -34,6 +34,7 @@ from aoc.v3_model import (
     hand_metrics,
     summarize_hands,
 )
+from scripts.g1v2.placement import configure_gpu
 from scripts.train_duplex import gpu_budget
 from scripts.train_pair import digest, emit, savejson, utc
 
@@ -81,9 +82,12 @@ def expert_counts(total, world, layer_idx):
 class ExpertShard(nn.Module):
     """No dropped routes. Multiply by soft router scores on the originating rank."""
 
-    def __init__(self, bank, rank, world, device, layer_idx=0):
+    def __init__(self, bank, rank, world, device, layer_idx=0, counts=None):
         super().__init__()
-        counts = expert_counts(bank.num_experts, world, layer_idx)
+        if counts is None:
+            counts = expert_counts(bank.num_experts, world, layer_idx)
+        elif len(counts) != world or min(counts) < 1 or sum(counts) != bank.num_experts:
+            raise ValueError("expert placement does not match the loaded bank")
         if not 0 <= rank < world:
             raise ValueError("invalid expert rank")
         self.world = world
@@ -339,7 +343,12 @@ def setup(a, rank, world, stats):
         )
         for layer_idx, layer in enumerate(base.model.language_model.layers):
             layer.mlp.experts = ExpertShard(
-                layer.mlp.experts.bank, rank, world, a.device, layer_idx=layer_idx
+                layer.mlp.experts.bank,
+                rank,
+                world,
+                a.device,
+                layer_idx=layer_idx,
+                counts=getattr(a, "expert_counts", None),
             )
     # Explicit seeds after HF load, which takes different paths on worker zero.
     torch.manual_seed(a.seed)
@@ -856,6 +865,7 @@ def execute(a, rank, world):
                     "started": utc(time.time()),
                     "steps": a.steps,
                     "initial": sig,
+                    "expert_counts": getattr(a, "expert_counts", None),
                     "trainable": sum(p.numel() for p in params.values()),
                     "split": a.split,
                 },
@@ -1013,6 +1023,7 @@ def main():
     ):
         raise ValueError("use one host for the shared weight cache")
     if not a.smoke:
+        configure_gpu(a, world, rank)
         torch.cuda.set_device(rank)
         gpu_budget(a, True)
     if world > 1:

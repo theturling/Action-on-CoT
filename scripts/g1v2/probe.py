@@ -17,6 +17,7 @@ from aoc.qwen import REV
 from aoc.streams import sha256
 from aoc.v2 import MM_SOURCE
 from aoc.v3_model import ARCHITECTURE, TARGETS, hand_metrics, summarize_hands
+from scripts.g1v2.placement import configure_gpu
 from scripts.train_v2 import (
     barrier,
     check_pair,
@@ -415,6 +416,7 @@ def main():
     a.device = "cpu" if a.smoke else "cuda"
     a.expert_mode = expert_mode(a.expert_mode, world, a.smoke)
     if not a.smoke:
+        configure_gpu(a, world, rank)
         torch.cuda.set_device(rank)
         gpu_budget(a, True)
     if world > 1:

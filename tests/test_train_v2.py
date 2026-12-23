@@ -34,10 +34,11 @@ def _worker(rank, uri):
     try:
         torch.manual_seed(92)
         bank = _Bank()
-        sharded = ExpertShard(bank, rank, 2, "cpu")
         local = FrozenExperts(bank)
         torch.manual_seed(6 + rank)
-        for destination in ("mixed", "rank0"):
+        for destination in ("mixed", "rank0", "uneven"):
+            counts = (1, 3) if destination == "uneven" else None
+            sharded = ExpertShard(bank, rank, 2, "cpu", counts=counts)
             n = 301 + rank * 4
             x = torch.randn(n, 8, requires_grad=True)
             indices = torch.randint(4, (n, 2))
